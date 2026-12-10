@@ -1,15 +1,16 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 @font-face {
   font-family: "Onest Fallback";
   src: local("Helvetica Neue"), local("Arial");
-  size-adjust: 101%;
+  size-adjust: 105.2%;
 }
 
 @font-face {
   font-family: "Golos Text Fallback";
   src: local("Helvetica Neue"), local("Arial");
-  size-adjust: 101%;
+  size-adjust: 104.5%;
 }
 
 @font-face {
@@ -162,6 +163,7 @@
   position: relative;
   border: 1px solid var(--ink);
   background-color: var(--bone-sheet);
+  contain: layout style;
 }
 
 .ref-plate::before,

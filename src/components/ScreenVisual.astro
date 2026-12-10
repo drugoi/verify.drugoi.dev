@@ -61,11 +61,13 @@ const PLATE_LABELS: Readonly<Record<ScreenVisualId, string>> = {
           title="Открыть скриншот в полном размере"
         >
           <img
-            src={slot.realImageSrc}
+            src={slot.previewImageSrc ?? slot.realImageSrc}
+            width={slot.imageWidth}
+            height={slot.imageHeight}
             alt={slot.alt}
             loading="lazy"
             decoding="async"
-            class="mx-auto max-h-[440px] w-auto max-w-full border border-[var(--ink)] bg-[var(--bone-sheet)] object-contain shadow-[0_1px_0_var(--ink)]"
+            class="mx-auto h-auto max-h-[440px] w-auto max-w-full border border-[var(--ink)] bg-[var(--bone-sheet)] object-contain"
           />
         </a>
       </div>

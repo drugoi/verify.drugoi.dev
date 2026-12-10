@@ -739,15 +739,15 @@ const MARGIN_NOTES = [
             </div>
             <div
               id="reading-title"
-              class="mt-1 font-display text-sm font-semibold text-[var(--ink)]"
+              class="mt-1 min-h-[2.5rem] font-display text-sm leading-snug font-semibold text-[var(--ink)]"
             >
               Казахстан · 7 способов
             </div>
-            <div class="mt-2.5 h-[2px] w-full bg-[var(--rule-ash)]">
+            <div class="mt-2.5 h-[2px] w-full overflow-hidden bg-[var(--rule-ash)]">
               <div
                 id="reading-progress"
-                class="h-full bg-[var(--rubric)] transition-[width] duration-150"
-                style="width: 12.5%"
+                class="h-full w-full origin-left bg-[var(--rubric)] transition-transform duration-150"
+                style="transform: scaleX(0.125)"
               ></div>
             </div>
             <div class="mt-2 flex items-center justify-between gap-2 font-mono text-label text-[var(--ink-slate)]">
@@ -896,7 +896,7 @@ const MARGIN_NOTES = [
     });
   });
 
-  // 3. Live 1px SVG Ruling Engine + Active Section Scroll Tracker (Desktop + Mobile + Right Margin)
+  // 3. Live 1px SVG Ruling Engine + Zero-Thrash Active Section Scroll Tracker
   const railTrack = document.getElementById("ruling-rail-track");
   const railSvg = document.getElementById("ruling-engine-svg");
   const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-rail-section]"));
@@ -911,23 +911,69 @@ const MARGIN_NOTES = [
   const readingFolioEl = document.getElementById("reading-folio");
   const marginActiveKeyEl = document.getElementById("margin-active-key");
 
+  interface RailNodeRefs {
+    readonly y: number;
+    readonly tick: SVGLineElement;
+    readonly label: SVGTextElement;
+    readonly detent: SVGRectElement;
+    readonly bracketGroup: SVGGElement;
+  }
+
   let activeSectionId = sections[0]?.id ?? "kazakhstan";
+  let lastSyncedSectionId = "";
+  let sectionTops: number[] = [];
+  let docScrollHeight = 0;
+  let activeProgressLine: SVGLineElement | null = null;
+  const railNodeMap = new Map<string, RailNodeRefs>();
 
   const svgNs = "http://www.w3.org/2000/svg";
+  const axisX = 24.5; // crisp 1px device-pixel alignment inside 48px channel
 
-  const renderRulingEngine = (): void => {
-    if (!railTrack || !railSvg || sections.length === 0) return;
+  const setRailNodeState = (refs: RailNodeRefs, isActive: boolean): void => {
+    refs.tick.setAttribute("x1", String(axisX + (isActive ? 7.5 : 4.5)));
+    refs.tick.setAttribute("stroke", isActive ? "#C23A2A" : "#C2BCB0");
+    refs.label.setAttribute("fill", isActive ? "#C23A2A" : "#52504B");
+    refs.detent.setAttribute("fill", isActive ? "#C23A2A" : "#F3EEE3");
+    refs.detent.setAttribute("stroke", isActive ? "#C23A2A" : "#1A1A1A");
+    refs.bracketGroup.style.display = isActive ? "" : "none";
+  };
 
+  const updateRulingActive = (prevId: string, nextId: string): void => {
+    const prevRefs = railNodeMap.get(prevId);
+    if (prevRefs) setRailNodeState(prevRefs, false);
+    const nextRefs = railNodeMap.get(nextId);
+    if (nextRefs) {
+      setRailNodeState(nextRefs, true);
+      if (activeProgressLine) {
+        activeProgressLine.setAttribute("y2", String(Math.max(30, nextRefs.y)));
+      }
+    }
+  };
+
+  const measureAndBuildRuling = (): void => {
+    if (sections.length === 0) return;
+
+    // Single batched layout read pass (zero interleaved writes)
+    const scrollY = window.scrollY;
+    docScrollHeight = document.documentElement.scrollHeight;
+    sectionTops = sections.map((sec) => sec.getBoundingClientRect().top + scrollY);
+
+    if (!railTrack || !railSvg) return;
     const trackRect = railTrack.getBoundingClientRect();
     if (trackRect.width === 0) return;
 
     const totalHeight = Math.max(railTrack.offsetHeight, 600);
-    const axisX = 24.5; // crisp 1px device-pixel alignment inside 48px channel
+    const nodes = sections.map((sec) => {
+      const heading = sec.querySelector<HTMLElement>("h1, h2") ?? sec;
+      const hRect = heading.getBoundingClientRect();
+      const y = Math.round(hRect.top - trackRect.top + Math.min(hRect.height * 0.45, 22));
+      return { sec, y, isActive: sec.id === activeSectionId };
+    });
 
-    railSvg.setAttribute("viewBox", `0 0 48 ${totalHeight}`);
-    railSvg.innerHTML = "";
+    // Single batched SVG DOM build pass via DocumentFragment
+    railNodeMap.clear();
+    const frag = document.createDocumentFragment();
 
-    // Continuous 1px vertical ruling axis
     const axis = document.createElementNS(svgNs, "line");
     axis.setAttribute("x1", String(axisX));
     axis.setAttribute("y1", "30");
@@ -935,43 +981,27 @@ const MARGIN_NOTES = [
     axis.setAttribute("y2", String(totalHeight - 24));
     axis.setAttribute("stroke", "#C2BCB0");
     axis.setAttribute("stroke-width", "1");
-    railSvg.appendChild(axis);
-
-    const nodes: Array<{ sec: HTMLElement; y: number; isActive: boolean }> = sections.map((sec) => {
-      const heading = sec.querySelector<HTMLElement>("h1, h2") ?? sec;
-      const hRect = heading.getBoundingClientRect();
-      // Align detent vertically with the optical center of the first line of the section heading
-      const y = Math.round(hRect.top - trackRect.top + Math.min(hRect.height * 0.45, 22));
-      return { sec, y, isActive: sec.id === activeSectionId };
-    });
+    frag.appendChild(axis);
 
     const activeNode = nodes.find((n) => n.isActive) ?? nodes[0];
+    activeProgressLine = document.createElementNS(svgNs, "line");
+    activeProgressLine.setAttribute("x1", String(axisX));
+    activeProgressLine.setAttribute("y1", "30");
+    activeProgressLine.setAttribute("x2", String(axisX));
+    activeProgressLine.setAttribute("y2", String(Math.max(30, activeNode?.y ?? 30)));
+    activeProgressLine.setAttribute("stroke", "#C23A2A");
+    activeProgressLine.setAttribute("stroke-width", "1");
+    frag.appendChild(activeProgressLine);
 
-    // Active progress segment drawn in rubric vermilion from top down to current detent
-    if (activeNode) {
-      const activeLine = document.createElementNS(svgNs, "line");
-      activeLine.setAttribute("x1", String(axisX));
-      activeLine.setAttribute("y1", "30");
-      activeLine.setAttribute("x2", String(axisX));
-      activeLine.setAttribute("y2", String(Math.max(30, activeNode.y)));
-      activeLine.setAttribute("stroke", "#C23A2A");
-      activeLine.setAttribute("stroke-width", "1");
-      railSvg.appendChild(activeLine);
-    }
-
-    // Draw each node AFTER the vertical lines so bone masks break the axis cleanly around labels & detents
     nodes.forEach(({ sec, y, isActive }) => {
       const key = sec.dataset.railKey ?? "";
 
-      // Horizontal leader line connecting the axis to the reading column heading
       const tick = document.createElementNS(svgNs, "line");
-      tick.setAttribute("x1", String(axisX + (isActive ? 7.5 : 4.5)));
       tick.setAttribute("y1", String(y + 0.5));
       tick.setAttribute("x2", "48");
       tick.setAttribute("y2", String(y + 0.5));
-      tick.setAttribute("stroke", isActive ? "#C23A2A" : "#C2BCB0");
       tick.setAttribute("stroke-width", "1");
-      railSvg.appendChild(tick);
+      frag.appendChild(tick);
 
       const group = document.createElementNS(svgNs, "g");
       group.style.cursor = "pointer";
@@ -979,7 +1009,6 @@ const MARGIN_NOTES = [
         sec.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
-      // Opaque bone mask behind rubric key label so vertical axis NEVER strikes through letters
       const labelMask = document.createElementNS(svgNs, "rect");
       labelMask.setAttribute("x", String(axisX - 11));
       labelMask.setAttribute("y", String(y - 26));
@@ -988,7 +1017,6 @@ const MARGIN_NOTES = [
       labelMask.setAttribute("fill", "#F3EEE3");
       group.appendChild(labelMask);
 
-      // Rubric key label with generous clearance above the 15x15 active focus bracket
       const label = document.createElementNS(svgNs, "text");
       label.setAttribute("x", String(axisX));
       label.setAttribute("y", String(y - 16));
@@ -996,167 +1024,181 @@ const MARGIN_NOTES = [
       label.setAttribute("font-family", "JetBrains Mono, monospace");
       label.setAttribute("font-size", "9.5");
       label.setAttribute("font-weight", "700");
-      label.setAttribute("fill", isActive ? "#C23A2A" : "#52504B");
       label.textContent = key;
       group.appendChild(label);
 
-      // Bone mask behind active bracket so axis doesn't slice inside the 15x15 frame
-      if (isActive) {
-        const bracketMask = document.createElementNS(svgNs, "rect");
-        bracketMask.setAttribute("x", String(axisX - 8));
-        bracketMask.setAttribute("y", String(y - 8));
-        bracketMask.setAttribute("width", "16");
-        bracketMask.setAttribute("height", "16");
-        bracketMask.setAttribute("fill", "#F3EEE3");
-        group.appendChild(bracketMask);
+      const bracketGroup = document.createElementNS(svgNs, "g");
+      const bracketMask = document.createElementNS(svgNs, "rect");
+      bracketMask.setAttribute("x", String(axisX - 8));
+      bracketMask.setAttribute("y", String(y - 8));
+      bracketMask.setAttribute("width", "16");
+      bracketMask.setAttribute("height", "16");
+      bracketMask.setAttribute("fill", "#F3EEE3");
+      bracketGroup.appendChild(bracketMask);
 
-        const bracket = document.createElementNS(svgNs, "rect");
-        bracket.setAttribute("x", String(axisX - 7.5));
-        bracket.setAttribute("y", String(y - 7.5));
-        bracket.setAttribute("width", "15");
-        bracket.setAttribute("height", "15");
-        bracket.setAttribute("fill", "none");
-        bracket.setAttribute("stroke", "#C23A2A");
-        bracket.setAttribute("stroke-width", "1");
-        group.appendChild(bracket);
-      }
+      const bracket = document.createElementNS(svgNs, "rect");
+      bracket.setAttribute("x", String(axisX - 7.5));
+      bracket.setAttribute("y", String(y - 7.5));
+      bracket.setAttribute("width", "15");
+      bracket.setAttribute("height", "15");
+      bracket.setAttribute("fill", "none");
+      bracket.setAttribute("stroke", "#C23A2A");
+      bracket.setAttribute("stroke-width", "1");
+      bracketGroup.appendChild(bracket);
+      group.appendChild(bracketGroup);
 
-      // Square detent mark (□ rest, ■ active)
       const detent = document.createElementNS(svgNs, "rect");
       detent.setAttribute("x", String(axisX - 4.5));
       detent.setAttribute("y", String(y - 4.5));
       detent.setAttribute("width", "9");
       detent.setAttribute("height", "9");
-      detent.setAttribute("fill", isActive ? "#C23A2A" : "#F3EEE3");
-      detent.setAttribute("stroke", isActive ? "#C23A2A" : "#1A1A1A");
       detent.setAttribute("stroke-width", "1");
       group.appendChild(detent);
 
-      railSvg.appendChild(group);
+      const refs: RailNodeRefs = { y, tick, label, detent, bracketGroup };
+      setRailNodeState(refs, isActive);
+      railNodeMap.set(sec.id, refs);
+
+      frag.appendChild(group);
+    });
+
+    railSvg.setAttribute("viewBox", `0 0 48 ${totalHeight}`);
+    railSvg.replaceChildren(frag);
+  };
+
+  const syncActiveState = (force = false): void => {
+    if (sections.length === 0) return;
+
+    const scrollY = window.scrollY;
+    const threshold = scrollY + window.innerHeight * 0.28;
+    const atBottom = docScrollHeight > 0 && scrollY + window.innerHeight >= docScrollHeight - 40;
+
+    let currentIdx = 0;
+    if (atBottom) {
+      currentIdx = sections.length - 1;
+    } else {
+      for (let i = 0; i < sectionTops.length; i += 1) {
+        if (sectionTops[i] <= threshold) {
+          currentIdx = i;
+        }
+      }
+    }
+
+    const current = sections[currentIdx];
+    if (!current) return;
+
+    // Early return on 99% of scroll frames — ZERO DOM writes when section did not change
+    if (!force && current.id === lastSyncedSectionId) return;
+
+    const prevId = activeSectionId;
+    activeSectionId = current.id;
+    lastSyncedSectionId = current.id;
+
+    if (prevId !== current.id) {
+      updateRulingActive(prevId, current.id);
+    }
+
+    // Desktop left nav sync
+    navLinks.forEach((link) => {
+      const isCurrent = link.dataset.navLink === current.id;
+      if (isCurrent) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+      link.className = isCurrent
+        ? "group flex items-center gap-2.5 border-l-2 border-[var(--rubric)] bg-[var(--bone-deep)] py-2 pl-2.5 text-xs font-semibold text-[var(--ink)] transition-colors"
+        : "group flex items-center gap-2.5 border-l-2 border-transparent py-2 pl-2.5 text-xs text-[var(--ink-slate)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]";
+      const detent = link.querySelector<HTMLElement>("[data-nav-detent]");
+      if (detent) {
+        detent.dataset.active = isCurrent ? "true" : "false";
+      }
+    });
+
+    // Mobile jump strip sync — batch all class writes first, then center active link once
+    let activeMobileLink: HTMLAnchorElement | null = null;
+    mobileNavLinks.forEach((link) => {
+      const isCurrent = link.dataset.mobileNavLink === current.id;
+      if (isCurrent) {
+        link.setAttribute("aria-current", "location");
+        activeMobileLink = link;
+      } else {
+        link.removeAttribute("aria-current");
+      }
+      link.className = isCurrent
+        ? "whitespace-nowrap border-b-2 border-[var(--rubric)] px-2 py-1 font-mono text-label font-semibold text-[var(--ink)] transition-colors"
+        : "whitespace-nowrap border-b-2 border-transparent px-2 py-1 font-mono text-label text-[var(--ink-slate)] transition-colors";
+    });
+    if (activeMobileLink) {
+      const activeEl = activeMobileLink as HTMLAnchorElement;
+      const container = activeEl.parentElement;
+      if (container && container.scrollWidth > container.clientWidth) {
+        const targetLeft = activeEl.offsetLeft - (container.clientWidth - activeEl.offsetWidth) / 2;
+        container.scrollLeft = Math.max(
+          0,
+          Math.min(targetLeft, container.scrollWidth - container.clientWidth)
+        );
+      }
+    }
+
+    // Right annotation margin context highlight
+    marginNotes.forEach((noteEl) => {
+      const list = (noteEl.dataset.noteSections ?? "").split(",");
+      const isMatched = list.includes(current.id);
+
+      const bracket = noteEl.querySelector<SVGElement>("[data-margin-bracket]");
+      const heading = noteEl.querySelector<HTMLElement>("[data-margin-heading]");
+      if (bracket) {
+        bracket.classList.toggle("text-[var(--rubric)]", isMatched);
+        bracket.classList.toggle("text-[var(--rule-ash)]", !isMatched);
+      }
+      if (heading) {
+        heading.classList.toggle("text-[var(--rubric-dark)]", isMatched);
+        heading.classList.toggle("text-[var(--ink)]", !isMatched);
+      }
+    });
+
+    const keyLabel = current.dataset.railKey ?? "A1";
+    if (readingKeyEl) readingKeyEl.textContent = keyLabel;
+    if (marginActiveKeyEl) marginActiveKeyEl.textContent = keyLabel;
+    if (readingTitleEl) readingTitleEl.textContent = current.dataset.railLabel ?? "";
+    if (readingFolioEl) readingFolioEl.textContent = `РАЗД. ${currentIdx + 1} / ${sections.length}`;
+    if (readingProgressEl) {
+      readingProgressEl.style.transform = `scaleX(${(currentIdx + 1) / sections.length})`;
+    }
+  };
+
+  let scrollRafPending = false;
+  const handleScroll = (): void => {
+    if (scrollRafPending) return;
+    scrollRafPending = true;
+    window.requestAnimationFrame(() => {
+      syncActiveState();
+      scrollRafPending = false;
     });
   };
 
-  const syncActiveState = (): void => {
-    const threshold = window.innerHeight * 0.28;
-    const atBottom =
-      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
-
-    let current = sections[0];
-    if (atBottom) {
-      current = sections[sections.length - 1];
-    } else {
-      for (const sec of sections) {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top <= threshold) {
-          current = sec;
-        }
-      }
-    }
-
-    if (current && current.id !== activeSectionId) {
-      activeSectionId = current.id;
-      renderRulingEngine();
-    }
-
-    if (current) {
-      // Desktop left nav sync
-      navLinks.forEach((link) => {
-        const isCurrent = link.dataset.navLink === current.id;
-        if (isCurrent) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-        link.className = isCurrent
-          ? "group flex items-center gap-2.5 border-l-2 border-[var(--rubric)] bg-[var(--bone-deep)] py-2 pl-2.5 text-xs font-semibold text-[var(--ink)] transition-colors"
-          : "group flex items-center gap-2.5 border-l-2 border-transparent py-2 pl-2.5 text-xs text-[var(--ink-slate)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]";
-        const detent = link.querySelector<HTMLElement>("[data-nav-detent]");
-        if (detent) {
-          detent.dataset.active = isCurrent ? "true" : "false";
-        }
-      });
-
-      // Mobile jump strip sync + horizontal scrollLeft centering (zero vertical scroll side effects)
-      mobileNavLinks.forEach((link) => {
-        const isCurrent = link.dataset.mobileNavLink === current.id;
-        if (isCurrent) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-        link.className = isCurrent
-          ? "whitespace-nowrap border-b-2 border-[var(--rubric)] px-2 py-1 font-mono text-label font-semibold text-[var(--ink)] transition-colors"
-          : "whitespace-nowrap border-b-2 border-transparent px-2 py-1 font-mono text-label text-[var(--ink-slate)] transition-colors";
-        if (isCurrent) {
-          const container = link.parentElement;
-          if (container && container.scrollWidth > container.clientWidth) {
-            const targetLeft = link.offsetLeft - (container.clientWidth - link.offsetWidth) / 2;
-            container.scrollLeft = Math.max(
-              0,
-              Math.min(targetLeft, container.scrollWidth - container.clientWidth)
-            );
-          }
-        }
-      });
-
-      // Right annotation margin context highlight (full opacity-100 contrast, bracket & heading color only)
-      marginNotes.forEach((noteEl) => {
-        const list = (noteEl.dataset.noteSections ?? "").split(",");
-        const isMatched = list.includes(current.id);
-
-        const bracket = noteEl.querySelector<SVGElement>("[data-margin-bracket]");
-        const heading = noteEl.querySelector<HTMLElement>("[data-margin-heading]");
-        if (bracket) {
-          bracket.classList.toggle("text-[var(--rubric)]", isMatched);
-          bracket.classList.toggle("text-[var(--rule-ash)]", !isMatched);
-        }
-        if (heading) {
-          heading.classList.toggle("text-[var(--rubric-dark)]", isMatched);
-          heading.classList.toggle("text-[var(--ink)]", !isMatched);
-        }
-      });
-
-      const secIndex = Math.max(0, sections.indexOf(current));
-      const keyLabel = current.dataset.railKey ?? "A1";
-      if (readingKeyEl) readingKeyEl.textContent = keyLabel;
-      if (marginActiveKeyEl) marginActiveKeyEl.textContent = keyLabel;
-      if (readingTitleEl) readingTitleEl.textContent = current.dataset.railLabel ?? "";
-      if (readingFolioEl) readingFolioEl.textContent = `РАЗД. ${secIndex + 1} / ${sections.length}`;
-      if (readingProgressEl) {
-        readingProgressEl.style.width = `${Math.round(((secIndex + 1) / sections.length) * 100)}%`;
-      }
-    }
-  };
-
-  let rafPending = false;
-  const handleScroll = (): void => {
-    if (rafPending) return;
-    rafPending = true;
+  let layoutRafPending = false;
+  const scheduleLayoutRefresh = (): void => {
+    if (layoutRafPending) return;
+    layoutRafPending = true;
     window.requestAnimationFrame(() => {
-      syncActiveState();
-      rafPending = false;
+      measureAndBuildRuling();
+      syncActiveState(true);
+      layoutRafPending = false;
     });
   };
 
   window.addEventListener("scroll", handleScroll, { passive: true });
-  window.addEventListener("resize", () => {
-    renderRulingEngine();
-    syncActiveState();
-  });
-  window.addEventListener("ruling:refresh", () => {
-    renderRulingEngine();
-    syncActiveState();
-  });
+  window.addEventListener("resize", scheduleLayoutRefresh, { passive: true });
+  window.addEventListener("ruling:refresh", scheduleLayoutRefresh);
 
   if (railTrack && "ResizeObserver" in window) {
-    const ro = new ResizeObserver(() => renderRulingEngine());
+    const ro = new ResizeObserver(scheduleLayoutRefresh);
     ro.observe(railTrack);
   }
 
-  window.addEventListener("load", () => {
-    renderRulingEngine();
-    syncActiveState();
-  });
-  renderRulingEngine();
-  syncActiveState();
+  window.addEventListener("load", scheduleLayoutRefresh, { once: true });
+  measureAndBuildRuling();
+  syncActiveState(true);
 </script>
