@@ -33,20 +33,41 @@ const PLATE_LABELS: Readonly<Record<ScreenVisualId, string>> = {
         {PLATE_LABELS[visualId]}
       </span>
     </div>
-    <span class="font-mono text-label tracking-[0.06em] text-[var(--ink-slate)] uppercase">
-      {slot.realImageSrc ? "ОРИГИНАЛ" : "СХЕМА ЭКРАНА"}
-    </span>
+    <div class="flex items-center gap-2.5">
+      <span class="font-mono text-label tracking-[0.06em] text-[var(--ink-slate)] uppercase">
+        {slot.realImageSrc ? "ОРИГИНАЛ" : "СХЕМА ЭКРАНА"}
+      </span>
+      {slot.realImageSrc && (
+        <a
+          href={slot.realImageSrc}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-label font-semibold tracking-[0.06em] text-[var(--rubric-dark)] uppercase underline decoration-[var(--rule-ash)] underline-offset-2 transition-colors hover:text-[var(--ink)] hover:decoration-[var(--ink)]"
+        >
+          Увеличить ↗
+        </a>
+      )}
+    </div>
   </div>
 
   {
     slot.realImageSrc ? (
       <div class="specimen-stage overflow-x-auto p-3 sm:p-4">
-        <img
-          src={slot.realImageSrc}
-          alt={slot.alt}
-          loading="lazy"
-          class="mx-auto max-h-[380px] w-auto border border-[var(--ink)] object-contain"
-        />
+        <a
+          href={slot.realImageSrc}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block"
+          title="Открыть скриншот в полном размере"
+        >
+          <img
+            src={slot.realImageSrc}
+            alt={slot.alt}
+            loading="lazy"
+            decoding="async"
+            class="mx-auto max-h-[440px] w-auto max-w-full border border-[var(--ink)] bg-[var(--bone-sheet)] object-contain shadow-[0_1px_0_var(--ink)]"
+          />
+        </a>
       </div>
     ) : (
       <div class="specimen-stage overflow-x-auto p-4 sm:p-5">
@@ -381,6 +402,25 @@ const PLATE_LABELS: Readonly<Record<ScreenVisualId, string>> = {
   }
 
   <figcaption class="border-t border-[var(--rule-ash)] bg-[var(--bone)] px-3 py-2 text-label leading-relaxed text-[var(--ink-slate)]">
-    {slot.caption}
+    <span>{slot.caption}</span>
+    {slot.source && (
+      <span class="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 border-t border-dotted border-[var(--rule-ash)] pt-1.5 font-mono text-[11px] text-[var(--ink-slate)]">
+        <span class="uppercase tracking-[0.06em]">Источник:</span>
+        <a
+          href={slot.source.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-[var(--ink)] underline decoration-[var(--rule-ash)] underline-offset-2 transition-colors hover:text-[var(--rubric-dark)] hover:decoration-[var(--rubric-dark)]"
+        >
+          {slot.source.label}
+        </a>
+        {slot.source.owner && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{slot.source.owner}</span>
+          </>
+        )}
+      </span>
+    )}
   </figcaption>
 </figure>
