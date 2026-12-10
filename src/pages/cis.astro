@@ -1,0 +1,154 @@
+---
+import TopicPageShell from "../components/TopicPageShell.astro";
+import { SITE_ROUTES } from "../config/routes";
+import { CIS_COUNTRY_GUIDES, SOURCE_REFERENCES } from "../data/verification";
+
+const routeMeta = SITE_ROUTES.find((r) => r.path === "/cis/")!;
+const googleDocsUrl = SOURCE_REFERENCES[1].url;
+---
+
+<TopicPageShell
+  title={routeMeta.title}
+  description={routeMeta.description}
+  breadcrumbLabel="Страны СНГ (5)"
+  sectionKey="D1"
+  h1="Как пройти верификацию Google Play в странах СНГ в 2026 году?"
+  lead="Для прохождения верификации адреса (Proof of Address) в Google Play Console разработчикам из Узбекистана, Армении и Беларуси подходят официальные банковские выписки с адресом и печатью или счета ЖКХ. В Грузии верификация доступна, но Google Play Merchant не поддерживает прямые выплаты, а в России верификация по документам РФ работает при оплате взноса $25 зарубежной картой (монетизация Play Billing ограничена)."
+>
+  <section class="ref-plate">
+    <div class="border-b border-[var(--ink)] bg-[var(--bone-deep)] px-4 py-2.5 font-mono text-label font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
+      <span class="mr-1.5 text-[var(--rubric)]">[D1]</span>
+      Сводная матрица верификации и выплат по 5 странам СНГ
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-[var(--rule-ash)] bg-[var(--bone)] font-mono text-label tracking-[0.08em] text-[var(--ink-slate)] uppercase">
+            <th class="px-3.5 py-2.5 font-semibold">Код</th>
+            <th class="px-3.5 py-2.5 font-semibold">Страна</th>
+            <th class="px-3.5 py-2.5 font-semibold">Статус Google Play</th>
+            <th class="px-3.5 py-2.5 font-semibold">Основной Proof of Address</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--rule-ash)] text-xs">
+          {
+            CIS_COUNTRY_GUIDES.map((country) => (
+              <tr class="hover:bg-[var(--bone)]">
+                <td class="whitespace-nowrap px-3.5 py-2.5 font-mono text-label font-bold text-[var(--rubric-dark)]">
+                  [{country.code}]
+                </td>
+                <td class="whitespace-nowrap px-3.5 py-2.5 font-semibold text-[var(--ink)]">
+                  <a href={`#country-${country.id}`} class="underline-offset-2 hover:text-[var(--rubric-dark)] hover:underline">
+                    {country.name}
+                  </a>
+                </td>
+                <td class="px-3.5 py-2.5 font-mono text-label text-[var(--ink-slate)]">
+                  {country.shortStatus}
+                </td>
+                <td class="px-3.5 py-2.5 text-[var(--ink)]">
+                  {country.workingProofOfAddress[0]}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {
+    CIS_COUNTRY_GUIDES.map((country) => (
+      <section
+        id={`country-${country.id}`}
+        class="scroll-mt-24 border-t border-[var(--ink)] pt-6"
+      >
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="type-headline text-[var(--ink)]">
+            <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">[{country.code}]</span>
+            {country.name}: как подтвердить аккаунт Google Play?
+          </h2>
+          <span class="border border-[var(--ink)] bg-[var(--bone-sheet)] px-2 py-0.5 font-mono text-label font-semibold text-[var(--ink)] uppercase">
+            {country.shortStatus}
+          </span>
+        </div>
+
+        <p class="mt-3 max-w-[66ch] text-body leading-relaxed text-[var(--ink)]">
+          {country.paymentAndPayoutNote}
+        </p>
+
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          <div class="border border-[var(--ink)] bg-[var(--bone-sheet)] p-4">
+            <h3 class="font-display text-base font-bold text-[var(--ink)]">
+              Документы личности и Proof of Address
+            </h3>
+            <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
+              {
+                country.acceptedIds.map((idDoc) => (
+                  <li class="flex gap-2">
+                    <span class="font-mono font-bold text-[var(--ink-slate)]">ID</span>
+                    <span>{idDoc}</span>
+                  </li>
+                ))
+              }
+              {
+                country.workingProofOfAddress.map((doc) => (
+                  <li class="flex gap-2">
+                    <span class="font-mono font-bold text-[var(--rubric)]">+</span>
+                    <span>{doc}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="border border-[var(--rubric)] bg-[var(--rubric-tint)]/55 p-4">
+            <h3 class="font-display text-base font-bold text-[var(--rubric-dark)]">
+              SMS, ограничения и частые ошибки
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--ink)]">
+              <strong class="font-semibold">Телефон / SMS:</strong> {country.phoneNote}
+            </p>
+            <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
+              {
+                country.pitfalls.map((pitfall) => (
+                  <li class="flex gap-2">
+                    <span class="font-mono font-bold text-[var(--rubric-dark)]">!</span>
+                    <span>{pitfall}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="border-t border-[var(--ink)] pt-6">
+    <h2 class="type-headline text-[var(--ink)]">
+      Куда перейти дальше после выбора страны?
+    </h2>
+    <p class="mt-3 max-w-[66ch] text-body leading-relaxed text-[var(--ink-slate)]">
+      Требования Google к документам и доступным странам Merchant периодически обновляются в официальной справке{" "}
+      <a href={googleDocsUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--ink)] underline underline-offset-2 hover:text-[var(--rubric-dark)]">
+        Google Play Console Identity Verification
+      </a>
+      . Если вы регистрируете компанию или столкнулись с отказом по адресу, используйте профильные разделы:
+    </p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <a href="/" class="btn-rubric">
+        <span>7 способов для Казахстана</span>
+        <span aria-hidden="true">→</span>
+      </a>
+      <a href="/duns/" class="btn-ink">
+        <span>ТОО/ООО и бесплатный D-U-N-S</span>
+      </a>
+      <a href="/rejections/" class="btn-ink">
+        <span>Отказы, SMS и Deadlock</span>
+      </a>
+      <a href="/faq/" class="btn-ink">
+        <span>Частые вопросы (FAQ)</span>
+      </a>
+    </div>
+  </section>
+</TopicPageShell>

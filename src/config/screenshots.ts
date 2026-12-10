@@ -30,7 +30,7 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
   [SCREEN_VISUAL_IDS.FREEDOM_SUPERAPP]: {
     realImageSrc: null,
     alt: "Схема получения справки с адресом в Freedom SuperApp",
-    caption: "Freedom SuperApp: Карта -> Детали -> Справки и выписка -> включить «Добавить адрес прописки» и выбрать English.",
+    caption: "Freedom SuperApp: Карта → Детали → Справки и выписка → включить «Добавить адрес прописки» и выбрать English.",
     replacementHint: "public/screenshots/freedom-superapp.png — экран выбора справки с тумблером адреса в Freedom SuperApp",
   },
   [SCREEN_VISUAL_IDS.HALYK_BRANCH]: {

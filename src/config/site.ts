@@ -11,7 +11,9 @@ export interface SiteConfig {
   readonly title: string;
   readonly description: string;
   readonly updatedLabel: string;
+  readonly updatedDateLabel: string;
   readonly updatedIso: string;
+  readonly publishedIso: string;
   readonly author: {
     readonly name: string;
     readonly handle: string;
@@ -44,7 +46,9 @@ export const SITE_CONFIG: SiteConfig = {
   description:
     "Рабочие способы подтверждения личности и адреса (Proof of Address) в Google Play Console на декабрь 2026: Freedom, Halyk, Kaspi, страховка, eGov, D-U-N-S, СНГ и разбор отказов.",
   updatedLabel: "Декабрь 2026",
+  updatedDateLabel: "10 декабря 2026",
   updatedIso: "2026-12-10",
+  publishedIso: "2026-12-01",
   author: {
     name: "Никита",
     handle: "@drugoi",
@@ -70,9 +74,9 @@ export const SITE_CONFIG: SiteConfig = {
     international: {
       enabled: true,
       platformName: "Buy Me a Coffee",
-      // Замените на свою ссылку Buy Me a Coffee и/или Telegram Tribute
+      // Замените на свою ссылку Buy Me a Coffee при необходимости
       url: "https://buymeacoffee.com/drugoi",
-      tributeUrl: "https://t.me/tribute",
+      tributeUrl: "https://web.tribute.tg/d/W4D",
       presets: [
         { id: "intl-3", label: "Кофе", amount: "$3", note: "Спасибо за гайд" },
         { id: "intl-5", label: "Двойной кофе", amount: "$5", note: "Прошёл без отказов" },

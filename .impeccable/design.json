@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T11:30:00.000Z",
+  "title": "Design System: verify.drugoi.dev",
+  "seededFrom": {
+    "worldId": "rw-centre-rail-reference-setting",
+    "label": "Centre-Rail Reference Setting",
+    "kind": "challenger",
+    "seed": "d31a01d4bc74c8dc",
+    "mode": "read"
+  },
+  "extensions": {
+    "colorMeta": {
+      "rubric": {
+        "role": "primary",
+        "displayName": "Rubric Vermilion",
+        "canonical": "#C23A2A",
+        "tonalRamp": [
+          "oklch(22% 0.08 28)",
+          "oklch(32% 0.12 28)",
+          "oklch(42% 0.15 28)",
+          "oklch(52% 0.175 28)",
+          "oklch(62% 0.15 28)",
+          "oklch(75% 0.095 28)",
+          "oklch(88% 0.04 28)",
+          "oklch(95% 0.015 28)"
+        ]
+      },
+      "rubric-dark": {
+        "role": "primary",
+        "displayName": "Deep Rubric",
+        "canonical": "#9E2B1E",
+        "tonalRamp": [
+          "oklch(19% 0.075 28)",
+          "oklch(28% 0.115 28)",
+          "oklch(38% 0.145 28)",
+          "oklch(45% 0.16 28)",
+          "oklch(58% 0.135 28)",
+          "oklch(72% 0.085 28)",
+          "oklch(86% 0.035 28)",
+          "oklch(94% 0.012 28)"
+        ]
+      },
+      "rubric-tint": {
+        "role": "primary",
+        "displayName": "Rubric Paper Tint",
+        "canonical": "#F3E2DC",
+        "tonalRamp": [
+          "oklch(24% 0.025 32)",
+          "oklch(36% 0.032 32)",
+          "oklch(49% 0.038 32)",
+          "oklch(62% 0.04 32)",
+          "oklch(74% 0.038 32)",
+          "oklch(84% 0.032 32)",
+          "oklch(92% 0.025 32)",
+          "oklch(97% 0.01 32)"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Unbleached Bone",
+        "canonical": "#F3EEE3",
+        "tonalRamp": [
+          "oklch(18% 0.006 84)",
+          "oklch(30% 0.01 84)",
+          "oklch(45% 0.014 84)",
+          "oklch(60% 0.016 84)",
+          "oklch(78% 0.016 84)",
+          "oklch(91% 0.02 84)",
+          "oklch(94.5% 0.015 84)",
+          "oklch(97% 0.01 84)"
+        ]
+      },
+      "bone-deep": {
+        "role": "neutral",
+        "displayName": "Recessed Bone",
+        "canonical": "#EAE3D4",
+        "tonalRamp": [
+          "oklch(18% 0.008 82)",
+          "oklch(31% 0.012 82)",
+          "oklch(46% 0.016 82)",
+          "oklch(62% 0.019 82)",
+          "oklch(76% 0.022 82)",
+          "oklch(86% 0.024 82)",
+          "oklch(91.5% 0.021 82)",
+          "oklch(96% 0.012 82)"
+        ]
+      },
+      "bone-sheet": {
+        "role": "neutral",
+        "displayName": "Crisp Sheet Bone",
+        "canonical": "#F8F5EE",
+        "tonalRamp": [
+          "oklch(18% 0.005 85)",
+          "oklch(32% 0.008 85)",
+          "oklch(48% 0.01 85)",
+          "oklch(64% 0.011 85)",
+          "oklch(79% 0.012 85)",
+          "oklch(90% 0.012 85)",
+          "oklch(96.8% 0.009 85)",
+          "oklch(98.5% 0.005 85)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Iron-Black Ink",
+        "canonical": "#1A1A1A",
+        "tonalRamp": [
+          "oklch(16% 0.002 80)",
+          "oklch(21.8% 0.002 80)",
+          "oklch(34% 0.003 80)",
+          "oklch(48% 0.003 80)",
+          "oklch(62% 0.003 80)",
+          "oklch(76% 0.002 80)",
+          "oklch(88% 0.002 80)",
+          "oklch(96% 0.001 80)"
+        ]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "Muted Slate Ink",
+        "canonical": "#52504B",
+        "tonalRamp": [
+          "oklch(17% 0.004 82)",
+          "oklch(28% 0.006 82)",
+          "oklch(43% 0.008 82)",
+          "oklch(54% 0.008 82)",
+          "oklch(66% 0.007 82)",
+          "oklch(78% 0.006 82)",
+          "oklch(89% 0.004 82)",
+          "oklch(96% 0.002 82)"
+        ]
+      },
+      "rule-ash": {
+        "role": "neutral",
+        "displayName": "Warm Ash Rule",
+        "canonical": "#C2BCB0",
+        "tonalRamp": [
+          "oklch(19% 0.006 84)",
+          "oklch(33% 0.01 84)",
+          "oklch(48% 0.013 84)",
+          "oklch(63% 0.015 84)",
+          "oklch(79.5% 0.016 84)",
+          "oklch(87% 0.014 84)",
+          "oklch(93% 0.01 84)",
+          "oklch(97% 0.005 84)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page thesis h1 headline only, set in bold Onest (700) with -0.03em tracking, 21ch measure, and balanced wrapping."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Major h2 section headings (A2-H1) in bold Onest (700) paired inline with bold JetBrains Mono rubric keys."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 method entries, rejection plates, checker cards, CIS panels, and upright semibold bank scripts."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Calm Cyrillic technical prose and step instructions capped at 64ch-66ch line measure."
+      },
+      "label": {
+        "displayName": "Label / Apparatus",
+        "purpose": "Uppercase JetBrains Mono buttons, keys, badges, table headers, margin notes, and tabular figures."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-printed",
+        "value": "180ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Primary and secondary button fill, text, and border color transitions."
+      },
+      {
+        "name": "duration-detent",
+        "value": "160ms ease",
+        "purpose": "Square detent (9x9px) active fill and border transition."
+      },
+      {
+        "name": "duration-progress",
+        "value": "150ms",
+        "purpose": "Reading-position progress bar width transition in left navigation rail."
+      },
+      {
+        "name": "duration-bracket",
+        "value": "200ms",
+        "purpose": "Right-margin SVG bracket and heading color transition on section change."
+      },
+      {
+        "name": "reduced-motion-clamp",
+        "value": "0.01ms",
+        "purpose": "Global transition and animation duration clamp under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "container-max", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Rubric Button",
+      "kind": "button",
+      "refersTo": "button-rubric",
+      "description": "High-emphasis action stamp with double-ruled inner frame and 5px outer rubric corner registration ticks.",
+      "html": "<button type=\"button\" class=\"ds-btn-rubric\"><span>СМОТРЕТЬ 7 СПОСОБОВ КЗ</span><span aria-hidden=\"true\">→</span></button>",
+      "css": ".ds-btn-rubric { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border: 1px solid var(--rubric, #C23A2A); background-color: var(--rubric, #C23A2A); color: var(--bone-sheet, #F8F5EE); padding: 0.7rem 1.2rem; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 0; outline: 1px solid rgba(248, 245, 238, 0.55); outline-offset: -4px; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; } .ds-btn-rubric::before { content: \"\"; position: absolute; inset: -3px; pointer-events: none; background: linear-gradient(var(--rubric, #C23A2A), var(--rubric, #C23A2A)) 0 0 / 5px 1px no-repeat, linear-gradient(var(--rubric, #C23A2A), var(--rubric, #C23A2A)) 0 0 / 1px 5px no-repeat, linear-gradient(var(--rubric, #C23A2A), var(--rubric, #C23A2A)) 100% 0 / 5px 1px no-repeat, linear-gradient(var(--rubric, #C23A2A), var(--rubric, #C23A2A)) 100% 0 / 1px 5px no-repeat, linear-gradient(var(--rubric, #C23A2A), var(--rubric, #C23A2A)) 0 100% / 5px 1px no-repeat, linear-gradient(var(--rubric, #C23A2A), var(--rubric, #C23A2A)) 0 100% / 1px 5px no-repeat, linear-gradient(var(--rubric, #C23A2A), var(--rubric, #C23A2A)) 100% 100% / 5px 1px no-repeat, linear-gradient(var(--rubric, #C23A2A), var(--rubric, #C23A2A)) 100% 100% / 1px 5px no-repeat; } .ds-btn-rubric:hover { background-color: var(--rubric-dark, #9E2B1E); border-color: var(--rubric-dark, #9E2B1E); } .ds-btn-rubric:focus-visible { outline: 1px solid var(--ink, #1A1A1A); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Iron-black 1px hairline action with 5px corner ticks that inverts to solid ink on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-ink\"><span>ПРОВЕРИТЬ СОВПАДЕНИЕ АДРЕСА</span><span aria-hidden=\"true\">+</span></button>",
+      "css": ".ds-btn-ink { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border: 1px solid var(--ink, #1A1A1A); background-color: transparent; color: var(--ink, #1A1A1A); padding: 0.7rem 1.15rem; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 0; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; } .ds-btn-ink::before { content: \"\"; position: absolute; inset: -3px; pointer-events: none; background: linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 0 / 5px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 0 / 1px 5px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 0 / 5px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 0 / 1px 5px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 100% / 5px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 100% / 1px 5px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 100% / 5px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 100% / 1px 5px no-repeat; } .ds-btn-ink:hover { background-color: var(--ink, #1A1A1A); color: var(--bone, #F3EEE3); } .ds-btn-ink:focus-visible { outline: 1px solid var(--rubric, #C23A2A); outline-offset: 2px; }"
+    },
+    {
+      "name": "Detent Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Sharp rectangular filter toggle combining a 9x9px printed square detent with inverted active ink fill.",
+      "html": "<div class=\"ds-chip-group\"><button type=\"button\" class=\"ds-chip ds-chip-active\"><span class=\"ds-detent ds-detent-active\"></span><span>ВСЕ (7)</span></button><button type=\"button\" class=\"ds-chip\"><span class=\"ds-detent\"></span><span>ОНЛАЙН PDF</span></button></div>",
+      "css": ".ds-chip-group { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--ink, #1A1A1A); background-color: var(--bone-sheet, #F8F5EE); color: var(--ink, #1A1A1A); padding: 6px 10px; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 0; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; } .ds-chip:hover { background-color: var(--bone-deep, #EAE3D4); } .ds-chip-active, .ds-chip-active:hover { background-color: var(--ink, #1A1A1A); color: var(--bone, #F3EEE3); } .ds-chip:focus-visible { outline: 1px solid var(--rubric, #C23A2A); outline-offset: 2px; } .ds-detent { display: inline-block; width: 9px; height: 9px; border: 1px solid var(--ink, #1A1A1A); background-color: var(--bone, #F3EEE3); flex-shrink: 0; } .ds-detent-active { background-color: var(--rubric, #C23A2A); border-color: var(--rubric, #C23A2A); }"
+    },
+    {
+      "name": "Reference Plate",
+      "kind": "card",
+      "refersTo": "ref-plate",
+      "description": "Primary Crisp Sheet Bone container framed by a 1px iron-black perimeter and 7px overshooting corner ticks.",
+      "html": "<article class=\"ds-ref-plate\"><div class=\"ds-ref-plate-head\"><span class=\"ds-ref-plate-key\">[A1]</span><span>СВОДКА СПОСОБОВ · КАЗАХСТАН</span></div><div class=\"ds-ref-plate-body\"><h3 class=\"ds-ref-plate-title\"><span class=\"ds-ref-plate-sub\">A1.1</span> Halyk Bank — выписка с адресом</h3><p class=\"ds-ref-plate-copy\">Официальная выписка по счёту из отделения банка с мокрой печатью и адресом проживания.</p></div></article>",
+      "css": ".ds-ref-plate { position: relative; border: 1px solid var(--ink, #1A1A1A); background-color: var(--bone-sheet, #F8F5EE); color: var(--ink, #1A1A1A); border-radius: 0; } .ds-ref-plate::before, .ds-ref-plate::after { content: \"\"; position: absolute; left: -4px; right: -4px; height: 7px; pointer-events: none; border-left: 1px solid var(--ink, #1A1A1A); border-right: 1px solid var(--ink, #1A1A1A); background: linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 3px / 7px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 3px / 7px 1px no-repeat; } .ds-ref-plate::before { top: -4px; } .ds-ref-plate::after { bottom: -4px; } .ds-ref-plate-head { display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--ink, #1A1A1A); background-color: var(--bone-deep, #EAE3D4); padding: 8px 14px; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; } .ds-ref-plate-key { color: var(--rubric, #C23A2A); } .ds-ref-plate-body { padding: 16px 20px; } .ds-ref-plate-title { margin: 0; font-family: var(--font-display, \"Onest\", sans-serif); font-size: 1.15rem; font-weight: 700; line-height: 1.26; letter-spacing: -0.015em; } .ds-ref-plate-sub { margin-right: 6px; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.75rem; font-weight: 700; color: var(--rubric, #C23A2A); } .ds-ref-plate-copy { margin: 8px 0 0; font-family: var(--font-sans, \"Golos Text\", sans-serif); font-size: 0.875rem; line-height: 1.55; color: var(--ink-slate, #52504B); }"
+    },
+    {
+      "name": "Double-Ruled Colophon Plate",
+      "kind": "card",
+      "refersTo": "ref-plate-double",
+      "description": "Ceremonial double-bordered bone plate with -5px inner 1px outline used for the full support colophon.",
+      "html": "<section class=\"ds-plate-double\"><div class=\"ds-plate-double-head\"><h2 class=\"ds-plate-double-title\"><span class=\"ds-plate-double-key\">G1</span>Поддержать справочник</h2><span class=\"ds-plate-double-meta\">ДОБРОВОЛЬНЫЙ ДОНАТ · 0 РЕКЛАМЫ</span></div><p class=\"ds-plate-double-copy\">Справочник остаётся бесплатным для всех разработчиков Казахстана и СНГ.</p></section>",
+      "css": ".ds-plate-double { position: relative; border: 1px solid var(--ink, #1A1A1A); background-color: var(--bone-sheet, #F8F5EE); outline: 1px solid var(--ink, #1A1A1A); outline-offset: -5px; padding: 28px 32px; border-radius: 0; } .ds-plate-double-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--ink, #1A1A1A); padding-bottom: 14px; } .ds-plate-double-title { margin: 0; font-family: var(--font-display, \"Onest\", sans-serif); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink, #1A1A1A); } .ds-plate-double-key { margin-right: 8px; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 0.875rem; font-weight: 700; color: var(--rubric, #C23A2A); } .ds-plate-double-meta { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 10px; letter-spacing: 0.08em; color: var(--ink-slate, #52504B); text-transform: uppercase; } .ds-plate-double-copy { margin: 14px 0 0; font-family: var(--font-sans, \"Golos Text\", sans-serif); font-size: 0.9375rem; line-height: 1.6; color: var(--ink-slate, #52504B); }"
+    },
+    {
+      "name": "Registration-Framed Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Monospace drafting input framed by 4px iron-black corner ticks that shifts to rubric border and sheet fill on focus.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-profile-name\">ФИО В PAYMENTS PROFILE</label><div class=\"ds-input-frame\"><input id=\"ds-profile-name\" class=\"ds-input\" type=\"text\" placeholder=\"IVANOV IVAN\" /></div></div>",
+      "css": ".ds-field-label { display: block; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #1A1A1A); } .ds-input-frame { position: relative; margin-top: 6px; } .ds-input-frame::before { content: \"\"; position: absolute; inset: -2px; pointer-events: none; background: linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 0 / 4px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 0 / 1px 4px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 0 / 4px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 0 / 1px 4px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 100% / 4px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 0 100% / 1px 4px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 100% / 4px 1px no-repeat, linear-gradient(var(--ink, #1A1A1A), var(--ink, #1A1A1A)) 100% 100% / 1px 4px no-repeat; } .ds-input { width: 100%; border: 1px solid var(--rule-ash, #C2BCB0); background-color: var(--bone, #F3EEE3); color: var(--ink, #1A1A1A); caret-color: var(--rubric, #C23A2A); padding: 8px 12px; font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 12px; border-radius: 0; transition: border-color 160ms ease, background-color 160ms ease; } .ds-input::placeholder { color: var(--ink-slate, #52504B); } .ds-input:focus { border-color: var(--rubric, #C23A2A); background-color: var(--bone-sheet, #F8F5EE); outline: none; }"
+    },
+    {
+      "name": "Running Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Sticky 52px reference masthead with symmetric 16px outer registration crosshairs, edition stamp, and hairline support action.",
+      "html": "<header class=\"ds-masthead\"><div class=\"ds-masthead-left\"><svg class=\"ds-crosshair\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"><circle cx=\"8\" cy=\"8\" r=\"4.5\"/><line x1=\"8\" y1=\"0.5\" x2=\"8\" y2=\"15.5\"/><line x1=\"0.5\" y1=\"8\" x2=\"15.5\" y2=\"8\"/></svg><span class=\"ds-masthead-brand\">VERIFY.DRUGOI.DEV</span><span class=\"ds-masthead-plus\">+</span><span class=\"ds-masthead-sub\">СПРАВОЧНИК GOOGLE PLAY KYC</span></div><div class=\"ds-masthead-edition\"><span>РЕД. XII·2026</span><span class=\"ds-masthead-sep\">/</span><span class=\"ds-masthead-region\">КАЗАХСТАН И СНГ</span></div><div class=\"ds-masthead-right\"><a href=\"#support\" class=\"ds-masthead-cta\">ПОДДЕРЖАТЬ <span class=\"ds-masthead-plus\">+</span></a><svg class=\"ds-crosshair\" aria-hidden=\"true\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"><circle cx=\"8\" cy=\"8\" r=\"4.5\"/><line x1=\"8\" y1=\"0.5\" x2=\"8\" y2=\"15.5\"/><line x1=\"0.5\" y1=\"8\" x2=\"15.5\" y2=\"8\"/></svg></div></header>",
+      "css": ".ds-masthead { display: flex; height: 52px; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--ink, #1A1A1A); background-color: rgba(243, 238, 227, 0.95); padding: 0 24px; font-family: var(--font-mono, \"JetBrains Mono\", monospace); color: var(--ink, #1A1A1A); } .ds-masthead-left, .ds-masthead-right, .ds-masthead-edition { display: flex; align-items: center; gap: 10px; } .ds-crosshair { width: 16px; height: 16px; flex-shrink: 0; color: var(--ink, #1A1A1A); } .ds-masthead-brand { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; } .ds-masthead-plus { color: var(--rubric, #C23A2A); } .ds-masthead-sub { font-size: 11px; letter-spacing: 0.08em; color: var(--ink-slate, #52504B); text-transform: uppercase; } .ds-masthead-edition { font-size: 11px; letter-spacing: 0.08em; color: var(--rubric-dark, #9E2B1E); text-transform: uppercase; } .ds-masthead-sep { color: var(--rule-ash, #C2BCB0); } .ds-masthead-region { color: var(--ink-slate, #52504B); } .ds-masthead-cta { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--ink, #1A1A1A); padding: 6px 12px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #1A1A1A); text-decoration: none; transition: background-color 160ms ease, color 160ms ease; } .ds-masthead-cta:hover { background-color: var(--ink, #1A1A1A); color: var(--bone, #F3EEE3); } .ds-masthead-cta:focus-visible { outline: 1px solid var(--rubric, #C23A2A); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ruling Rail Node & Margin Bracket",
+      "kind": "custom",
+      "refersTo": "ref-plate",
+      "description": "Signature 1px SVG ruling axis detent with bone-masked key label alongside a non-scaling SVG-bracketed margin note.",
+      "html": "<div class=\"ds-apparatus\"><svg class=\"ds-rail\" viewBox=\"0 0 48 110\" width=\"48\" height=\"110\" aria-hidden=\"true\"><line x1=\"24.5\" y1=\"4\" x2=\"24.5\" y2=\"106\" stroke=\"#C2BCB0\" stroke-width=\"1\"/><line x1=\"24.5\" y1=\"4\" x2=\"24.5\" y2=\"54\" stroke=\"#C23A2A\" stroke-width=\"1\"/><line x1=\"32\" y1=\"54.5\" x2=\"48\" y2=\"54.5\" stroke=\"#C23A2A\" stroke-width=\"1\"/><rect x=\"13.5\" y=\"28\" width=\"22\" height=\"13\" fill=\"#F3EEE3\"/><text x=\"24.5\" y=\"38\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"9.5\" font-weight=\"700\" fill=\"#C23A2A\">A1</text><rect x=\"16.5\" y=\"46\" width=\"16\" height=\"16\" fill=\"#F3EEE3\"/><rect x=\"17\" y=\"46.5\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"#C23A2A\" stroke-width=\"1\"/><rect x=\"20\" y=\"49.5\" width=\"9\" height=\"9\" fill=\"#C23A2A\" stroke=\"#C23A2A\" stroke-width=\"1\"/></svg><div class=\"ds-margin-note\"><svg class=\"ds-margin-bracket\" viewBox=\"0 0 12 100\" preserveAspectRatio=\"none\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" aria-hidden=\"true\"><path d=\"M11 1 H3 V99 H11\" vector-effect=\"non-scaling-stroke\"/><line x1=\"0\" y1=\"50\" x2=\"3\" y2=\"50\" vector-effect=\"non-scaling-stroke\"/></svg><div class=\"ds-margin-heading\">ПРИМ. 01 · ЗАПРЕТ НА ПРАВКУ PDF</div><p class=\"ds-margin-copy\">Никогда не вписывайте адрес в выписку в PDF-редакторе — Google анализирует шрифты и метаданные.</p></div></div>",
+      "css": ".ds-apparatus { display: flex; align-items: center; gap: 20px; background-color: var(--bone, #F3EEE3); padding: 12px 16px; } .ds-rail { flex-shrink: 0; } .ds-margin-note { position: relative; padding-left: 16px; max-width: 240px; } .ds-margin-bracket { position: absolute; top: 0; bottom: 0; left: 0; width: 12px; height: 100%; color: var(--rubric, #C23A2A); transition: color 200ms ease; } .ds-margin-heading { font-family: var(--font-mono, \"JetBrains Mono\", monospace); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rubric-dark, #9E2B1E); } .ds-margin-copy { margin: 6px 0 0; font-family: var(--font-sans, \"Golos Text\", sans-serif); font-size: 12px; line-height: 1.55; color: var(--ink-slate, #52504B); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Centre-Rail Reference Edition",
+    "overview": "verify.drugoi.dev is set as a precision printed reference edition drawn by a live 1px SVG ruling engine rather than a generic software documentation site. Every surface rests on warm unbleached bone paper inked in iron-black and rubric vermilion, organized around a keyed vertical ruling rail (A1–H1) and wide right-margin apparatus notes so a developer blocked on Google Play Console verification can scan options, jump to a bank workflow, and verify exact field alignment without visual noise.\n\nThe visual system rejects rounded SaaS cards, pastel status pills, drop shadows, emoji icons, and promotional clutter. Its authority comes from editorial precision: bold Onest neo-grotesque display headings (700) paired with calm Golos Text body prose and tabular JetBrains Mono apparatus keys, sharp 90-degree corners, and hairline rules punctuated by registration ticks and square detents. Compared with the initial direction notes, the shipped build darkened the recessed paper step (#EAE3D4), tightened secondary slate ink (#52504B), and lightened secondary ash hairlines (#C2BCB0) to maximize reading contrast across long technical guides.",
+    "keyCharacteristics": [
+      "Strict three-ink palette (unbleached bone paper, iron-black/slate ink, and rubric vermilion) with zero secondary chromatic accents.",
+      "Live 1px SVG ruling engine tracking scroll progress, section keys (A1–H1), horizontal leader ticks, and clickable square detents (□/■).",
+      "Strictly flat, zero-radius geometry (0px everywhere) with overshooting 1px corner registration ticks and double-ruled editorial plates.",
+      "Developer-forward Cyrillic-native type hierarchy pairing bold Onest headings (700), calm Golos Text reading prose (64ch–66ch), and tabular JetBrains Mono apparatus labels.",
+      "Restrained, single-axis state transitions (150ms–200ms) with complete prefers-reduced-motion clamping and zero hover lift or bounce."
+    ],
+    "rules": [
+      {
+        "name": "The Three-Ink Discipline Rule",
+        "body": "Restrict every surface, divider, and status indicator to bone paper, iron-black/slate ink, and rubric vermilion — never introduce secondary semantic greens, blues, or pastel status pills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Accessible Rubric Text Rule",
+        "body": "Reserve Rubric Vermilion (#C23A2A) for fills, 1px hairlines, and large keys; always step down to Deep Rubric (#9E2B1E) for small uppercase apparatus text on bone or rubric-tint backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tight-Tracked Bold Neo-Grotesque Rule",
+        "body": "Set all Onest display, headline, and title elements at bold weight (700) with tight negative tracking (-0.03em to -0.015em) and inline monospace keys (A1, B1, A1.1) rather than stacked uppercase eyebrow lines above headings; never apply synthetic italic to upright-only Onest.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "Apply tabular numerals (tabular-nums) in JetBrains Mono to every price, day count, section folio, method code, and checklist counter so vertical columns align cleanly without digit jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Centre-Rail Alignment Rule",
+        "body": "Anchor every top-level section (A1–H1) to the live 1px vertical ruling axis at crisp half-pixel alignment (x = 24.5 inside the 48px track) with an optically centered square detent and horizontal leader tick; always place an opaque Unbleached Bone (#F3EEE3) mask behind rail labels and active focus brackets so the axis never bisects text.",
+        "section": "layout"
+      },
+      {
+        "name": "The Zero-Shadow Paper Rule",
+        "body": "Never apply drop shadows, ambient glows, or hover elevation transforms; convey surface hierarchy solely through the three-step bone paper ramp and 1px hairline rules.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Full-Perimeter Rule",
+        "body": "Enclose every plate, callout box, and warning slip in a full four-sided 1px hairline border; never use rounded corners, pill shapes, or one-sided thick left accent stripes.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do enforce border-radius: 0px globally and pair primary plates and actions with 1px overshooting corner registration ticks (7px on plates, 5px on buttons, 4px on inputs).",
+      "Do restrict all UI colors to the nine bone, iron-black/slate, and rubric vermilion tokens, stepping small uppercase rubric labels down to Deep Rubric (#9E2B1E) for contrast.",
+      "Do set Onest display, section, and plate headings at bold weight (700) with tight negative tracking and inline JetBrains Mono rubric keys (A1, B1, A1.1).",
+      "Do apply tabular-nums in JetBrains Mono to all fees, day limits, folios, method codes, and checklist counters.",
+      "Do mask the 1px vertical SVG ruling axis with Unbleached Bone (#F3EEE3) behind every rail label and active focus bracket, and dispatch ruling:refresh whenever interactive filters or tabs change document height.",
+      "Do preserve full 100% opacity on all right-margin notes and convey section relevance exclusively through bracket (#C2BCB0 → #C23A2A) and heading (#1A1A1A → #9E2B1E) ink shifts."
+    ],
+    "donts": [
+      "Don't introduce rounded corners, pill-shaped badges, or circular icon buttons anywhere in the interface.",
+      "Don't add box-shadow, ambient glow rings, or translateY hover-lift animations; keep every surface strictly flat on the three-step bone paper ramp.",
+      "Don't add secondary chromatic accent colors (such as semantic green checkmarks, blue links, or amber banners) or one-sided thick left border stripes on warning callouts.",
+      "Don't stack uppercase category eyebrow kickers above h1, h2, or h3 headings; use inline monospace section keys instead.",
+      "Don't use emoji glyphs as UI icons, fabricate unverified screenshots or pass-rate statistics, or add paywall/upsell visual urgency to voluntary donation plates."
+    ]
+  }
+}

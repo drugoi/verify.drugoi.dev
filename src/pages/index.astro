@@ -8,556 +8,1155 @@ import { SCREEN_VISUAL_IDS } from "../config/screenshots";
 import { SITE_CONFIG } from "../config/site";
 import {
   APPEAL_EMAIL_TEMPLATE,
+  CHANNEL_TYPES,
+  FAQ_ITEMS,
   KZ_VERIFICATION_METHODS,
   REJECTION_CASES,
+  RELIABILITY_LEVELS,
   SOURCE_REFERENCES,
 } from "../data/verification";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const NAV_SECTIONS = [
+  { key: "A", sub: "A1", id: "kazakhstan", label: "Казахстан · 7 способов" },
+  { key: "B", sub: "B1", id: "checker", label: "Сверка и чеклист" },
+  { key: "C", sub: "C1", id: "rejections", label: "Отказы, SMS, Deadlock" },
+  { key: "D", sub: "D1", id: "cis", label: "Страны СНГ (5)" },
+  { key: "E", sub: "E1", id: "organizations", label: "ТОО и D-U-N-S" },
+  { key: "F", sub: "F1", id: "android-2026", label: "APK вне Play (2026)" },
+  { key: "G", sub: "G1", id: "support", label: "Поддержать проект" },
+  { key: "H", sub: "H1", id: "sources", label: "Источники" },
+] as const;
+
+const FILTER_COUNTS = {
+  all: KZ_VERIFICATION_METHODS.length,
+  high: KZ_VERIFICATION_METHODS.filter((m) => m.reliability === RELIABILITY_LEVELS.HIGH).length,
+  online: KZ_VERIFICATION_METHODS.filter(
+    (m) => m.channel === CHANNEL_TYPES.ONLINE || m.channel === CHANNEL_TYPES.HYBRID
+  ).length,
+  branch: KZ_VERIFICATION_METHODS.filter(
+    (m) => m.channel === CHANNEL_TYPES.BRANCH || m.channel === CHANNEL_TYPES.HYBRID
+  ).length,
+} as const;
+
+const MATRIX_STATUS: Record<(typeof KZ_VERIFICATION_METHODS)[number]["reliability"], string> = {
+  [RELIABILITY_LEVELS.HIGH]: "Высокая",
+  [RELIABILITY_LEVELS.MEDIUM]: "Средняя",
+  [RELIABILITY_LEVELS.FALLBACK]: "Резерв",
+};
+
+const MARGIN_NOTES = [
+  {
+    id: "note-pdf",
+    sections: ["kazakhstan"],
+    code: "Прим. 01 · Запрет на правку PDF",
+    body: "Никогда не вписывайте адрес в выписку в Photoshop или PDF-редакторе. Google анализирует шрифты и метаданные — за подделку аккаунт банят навсегда без апелляции.",
+  },
+  {
+    id: "note-fresh",
+    sections: ["kazakhstan", "checker"],
+    code: "Прим. 02 · Окно 60–90 дней и карандаш",
+    body: "Часть форм требует выписку не старше 60 дней. Выписка на русском — значит Payments Profile тоже на кириллице: сперва правьте профиль через значок карандаша.",
+  },
+  {
+    id: "note-sms",
+    sections: ["rejections"],
+    code: "Прим. 03 · SMS и Deadlock",
+    body: "В Казахстане коды Google стабильнее всего доходят на Activ / Kcell. При исчерпании попыток отвечайте (Reply) в ветку письма поддержки — новые тикеты закрывает бот.",
+  },
+  {
+    id: "note-cis-duns",
+    sections: ["cis", "organizations"],
+    code: "Прим. 04 · СНГ, выплаты и D\u2011U\u2011N\u2011S",
+    body: "В Грузии Play Merchant не поддерживает прямые выплаты, а для ТОО/ООО в КЗ и ЦА бесплатный D\u2011U\u2011N\u2011S (0 ₸) выдаёт Интерфакс-Казахстан — и снимает требование 12 тестировщиков.",
+  },
+  {
+    id: "note-2026",
+    sections: ["android-2026", "support", "sources"],
+    code: "Прим. 05 · APK вне Play 2026 и приватность",
+    body: "Подтверждённый аккаунт Play Console закроет базовую проверку Android Developer Verification 2026–2027. Чекер на странице работает полностью локально в браузере.",
+  },
+] as const;
 ---
 
-<BaseLayout>
-  {/* Hero */}
-  <section class="border-b border-stone-200/80 bg-white">
-    <div class="mx-auto max-w-5xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
-      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-900">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
-        <span>Проверено на {SITE_CONFIG.updatedLabel.toLowerCase()}</span>
-        <span class="text-emerald-400">·</span>
-        <span class="font-mono text-[11px]">Google Play Console KYC</span>
-      </div>
-
-      <h1 class="mt-5 max-w-3xl text-3xl font-extrabold tracking-tight text-stone-950 sm:text-5xl sm:leading-[1.08]">
-        Как подтвердить аккаунт разработчика Google Play в Казахстане и СНГ
-      </h1>
-
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg">
-        Паспорт РК отклоняют, потому что в нём нет адреса, адресные справки в ЦОН отменены, а обычные выписки банков без прописки. Собрали все рабочие способы <strong>Proof of Address</strong> на конец 2026 года — с пошаговыми экранами, сверкой профиля и разбором блокировок.
-      </p>
-
-      {/* Quick Scenario Navigation */}
-      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <a
-          href="#kazakhstan"
-          class="group rounded-2xl border border-stone-200 bg-stone-50/70 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-50/40"
+<BaseLayout ogType="website" includeFaqSchema={true}>
+  {/* Four-track Centre-Rail Reference Grid — main reading column first in DOM for AI/a11y, visually pinned to Track 3 via CSS Grid */}
+  <div class="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+    <div
+      id="reference-grid"
+      class="relative grid grid-cols-1 lg:grid-cols-[216px_48px_minmax(0,1fr)] xl:grid-cols-[216px_48px_minmax(0,1fr)_272px]"
+    >
+      {/* TRACK 3 (DOM-first): Calm Reading Column (62–72ch measure) */}
+      <div class="min-w-0 py-7 lg:col-start-3 lg:row-start-1 lg:pl-4 xl:pr-8">
+        {/* FIRST VIEWPORT: Thesis + Actions + Immediate Kazakhstan Decision Table */}
+        <section
+          id="kazakhstan"
+          data-rail-section
+          data-rail-key="A1"
+          data-rail-label="Казахстан · 7 способов"
+          class="scroll-mt-28 lg:scroll-mt-20"
         >
-          <div class="flex items-center justify-between">
-            <span class="text-lg">🇰🇿</span>
-            <span class="font-mono text-[11px] font-semibold text-emerald-700">7 способов →</span>
-          </div>
-          <div class="mt-2 text-sm font-bold text-stone-950 group-hover:text-emerald-950">
-            Казахстан (Физлицо)
-          </div>
-          <p class="mt-0.5 text-xs text-stone-500">Halyk, Freedom, Kaspi, SWIFT, страховка, eGov</p>
-        </a>
+          {/* H1 — bold 700 Onest display heading, zero eyebrow above */}
+          <h1 class="type-display max-w-[21ch] text-[var(--ink)]">
+            Как подтвердить аккаунт Google Play в Казахстане и СНГ
+          </h1>
 
-        <a
-          href="#checker"
-          class="group rounded-2xl border border-stone-200 bg-stone-50/70 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-50/40"
-        >
-          <div class="flex items-center justify-between">
-            <span class="text-lg">✏️</span>
-            <span class="font-mono text-[11px] font-semibold text-emerald-700">Чекер →</span>
+          {/* Signature 1px rubric divider with centered crosshair */}
+          <div class="rubric-rule mt-5 mb-4">
+            <svg
+              aria-hidden="true"
+              class="h-3.5 w-3.5 shrink-0 text-[var(--rubric)]"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+            >
+              <line x1="7" y1="1" x2="7" y2="13" />
+              <line x1="1" y1="7" x2="13" y2="7" />
+            </svg>
           </div>
-          <div class="mt-2 text-sm font-bold text-stone-950 group-hover:text-emerald-950">
-            Сверка адреса
-          </div>
-          <p class="mt-0.5 text-xs text-stone-500">Проверка Payments Profile vs документ до отправки</p>
-        </a>
 
-        <a
-          href="#cis"
-          class="group rounded-2xl border border-stone-200 bg-stone-50/70 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-50/40"
-        >
-          <div class="flex items-center justify-between">
-            <span class="text-lg">🌍</span>
-            <span class="font-mono text-[11px] font-semibold text-emerald-700">5 стран →</span>
+          <div class="mb-3.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-label tracking-[0.06em] text-[var(--ink-slate)] uppercase">
+            <span>
+              Обновлено: <time datetime={SITE_CONFIG.updatedIso} class="font-semibold text-[var(--ink)]">{SITE_CONFIG.updatedDateLabel}</time>
+            </span>
+            <span aria-hidden="true" class="text-[var(--rule-ash)]">·</span>
+            <span>
+              Автор: <a href={SITE_CONFIG.author.siteUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--ink)] hover:text-[var(--rubric-dark)] hover:underline">{SITE_CONFIG.author.name} ({SITE_CONFIG.author.handle})</a>
+            </span>
           </div>
-          <div class="mt-2 text-sm font-bold text-stone-950 group-hover:text-emerald-950">
-            Другие страны СНГ
-          </div>
-          <p class="mt-0.5 text-xs text-stone-500">РФ, Беларусь, Узбекистан, Грузия, Армения</p>
-        </a>
 
-        <a
-          href="#organizations"
-          class="group rounded-2xl border border-stone-200 bg-stone-50/70 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-50/40"
-        >
-          <div class="flex items-center justify-between">
-            <span class="text-lg">🏢</span>
-            <span class="font-mono text-[11px] font-semibold text-emerald-700">D-U-N-S →</span>
-          </div>
-          <div class="mt-2 text-sm font-bold text-stone-950 group-hover:text-emerald-950">
-            ТОО / ООО (без 12 тестеров)
-          </div>
-          <p class="mt-0.5 text-xs text-stone-500">Бесплатный D-U-N-S и отличия ИП vs ТОО</p>
-        </a>
-      </div>
-
-      {/* 4 Iron Rules Strip */}
-      <div class="mt-6 grid gap-2.5 rounded-2xl border border-stone-200/80 bg-[#FAFAF8] p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
-        <div class="flex items-start gap-2">
-          <span class="font-mono font-bold text-emerald-700">01</span>
-          <span class="text-stone-700"><strong>Свежесть ≤ 90 дней</strong> (лучше до 60 дней на дату отправки)</span>
-        </div>
-        <div class="flex items-start gap-2">
-          <span class="font-mono font-bold text-emerald-700">02</span>
-          <span class="text-stone-700"><strong>Совпадение 1-в-1</strong> с Google Payments Profile (и алфавит!)</span>
-        </div>
-        <div class="flex items-start gap-2">
-          <span class="font-mono font-bold text-red-600">03</span>
-          <span class="text-stone-700"><strong>Не редактируйте PDF</strong> — за правку адреса банят аккаунт навсегда</span>
-        </div>
-        <div class="flex items-start gap-2">
-          <span class="font-mono font-bold text-emerald-700">04</span>
-          <span class="text-stone-700"><strong>Без скриншотов</strong> — только оригинал PDF или фото с 4 углами</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="mx-auto max-w-5xl space-y-20 px-4 py-12 sm:px-6 sm:py-16">
-    {/* Section 1: Kazakhstan Methods */}
-    <section id="kazakhstan" class="scroll-mt-24">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
-            Раздел 01 · Казахстан (Личный аккаунт)
-          </span>
-          <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
-            7 способов подтвердить адрес (Proof of Address)
-          </h2>
-          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
-            Для шага <strong>ID</strong> подойдёт фото физического паспорта, удостоверения личности РК или прав (не цифровой документ из eGov!). А вот для второго шага — <strong>подтверждения адреса</strong> — используйте один из способов ниже, отсортированных по надёжности.
+          <p class="max-w-[64ch] text-base leading-[1.62] text-[var(--ink)]">
+            Подтвердить адрес (Proof of Address) в Google Play Console из Казахстана проще всего официальной выпиской из отделения <strong class="font-semibold">Halyk Bank</strong> (~1 000 ₸) или <strong class="font-semibold">Kaspi.kz</strong> (0 ₸), PDF-справкой с адресом в <strong class="font-semibold">Freedom SuperApp</strong>, страховым полисом либо счётом ЖКХ (по списку{" "}
+            <a
+              href={SOURCE_REFERENCES[0].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline decoration-[var(--rule-ash)] underline-offset-2 hover:text-[var(--rubric-dark)] hover:decoration-[var(--rubric-dark)]"
+            >Google Play Help</a>). Паспорт РК и стандартная выписка из приложения Kaspi отклоняются, потому что в них нет адреса проживания — ниже собраны все <strong class="font-semibold">7 рабочих способов</strong>, локальная сверка профиля, разбор отказов и гайд по СНГ.
           </p>
+
+          {/* Primary & Secondary Printed Actions */}
+          <div class="mt-5 flex flex-wrap items-center gap-3.5">
+            <a id="hero-primary-action" href="#methods-list" class="btn-rubric">
+              <span>Выбрать способ для КЗ</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#checker" class="btn-ink">
+              <span>Сверить адрес с профилем</span>
+              <span aria-hidden="true">+</span>
+            </a>
+          </div>
+
+          {/* FIRST-VIEWPORT PAYLOAD: [A1] Compact Kazakhstan Summary Matrix */}
+          <div class="ref-plate mt-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ink)] bg-[var(--bone-deep)] px-3.5 py-2">
+              <div class="font-mono text-label font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
+                <span class="mr-1.5 text-[var(--rubric)]">[A1]</span>
+                Сводка способов · Казахстан (Proof of Address)
+              </div>
+              <span class="font-mono text-label tracking-[0.06em] text-[var(--ink-slate)] uppercase">
+                Нажмите на способ → переход к шагам
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left">
+                <thead>
+                  <tr class="border-b border-[var(--rule-ash)] bg-[var(--bone)] font-mono text-label tracking-[0.08em] text-[var(--ink-slate)] uppercase">
+                    <th class="px-2.5 py-2 font-semibold sm:px-3">Код</th>
+                    <th class="px-2.5 py-2 font-semibold sm:px-3">Способ</th>
+                    <th class="hidden whitespace-nowrap px-3 py-2 font-semibold md:table-cell">Получение</th>
+                    <th class="hidden px-3 py-2 font-semibold sm:table-cell">Цена</th>
+                    <th class="px-2.5 py-2 text-right font-semibold sm:px-3">Проходимость</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--rule-ash)] text-xs">
+                  {
+                    KZ_VERIFICATION_METHODS.map((m, idx) => (
+                      <tr class="transition-colors hover:bg-[var(--bone)]">
+                        <td class="tabular whitespace-nowrap px-2.5 py-2 font-mono text-label font-bold text-[var(--rubric-dark)] sm:px-3">
+                          A1.{idx + 1}
+                        </td>
+                        <td class="px-2.5 py-2.5 sm:px-3">
+                          <a
+                            href={`#${m.id}`}
+                            class="font-medium text-[var(--ink)] underline-offset-2 hover:text-[var(--rubric-dark)] hover:underline"
+                          >
+                            {m.title}
+                          </a>
+                        </td>
+                        <td class="hidden whitespace-nowrap px-3 py-2 font-mono text-label text-[var(--ink-slate)] md:table-cell">
+                          {m.channel === CHANNEL_TYPES.ONLINE
+                            ? "Онлайн PDF"
+                            : m.channel === CHANNEL_TYPES.BRANCH
+                              ? "Отделение"
+                              : "Гибрид"}
+                        </td>
+                        <td class="tabular hidden whitespace-nowrap px-3 py-2 font-mono text-label text-[var(--ink)] sm:table-cell">
+                          {m.costLabel}
+                        </td>
+                        <td class="whitespace-nowrap px-2.5 py-2 text-right sm:px-3">
+                          <span
+                            class:list={[
+                              "inline-block border px-1.5 py-0.5 font-mono text-label font-bold uppercase",
+                              m.reliability === RELIABILITY_LEVELS.HIGH
+                                ? "border-[var(--rubric)] bg-[var(--rubric)] text-[var(--bone-sheet)]"
+                                : m.reliability === RELIABILITY_LEVELS.MEDIUM
+                                  ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--bone-sheet)]"
+                                  : "border-[var(--rule-ash)] bg-[var(--bone)] text-[var(--ink-slate)]",
+                            ]}
+                          >
+                            {MATRIX_STATUS[m.reliability]}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Mobile/Tablet In-Flow Critical Warning Slip (moves to right margin on xl:) */}
+          <div class="mt-5 border border-[var(--rubric)] bg-[var(--rubric-tint)] p-4 xl:hidden">
+            <div class="font-mono text-label font-bold tracking-[0.08em] text-[var(--rubric-dark)] uppercase">
+              Критическое предупреждение · Не редактируйте PDF
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink)]">
+              Никогда не вписывайте адрес в выписку через Photoshop, Canva или PDF-редактор. Google проверяет метаданные и шрифты: за подделку аккаунт разработчика блокируют навсегда без права апелляции.
+            </p>
+          </div>
+
+          {/* Detailed 7 Methods List + Printed Square-Detent Filter Bar */}
+          <div id="methods-list" class="mt-10 scroll-mt-28 lg:scroll-mt-20">
+            <div class="border-b border-[var(--ink)] pb-4">
+              <h2 class="type-headline text-[var(--ink)]">
+                <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">A2</span>
+                Пошаговые инструкции по банкам и документам
+              </h2>
+              <p class="mt-1 text-sm text-[var(--ink-slate)]">
+                Выберите фильтр по способу получения документа — все схемы проверены на практике.
+              </p>
+
+              <div
+                role="group"
+                aria-label="Фильтр способов верификации"
+                class="mt-4 flex flex-wrap gap-2"
+              >
+                <button
+                  type="button"
+                  data-filter="all"
+                  aria-pressed="true"
+                  class="inline-flex cursor-pointer items-center gap-1.5 border border-[var(--ink)] bg-[var(--ink)] px-2.5 py-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--bone)] uppercase"
+                >
+                  <span class="detent-sq" data-filter-detent data-active="true"></span>
+                  <span>Все ({FILTER_COUNTS.all})</span>
+                </button>
+                <button
+                  type="button"
+                  data-filter="best"
+                  aria-pressed="false"
+                  class="inline-flex cursor-pointer items-center gap-1.5 border border-[var(--ink)] bg-[var(--bone-sheet)] px-2.5 py-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--ink)] uppercase hover:bg-[var(--bone-deep)]"
+                >
+                  <span class="detent-sq" data-filter-detent data-active="false"></span>
+                  <span>Высокий шанс ({FILTER_COUNTS.high})</span>
+                </button>
+                <button
+                  type="button"
+                  data-filter="online"
+                  aria-pressed="false"
+                  class="inline-flex cursor-pointer items-center gap-1.5 border border-[var(--ink)] bg-[var(--bone-sheet)] px-2.5 py-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--ink)] uppercase hover:bg-[var(--bone-deep)]"
+                >
+                  <span class="detent-sq" data-filter-detent data-active="false"></span>
+                  <span>Онлайн PDF ({FILTER_COUNTS.online})</span>
+                </button>
+                <button
+                  type="button"
+                  data-filter="branch"
+                  aria-pressed="false"
+                  class="inline-flex cursor-pointer items-center gap-1.5 border border-[var(--ink)] bg-[var(--bone-sheet)] px-2.5 py-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--ink)] uppercase hover:bg-[var(--bone-deep)]"
+                >
+                  <span class="detent-sq" data-filter-detent data-active="false"></span>
+                  <span>Отделение ({FILTER_COUNTS.branch})</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-2">
+              {
+                KZ_VERIFICATION_METHODS.map((method, index) => (
+                  <MethodCard method={method} index={index} />
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <DonationBlock variant="compact" />
+          </div>
+        </section>
+
+        {/* SECTION B: Payments Profile <-> Document Checker & Checklist */}
+        <section
+          id="checker"
+          data-rail-section
+          data-rail-key="B1"
+          data-rail-label="Сверка адреса и чеклист"
+          class="mt-14 scroll-mt-28 lg:scroll-mt-20 border-t-2 border-[var(--ink)] pt-8"
+        >
+          <h2 class="type-headline text-[var(--ink)]">
+            <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">B1</span>
+            Проверка совпадения адреса перед загрузкой
+          </h2>
+          <p class="mt-2 max-w-[64ch] text-body leading-relaxed text-[var(--ink-slate)]">
+            Главная причина отказов по валидной выписке — расхождение между вашим Google Payments Profile и загружаемым документом. Перед отправкой PDF приведите поля профиля к точному виду из выписки.
+          </p>
+
+          <div class="mt-5">
+            <ScreenVisual visualId={SCREEN_VISUAL_IDS.PAYMENTS_PROFILE_PENCIL} plateIndex="VIII" />
+          </div>
+
+          <div class="mt-6">
+            <AddressChecker />
+          </div>
+        </section>
+
+        {/* SECTION C: Rejections, SMS & Deadlock Recovery */}
+        <section
+          id="rejections"
+          data-rail-section
+          data-rail-key="C1"
+          data-rail-label="Отказы, SMS и Deadlock"
+          class="mt-14 scroll-mt-28 lg:scroll-mt-20 border-t-2 border-[var(--ink)] pt-8"
+        >
+          <h2 class="type-headline text-[var(--ink)]">
+            <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">C1</span>
+            Отказы в проверке, проблемы с SMS и блокировка формы (Deadlock)
+          </h2>
+          <p class="mt-2 max-w-[64ch] text-body leading-relaxed text-[var(--ink-slate)]">
+            Если Google уже отклонил документы или SMS-код не приходит — не нажимайте «Повторить» наугад: после 2–3 отказов подряд форма загрузки блокируется.{" "}
+            <a href="/rejections/" class="font-medium text-[var(--ink)] underline decoration-[var(--rule-ash)] underline-offset-2 hover:text-[var(--rubric-dark)]">
+              Отдельная страница по отказам и Deadlock →
+            </a>
+          </p>
+
+          {/* Zero eyebrows above <h3> and natural vertical rhythm (no justify-between void) */}
+          <div class="mt-6 grid gap-5 md:grid-cols-2">
+            {
+              REJECTION_CASES.map((item, idx) => (
+                <article class="ref-plate flex flex-col gap-3 p-4 sm:p-5">
+                  <div>
+                    <h3 class="font-display text-lg leading-snug font-bold text-[var(--ink)]">
+                      <span class="mr-2 font-mono text-xs font-bold text-[var(--rubric)]">
+                        C1.{idx + 1}
+                      </span>
+                      {item.symptom}
+                    </h3>
+                    <div class="mt-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--ink-slate)] uppercase">
+                      Текст ошибки в консоли: {item.codeLabel}
+                    </div>
+                  </div>
+
+                  <p class="border-t border-[var(--rule-ash)] pt-3 text-xs leading-relaxed text-[var(--ink-slate)]">
+                    <strong class="text-[var(--ink)]">Причина:</strong> {item.realCause}
+                  </p>
+
+                  <ol class="space-y-1.5 border-t border-[var(--rule-ash)] pt-3 text-xs leading-relaxed text-[var(--ink)]">
+                    {item.fixSteps.map((step, sIdx) => (
+                      <li class="flex gap-2">
+                        <span class="tabular font-mono font-bold text-[var(--rubric)]">
+                          {sIdx + 1}.
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+              ))
+            }
+          </div>
+
+          {/* Copyable English Appeal Email Template */}
+          <div class="ref-plate mt-6 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ink)] pb-3">
+              <div>
+                <h3 class="font-display text-base font-bold text-[var(--ink)] sm:text-lg">
+                  <span class="mr-2 font-mono text-xs font-bold text-[var(--rubric)]">C2</span>
+                  Шаблон письма в поддержку на английском (Reply в ветку отказа)
+                </h3>
+                <p class="mt-0.5 text-xs text-[var(--ink-slate)]">
+                  Отвечайте строго в существующее письмо Google Play Support — новые тикеты закрывает бот. Перед отправкой замените поля в квадратных скобках <code class="font-mono">[...]</code> на свои данные.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-copy-text={APPEAL_EMAIL_TEMPLATE}
+                class="btn-ink"
+              >
+                Скопировать письмо
+              </button>
+            </div>
+            <pre class="mt-3 overflow-x-auto border border-[var(--rule-ash)] bg-[var(--bone)] p-3.5 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[var(--ink)]">{APPEAL_EMAIL_TEMPLATE}</pre>
+          </div>
+        </section>
+
+        {/* SECTION D: CIS Countries */}
+        <section
+          id="cis"
+          data-rail-section
+          data-rail-key="D1"
+          data-rail-label="Страны СНГ (5)"
+          class="mt-14 scroll-mt-28 lg:scroll-mt-20 border-t-2 border-[var(--ink)] pt-8"
+        >
+          <h2 class="type-headline text-[var(--ink)]">
+            <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">D1</span>
+            Особенности верификации в странах СНГ
+          </h2>
+          <p class="mt-2 max-w-[64ch] text-body leading-relaxed text-[var(--ink-slate)]">
+            Подходы к подтверждению адреса, оплате взноса $25 и получению выплат в России, Беларуси, Узбекистане, Грузии и Армении.{" "}
+            <a href="/cis/" class="font-medium text-[var(--ink)] underline decoration-[var(--rule-ash)] underline-offset-2 hover:text-[var(--rubric-dark)]">
+              Открыть сводный гид по 5 странам СНГ →
+            </a>
+          </p>
+
+          <div class="mt-6">
+            <CisTabs />
+          </div>
+        </section>
+
+        {/* SECTION E: Organizations & Free D-U-N-S */}
+        <section
+          id="organizations"
+          data-rail-section
+          data-rail-key="E1"
+          data-rail-label="ТОО и бесплатный D-U-N-S"
+          class="mt-14 scroll-mt-28 lg:scroll-mt-20 border-t-2 border-[var(--ink)] pt-8"
+        >
+          <h2 class="type-headline text-[var(--ink)]">
+            <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">E1</span>
+            Аккаунт организации (ТОО / ООО) и бесплатный D-U-N-S
+          </h2>
+          <p class="mt-2 max-w-[64ch] text-body leading-relaxed text-[var(--ink-slate)]">
+            Если у вас есть ТОО в Казахстане или ООО в СНГ, корпоративный аккаунт освобождает от требования 12 тестировщиков на 14 дней и не показывает ваш домашний адрес на странице приложения.{" "}
+            <a href="/duns/" class="font-medium text-[var(--ink)] underline decoration-[var(--rule-ash)] underline-offset-2 hover:text-[var(--rubric-dark)]">
+              Подробная инструкция по D-U-N-S →
+            </a>
+          </p>
+
+          {/* Comparison Table — clean horizontal scroll with generous min-width on 390px mobile */}
+          <div class="ref-plate mt-5">
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[540px] border-collapse text-left text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--ink)] bg-[var(--bone-deep)] font-mono text-label tracking-[0.08em] text-[var(--ink)] uppercase">
+                    <th class="px-4 py-3 font-bold">Параметр</th>
+                    <th class="px-4 py-3 font-bold">Личный аккаунт (Personal)</th>
+                    <th class="px-4 py-3 font-bold text-[var(--rubric-dark)]">
+                      Организация (ТОО / ООО)
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--rule-ash)]">
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-[var(--ink)]">
+                      12 тестировщиков на 14 дней
+                    </td>
+                    <td class="px-4 py-3 text-[var(--ink-slate)]">Обязательно для новых аккаунтов</td>
+                    <td class="px-4 py-3 font-semibold text-[var(--ink)]">
+                      Не требуется (публикация сразу в Google Play)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-[var(--ink)]">
+                      Данные на странице приложения
+                    </td>
+                    <td class="px-4 py-3 text-[var(--ink-slate)]">
+                      Имя, страна (и адрес при монетизации)
+                    </td>
+                    <td class="px-4 py-3 text-[var(--ink)]">
+                      Название юрлица, юр. адрес, корпоративный email
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-[var(--ink)]">
+                      Обязательный идентификатор
+                    </td>
+                    <td class="px-4 py-3 text-[var(--ink-slate)]">
+                      Паспорт/ID + Proof of Address + Android-устройство
+                    </td>
+                    <td class="px-4 py-3 text-[var(--ink)]">
+                      Номер D-U-N-S (9 цифр) + сайт компании + ID представителя
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-semibold text-[var(--ink)]">Регистрационный взнос</td>
+                    <td class="tabular px-4 py-3 font-mono text-[var(--ink)]">$25 единоразово</td>
+                    <td class="tabular px-4 py-3 font-mono text-[var(--ink)]">$25 единоразово</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="mt-5">
+            <ScreenVisual visualId={SCREEN_VISUAL_IDS.ORG_DUNS_FLOW} plateIndex="IX" />
+          </div>
+
+          <div class="ref-plate mt-5 p-5">
+            <h3 class="font-display text-base font-bold text-[var(--ink)] sm:text-lg">
+              <span class="mr-2 font-mono text-xs font-bold text-[var(--rubric)]">E2</span>
+              Как получить D-U-N-S в Казахстане и Центральной Азии бесплатно (0 ₸)
+            </h3>
+            <ol class="mt-3 space-y-2.5 text-sm leading-relaxed text-[var(--ink)]">
+              <li class="flex gap-3">
+                <span class="tabular font-mono font-bold text-[var(--rubric)]">01</span>
+                <span>
+                  Проверьте, нет ли номера уже в базе Dun &amp; Bradstreet: введите название ТОО латиницей или БИН на <code class="border border-[var(--rule-ash)] bg-[var(--bone)] px-1 font-mono text-xs">dnb.com/duns</code>.
+                </span>
+              </li>
+              <li class="flex gap-3">
+                <span class="tabular font-mono font-bold text-[var(--rubric)]">02</span>
+                <span>
+                  Если номера нет — подайте бесплатную заявку через официального партнёра D&amp;B в регионе: <strong class="font-semibold">Интерфакс-Казахстан</strong> (курирует КЗ, Узбекистан, Кыргызстан, Армению и ряд стран СНГ). Не платите посредникам $100–$300 за стандартный выпуск.
+                </span>
+              </li>
+              <li class="flex gap-3">
+                <span class="tabular font-mono font-bold text-[var(--rubric)]">03</span>
+                <span>
+                  Стандартный бесплатный выпуск занимает до 30 календарных дней; платное ускорение нужно только при срочном релизе.
+                </span>
+              </li>
+              <li class="flex gap-3">
+                <span class="tabular font-mono font-bold text-[var(--rubric)]">04</span>
+                <span>
+                  После получения номера проверьте, чтобы название юрлица и юридический адрес в D&amp;B совпадали с данными Google Payments Profile. Заранее подготовьте доменный email (например, <code class="border border-[var(--rule-ash)] bg-[var(--bone)] px-1 font-mono text-xs">dev@company.kz</code>) и живой сайт компании.
+                </span>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        {/* SECTION F: Android Developer Verification 2026–2027 (Sideloading) */}
+        <section
+          id="android-2026"
+          data-rail-section
+          data-rail-key="F1"
+          data-rail-label="APK вне Play (2026–2027)"
+          class="mt-14 scroll-mt-28 lg:scroll-mt-20 border-t-2 border-[var(--ink)] pt-8"
+        >
+          <h2 class="type-headline text-[var(--ink)]">
+            <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">F1</span>
+            Верификация для приложений вне Google Play (2026–2027)
+          </h2>
+          <p class="mt-2 max-w-[64ch] text-body leading-relaxed text-[var(--ink-slate)]">
+            В 2026 году Google запустил отдельную программу <strong class="text-[var(--ink)]">Android Developer Verification</strong>: теперь подтверждение личности разработчика и регистрация package name требуются даже для APK, распространяемых вне Google Play (сайты, сторонние магазины).
+          </p>
+
+          <div class="mt-5 grid gap-4 sm:grid-cols-3">
+            <div class="ref-plate p-4">
+              <div class="tabular font-mono text-label font-bold text-[var(--rubric-dark)] uppercase">
+                Март 2026
+              </div>
+              <div class="mt-1 font-display text-base font-bold text-[var(--ink)]">
+                Запуск новой консоли
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-slate)]">
+                Открыта регистрация для разработчиков, распространяющих APK напрямую вне Google Play (включая бесплатный студенческий/хобби-уровень с лимитом установок).
+              </p>
+            </div>
+
+            <div class="ref-plate p-4">
+              <div class="tabular font-mono text-label font-bold text-[var(--rubric-dark)] uppercase">
+                Сентябрь 2026
+              </div>
+              <div class="mt-1 font-display text-base font-bold text-[var(--ink)]">
+                Первая волна блокировок
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-slate)]">
+                На сертифицированных Android-устройствах в Бразилии, Индонезии, Сингапуре и Таиланде неверифицированные APK больше не устанавливаются стандартным способом.
+              </p>
+            </div>
+
+            <div class="border border-[var(--rubric)] bg-[var(--rubric-tint)] p-4">
+              <div class="tabular font-mono text-label font-bold text-[var(--rubric-dark)] uppercase">
+                2027 · Глобально
+              </div>
+              <div class="mt-1 font-display text-base font-bold text-[var(--ink)]">
+                Распространение на весь мир
+              </div>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink)]">
+                Включая Казахстан и страны СНГ. Если у вас уже есть подтверждённый аккаунт Google Play Console — повторно проходить базовую проверку личности не потребуется.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION G: Double-Ruled Unbleached-Bone Support Plate */}
+        <div class="mt-14">
+          <DonationBlock variant="full" />
         </div>
 
-        {/* Filter pills */}
-        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Фильтр способов">
-          <button
-            type="button"
-            data-filter-btn="all"
-            class="cursor-pointer rounded-xl border border-stone-900 bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
-          >
-            Все ({KZ_VERIFICATION_METHODS.length})
-          </button>
-          <button
-            type="button"
-            data-filter-btn="online"
-            class="cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300"
-          >
-            Только онлайн
-          </button>
-          <button
-            type="button"
-            data-filter-btn="branch"
-            class="cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300"
-          >
-            В отделении
-          </button>
-          <button
-            type="button"
-            data-filter-btn="high"
-            class="cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300"
-          >
-            Макс. надёжность
-          </button>
-        </div>
+        {/* SECTION H: Visible FAQ + Official Sources & Attribution */}
+        <section
+          id="sources"
+          data-rail-section
+          data-rail-key="H1"
+          data-rail-label="Частые вопросы и источники"
+          class="mt-14 scroll-mt-28 lg:scroll-mt-20 border-t border-[var(--ink)] pt-8 pb-6"
+        >
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 class="font-display text-xl font-bold text-[var(--ink)] sm:text-2xl">
+              <span class="mr-2 font-mono text-xs font-bold text-[var(--rubric)]">H1</span>
+              Частые вопросы (FAQ) и официальные источники
+            </h2>
+            <a
+              href="/faq/"
+              class="font-mono text-label font-semibold tracking-[0.06em] text-[var(--rubric-dark)] uppercase hover:underline"
+            >
+              Отдельная страница FAQ →
+            </a>
+          </div>
+
+          <div class="mt-5 divide-y divide-[var(--rule-ash)] border-y border-[var(--ink)]">
+            {
+              FAQ_ITEMS.map((faq) => (
+                <div class="py-4">
+                  <h3 class="font-display text-base font-bold text-[var(--ink)]">
+                    {faq.question}
+                  </h3>
+                  <p class="mt-1.5 max-w-[64ch] text-sm leading-relaxed text-[var(--ink-slate)]">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-[var(--ink)]">
+              Официальные источники и первоисточник идеи
+            </h3>
+            <a
+              href="/changelog/"
+              class="font-mono text-label font-semibold tracking-[0.06em] text-[var(--ink-slate)] uppercase hover:text-[var(--rubric-dark)] hover:underline"
+            >
+              Журнал обновлений →
+            </a>
+          </div>
+
+          <ul class="mt-3 divide-y divide-[var(--rule-ash)] border-y border-[var(--rule-ash)]">
+            {
+              SOURCE_REFERENCES.map((src, idx) => (
+                <li class="flex flex-col justify-between gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-4">
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-medium text-[var(--ink)] underline-offset-2 hover:text-[var(--rubric-dark)] hover:underline"
+                  >
+                    <span class="tabular mr-2 font-mono text-label font-bold text-[var(--rubric)]">
+                      [{idx + 1}]
+                    </span>
+                    {src.title}
+                  </a>
+                  <span class="font-mono text-label text-[var(--ink-slate)] sm:max-w-[260px] sm:shrink-0 sm:text-right">
+                    {src.note}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
       </div>
 
-      {/* Quick comparison matrix */}
-      <div class="mt-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
-        <table class="w-full min-w-[600px] border-collapse text-left text-xs">
-          <thead>
-            <tr class="border-b border-stone-200 bg-stone-50 font-mono text-[11px] uppercase tracking-wider text-stone-500">
-              <th class="px-4 py-3">Способ</th>
-              <th class="px-4 py-3">Где получить</th>
-              <th class="px-4 py-3">Время / цена</th>
-              <th class="px-4 py-3">Проходимость</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-stone-100">
-            {KZ_VERIFICATION_METHODS.map((method) => (
-              <tr class="transition-colors hover:bg-stone-50/70">
-                <td class="px-4 py-3 font-semibold text-stone-900">
-                  <a href={`#method-${method.id}`} class="hover:text-emerald-700 hover:underline">
-                    0{method.rank}. {method.title}
-                  </a>
-                </td>
-                <td class="px-4 py-3 text-stone-600">{method.channelLabel}</td>
-                <td class="px-4 py-3 font-mono text-stone-600">
-                  {method.timeEstimate} · {method.costLabel}
-                </td>
-                <td class="px-4 py-3">
-                  <span
+      {/* TRACK 1: Sticky Left Keyed Navigation Rail (placed visually in Col 1 via CSS Grid) */}
+      <aside
+        aria-label="Оглавление справочника"
+        class="hidden border-r border-[var(--rule-ash)] pr-5 pt-7 pb-10 lg:col-start-1 lg:row-start-1 lg:block"
+      >
+        <div class="sticky top-[76px] flex min-h-[calc(100vh-112px)] flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between border-b border-[var(--ink)] pb-2 font-mono text-label font-bold tracking-[0.1em] text-[var(--ink)] uppercase">
+              <span>Разделы A–H</span>
+              <span class="text-[var(--rubric)]">XII·2026</span>
+            </div>
+
+            <nav class="mt-3 space-y-0.5">
+              {
+                NAV_SECTIONS.map((item, idx) => (
+                  <a
+                    href={`#${item.id}`}
+                    data-nav-link={item.id}
+                    aria-current={idx === 0 ? "location" : undefined}
                     class:list={[
-                      "inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
-                      method.reliability === "high" && "bg-emerald-50 text-emerald-800",
-                      method.reliability === "medium" && "bg-amber-50 text-amber-800",
-                      method.reliability === "fallback" && "bg-stone-100 text-stone-700",
+                      "group flex items-center gap-2.5 border-l-2 py-2 pl-2.5 text-xs transition-colors",
+                      idx === 0
+                        ? "border-[var(--rubric)] bg-[var(--bone-deep)] font-semibold text-[var(--ink)]"
+                        : "border-transparent text-[var(--ink-slate)] hover:border-[var(--ink)] hover:text-[var(--ink)]",
                     ]}
                   >
-                    {method.reliabilityLabel}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+                    <span
+                      class="detent-sq"
+                      data-nav-detent={item.id}
+                      data-active={idx === 0 ? "true" : "false"}
+                    />
+                    <span class="font-mono text-label font-bold text-[var(--rubric-dark)]">
+                      {item.key}
+                    </span>
+                    <span class="truncate">{item.label}</span>
+                  </a>
+                ))
+              }
+            </nav>
 
-      {/* Method Cards */}
-      <div class="mt-8 space-y-6">
-        {KZ_VERIFICATION_METHODS.map((method) => (
-          <MethodCard method={method} />
-        ))}
-      </div>
-
-      {/* Compact donation callout right after the core value */}
-      <div class="mt-8">
-        <DonationBlock variant="compact" />
-      </div>
-    </section>
-
-    {/* Section 2: Payments Profile Sync & Interactive Checker */}
-    <section id="checker" class="scroll-mt-24">
-      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
-        Раздел 02 · Главная причина 80% отказов
-      </span>
-      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
-        Сверьте Google Payments Profile ДО загрузки документа
-      </h2>
-      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
-        Даже идеальную выписку из Halyk Bank отклонят, если в документе написано <code class="rounded bg-stone-200/70 px-1.5 py-0.5 font-mono text-xs">45 Abay Ave, Apt 12</code>, а в вашем старом Google Payments Profile — <code class="rounded bg-stone-200/70 px-1.5 py-0.5 font-mono text-xs">ул. Абая 45</code>. Правьте профиль через иконку карандаша прямо перед загрузкой.
-      </p>
-
-      <div class="mt-6">
-        <ScreenVisual id={SCREEN_VISUAL_IDS.PAYMENTS_PROFILE_PENCIL} />
-      </div>
-
-      <div class="mt-6">
-        <AddressChecker />
-      </div>
-    </section>
-
-    {/* Section 3: Rejections, SMS, Device Verification & Appeal */}
-    <section id="rejections" class="scroll-mt-24">
-      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
-        Раздел 03 · Отказы, SMS и Android-устройство
-      </span>
-      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
-        Если документы отклонили, не приходит SMS или заблокировали попытки
-      </h2>
-
-      {/* Device verification quick callout */}
-      <div class="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
-        <div class="flex flex-wrap items-start justify-between gap-4">
-          <div class="max-w-2xl">
-            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-              Обязательно для новых личных аккаунтов
-            </span>
-            <h3 class="mt-1 text-lg font-bold text-stone-950">
-              Подтверждение доступа к Android-устройству
-            </h3>
-            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">
-              Для личных аккаунтов Google Play просит подтвердить, что у вас есть реальный Android-смартфон: установите официальное приложение <strong>Google Play Console</strong> из Play Store на телефон, войдите в тот же аккаунт и нажмите «Подтвердить устройство». Эмуляторы Android Studio не подходят.
-            </p>
-          </div>
-          <span class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 font-mono text-xs font-semibold text-stone-700">
-            Порядок: ID → Устройство → Телефон
-          </span>
-        </div>
-      </div>
-
-      {/* Rejection cards */}
-      <div class="mt-6 grid gap-4 md:grid-cols-2">
-        {REJECTION_CASES.map((item) => (
-          <div class="flex flex-col rounded-3xl border border-stone-200/90 bg-white p-6 shadow-xs">
-            <span class="w-fit rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-red-700">
-              {item.codeLabel}
-            </span>
-            <h3 class="mt-3 text-base font-bold leading-snug text-stone-950">{item.symptom}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-stone-600">
-              <strong class="text-stone-800">Причина:</strong> {item.realCause}
-            </p>
-            <div class="mt-4 border-t border-stone-100 pt-3">
-              <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
-                Как исправить
+            <div class="mt-6 border-t border-[var(--rule-ash)] pt-4 font-mono text-label leading-relaxed text-[var(--ink-slate)]">
+              <div class="font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
+                Условные знаки
               </div>
-              <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-stone-700">
-                {item.fixSteps.map((step, idx) => (
-                  <li class="flex items-start gap-2">
-                    <span class="font-mono font-bold text-emerald-700">{idx + 1}.</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Appeal template */}
-      <div class="mt-6 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-stone-50 px-6 py-4">
-          <div>
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-              Шаблон ответа в ветку Google Play Support
-            </div>
-            <h3 class="mt-0.5 text-base font-bold text-stone-950">
-              Запрос на сброс попыток (Verification Deadlock)
-            </h3>
-          </div>
-          <button
-            type="button"
-            data-copy-text={APPEAL_EMAIL_TEMPLATE}
-            class="cursor-pointer rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-stone-800"
-          >
-            Скопировать письмо
-          </button>
-        </div>
-        <pre class="overflow-x-auto p-6 font-mono text-xs leading-relaxed text-stone-700">{APPEAL_EMAIL_TEMPLATE}</pre>
-      </div>
-    </section>
-
-    {/* Section 4: CIS Countries */}
-    <section id="cis" class="scroll-mt-24">
-      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
-        Раздел 04 · Другие страны СНГ
-      </span>
-      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
-        Верификация в России, Беларуси, Узбекистане, Грузии и Армении
-      </h2>
-      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
-        У каждой страны свои рабочие банки и ограничения по оплате/выплатам. Выберите страну, чтобы посмотреть проверенный набор документов на декабрь 2026.
-      </p>
-
-      <div class="mt-6">
-        <CisTabs />
-      </div>
-    </section>
-
-    {/* Section 5: Organizations & D-U-N-S */}
-    <section id="organizations" class="scroll-mt-24">
-      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
-        Раздел 05 · Юрлица, ТОО, ООО и ИП
-      </span>
-      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
-        Аккаунт организации и бесплатный D-U-N-S
-      </h2>
-      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
-        Если вы разрабатываете коммерческие приложения, финтех, медицину, VPN или просто не хотите проходить 14-дневное закрытое тестирование с 12 тестировщиками — регистрируйте аккаунт организации.
-      </p>
-
-      <div class="mt-6">
-        <ScreenVisual id={SCREEN_VISUAL_IDS.ORG_DUNS_FLOW} />
-      </div>
-
-      {/* Personal vs Organization comparison */}
-      <div class="mt-6 overflow-x-auto rounded-3xl border border-stone-200 bg-white shadow-xs">
-        <table class="w-full min-w-[580px] border-collapse text-left text-xs sm:text-sm">
-          <thead>
-            <tr class="border-b border-stone-200 bg-stone-50 font-mono text-[11px] uppercase tracking-wider text-stone-500">
-              <th class="px-5 py-3.5">Критерий</th>
-              <th class="px-5 py-3.5">Личный аккаунт (Personal)</th>
-              <th class="px-5 py-3.5">Организация (Organization)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-stone-100">
-            <tr>
-              <td class="px-5 py-3.5 font-semibold text-stone-900">12 тестировщиков × 14 дней</td>
-              <td class="px-5 py-3.5 text-amber-800">Обязательно для каждого приложения</td>
-              <td class="px-5 py-3.5 font-semibold text-emerald-800">Не требуется — сразу в прод</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-3.5 font-semibold text-stone-900">Что видно в Google Play</td>
-              <td class="px-5 py-3.5 text-stone-700">Юридическое ФИО и страна (полный адрес, если есть монетизация)</td>
-              <td class="px-5 py-3.5 text-stone-700">Название компании, юр. адрес, сайт, телефон и email</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-3.5 font-semibold text-stone-900">Номер D-U-N-S</td>
-              <td class="px-5 py-3.5 text-stone-700">Не нужен</td>
-              <td class="px-5 py-3.5 text-stone-700">Обязателен (бесплатно, до 30 раб. дней)</td>
-            </tr>
-            <tr>
-              <td class="px-5 py-3.5 font-semibold text-stone-900">ИП в Казахстане</td>
-              <td class="px-5 py-3.5 text-stone-700">Подходит без проблем</td>
-              <td class="px-5 py-3.5 text-stone-700">Надёжнее ТОО; ИП с талоном и D-U-N-S проходит не всегда (в Apple ИП — строго Individual)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      {/* Where to get free D-U-N-S */}
-      <div class="mt-6 grid gap-4 md:grid-cols-2">
-        <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
-          <h3 class="text-base font-bold text-stone-950">Где получить D-U-N-S бесплатно</h3>
-          <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-stone-700 sm:text-sm">
-            <li>
-              <strong>Казахстан, Узбекистан, Кыргызстан, Армения, Грузия, Азербайджан:</strong> через официального представителя D&amp;B — <strong>Интерфакс-Казахстан</strong>.
-            </li>
-            <li>
-              <strong>Россия и Беларусь:</strong> через <strong>Интерфакс — D&amp;B</strong>.
-            </li>
-            <li>
-              <strong>США / ЕС / другие страны:</strong> напрямую через международную форму Dun &amp; Bradstreet.
-            </li>
-          </ul>
-          <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950">
-            <strong>Не переплачивайте:</strong> сам D-U-N-S номер всегда бесплатен (срок до 30 рабочих дней). Платная услуга «D-U-N-S Registered» с бейджем для сайта для Google Play <strong>не нужна</strong>.
-          </div>
-        </div>
-
-        <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
-          <h3 class="text-base font-bold text-stone-950">Документы для ТОО в Казахстане</h3>
-          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-stone-700 sm:text-sm">
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600">✓</span>
-              <span>Справка о государственной регистрации юрлица (БИН) или выписка из реестра.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600">✓</span>
-              <span>Номер D-U-N-S, причём название и адрес ТОО в Google Payments должны совпадать с базой D&amp;B.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600">✓</span>
-              <span>Удостоверение личности или паспорт уполномоченного представителя (директора) — может быть выдано в любой стране.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600">✓</span>
-              <span>Работающий сайт компании, подтверждённый в Google Search Console, и корпоративная карта для $25.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    {/* Section 6: Android Developer Verification 2026 (Outside Play Store) */}
-    <section id="android-2026" class="scroll-mt-24">
-      <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
-            Раздел 06 · Новое на декабрь 2026
-          </span>
-          <span class="rounded-full bg-stone-100 px-3 py-1 font-mono text-[11px] font-medium text-stone-700">
-            Android Developer Console
-          </span>
-        </div>
-
-        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-stone-950">
-          Верификация для приложений вне Google Play (Sideloading)
-        </h2>
-        <p class="mt-2 text-sm leading-relaxed text-stone-600">
-          С <strong>30 сентября 2026 года</strong> Google начал требовать верификацию личности разработчика и регистрацию package name + ключа подписи даже для APK, распространяемых вне Google Play (в сторонних сторах вроде Galaxy Store, GetApps, RuStore и с сайтов). Первая волна уже работает в <strong>Бразилии, Индонезии, Сингапуре и Таиланде</strong>, а глобальное расширение запланировано на <strong>2027 год</strong>.
-        </p>
-
-        <div class="mt-5 grid gap-3 sm:grid-cols-3">
-          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 text-xs leading-relaxed">
-            <div class="font-bold text-emerald-950">Только в Google Play</div>
-            <p class="mt-1 text-stone-700">
-              Ничего нового проходить не нужно — ваша верификация Play Console и Play App Signing уже покрывают требования (~99% приложений привязаны автоматически).
-            </p>
-          </div>
-          <div class="rounded-2xl border border-stone-200 bg-stone-50/60 p-4 text-xs leading-relaxed">
-            <div class="font-bold text-stone-950">В Google Play + вне Play</div>
-            <p class="mt-1 text-stone-700">
-              Используйте тот же верифицированный аккаунт Play Console: там можно зарегистрировать package name и ключи подписи ваших внешних APK.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-stone-200 bg-stone-50/60 p-4 text-xs leading-relaxed">
-            <div class="font-bold text-stone-950">Только вне Google Play</div>
-            <p class="mt-1 text-stone-700">
-              Потребуется регистрация в отдельной <strong>Android Developer Console</strong> (полная дистрибуция требует верификации личности; до 50 устройств — лимитированный режим без KYC).
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {/* Section 7: Monetization / Donations */}
-    <DonationBlock variant="full" />
-
-    {/* Sources */}
-    <section id="sources" class="scroll-mt-24">
-      <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-stone-500">
-        Официальные ссылки и источники (декабрь 2026)
-      </h2>
-      <div class="mt-4 grid gap-3 sm:grid-cols-2">
-        {SOURCE_REFERENCES.map((source) => (
-          <a
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group flex items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 transition-colors hover:border-emerald-300"
-          >
-            <div>
-              <div class="text-xs font-semibold text-stone-900 group-hover:text-emerald-800 sm:text-sm">
-                {source.title}
+              <div class="mt-2 space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="detent-sq" data-active="true"></span>
+                  <span>Текущий раздел</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="detent-sq" data-active="false"></span>
+                  <span>Другой раздел справочника</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="callout-key">1</span>
+                  <span>Ключевое поле на схеме</span>
+                </div>
               </div>
-              <div class="mt-1 text-xs text-stone-500">{source.note}</div>
             </div>
-            <span class="shrink-0 font-mono text-xs text-stone-400 group-hover:text-emerald-700">↗</span>
-          </a>
-        ))}
+          </div>
+
+          {/* Live Current Reading Card */}
+          <div class="ref-plate p-3">
+            <div class="flex items-center justify-between font-mono text-label tracking-[0.08em] text-[var(--ink-slate)] uppercase">
+              <span>Текущее положение</span>
+              <span id="reading-key" class="font-bold text-[var(--rubric)]">A1</span>
+            </div>
+            <div
+              id="reading-title"
+              class="mt-1 font-display text-sm font-semibold text-[var(--ink)]"
+            >
+              Казахстан · 7 способов
+            </div>
+            <div class="mt-2.5 h-[2px] w-full bg-[var(--rule-ash)]">
+              <div
+                id="reading-progress"
+                class="h-full bg-[var(--rubric)] transition-[width] duration-150"
+                style="width: 12.5%"
+              ></div>
+            </div>
+            <div class="mt-2 flex items-center justify-between gap-2 font-mono text-label text-[var(--ink-slate)]">
+              <span class="whitespace-nowrap">KZ · СНГ</span>
+              <span id="reading-folio" class="tabular whitespace-nowrap font-semibold text-[var(--ink)]">РАЗД. 1 / 8</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      {/* TRACK 2: Live 1px SVG Ruling Engine Channel (placed visually in Col 2 via CSS Grid) */}
+      <div
+        id="ruling-rail-track"
+        aria-hidden="true"
+        class="relative hidden select-none lg:col-start-2 lg:row-start-1 lg:block"
+      >
+        <svg
+          id="ruling-engine-svg"
+          class="pointer-events-auto absolute inset-0 h-full w-full overflow-visible"
+        ></svg>
       </div>
-    </section>
+
+      {/* TRACK 4: Section-Aware Wide Right Annotation Margin (desktop xl:, genuine 1px SVG brackets) */}
+      <aside
+        aria-label="Примечания на полях"
+        class="hidden border-l border-[var(--rule-ash)] pl-5 pt-7 pb-10 xl:col-start-4 xl:row-start-1 xl:block"
+      >
+        <div class="sticky top-[76px] space-y-5">
+          <div class="flex items-center justify-between border-b border-[var(--ink)] pb-2 font-mono text-label font-bold tracking-[0.1em] text-[var(--ink)] uppercase">
+            <span>Аппарат примечаний</span>
+            <span id="margin-active-key" class="text-[var(--rubric)]">A1</span>
+          </div>
+
+          {
+            MARGIN_NOTES.map((note, idx) => (
+              <div
+                data-margin-note
+                data-note-sections={note.sections.join(",")}
+                class="relative pl-4"
+              >
+                <svg
+                  aria-hidden="true"
+                  data-margin-bracket
+                  class:list={[
+                    "absolute top-0 bottom-0 left-0 h-full w-3 transition-colors duration-200",
+                    idx === 0 ? "text-[var(--rubric)]" : "text-[var(--rule-ash)]",
+                  ]}
+                  viewBox="0 0 12 100"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.2"
+                >
+                  <path d="M11 1 H3 V99 H11" vector-effect="non-scaling-stroke" />
+                  <line x1="0" y1="50" x2="3" y2="50" vector-effect="non-scaling-stroke" />
+                </svg>
+                <div
+                  data-margin-heading
+                  class:list={[
+                    "font-mono text-label font-bold tracking-[0.08em] uppercase transition-colors duration-200",
+                    idx === 0 ? "text-[var(--rubric-dark)]" : "text-[var(--ink)]",
+                  ]}
+                >
+                  {note.code}
+                </div>
+                <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-slate)]">
+                  {note.body}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </aside>
+    </div>
   </div>
 </BaseLayout>
 
 <script>
-  // Filter Kazakhstan methods
-  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter-btn]"));
+  // 1. Method filters with square detents
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
   const methodCards = Array.from(document.querySelectorAll<HTMLElement>("[data-method-card]"));
 
-  function handleFilterMethods(filterKey: string): void {
+  const applyFilter = (filterKey: string): void => {
     filterButtons.forEach((btn) => {
-      const active = btn.dataset.filterBtn === filterKey;
-      btn.className = active
-        ? "cursor-pointer rounded-xl border border-stone-900 bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
-        : "cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300";
+      const isActive = btn.dataset.filter === filterKey;
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      btn.className = isActive
+        ? "inline-flex cursor-pointer items-center gap-1.5 border border-[var(--ink)] bg-[var(--ink)] px-2.5 py-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--bone)] uppercase"
+        : "inline-flex cursor-pointer items-center gap-1.5 border border-[var(--ink)] bg-[var(--bone-sheet)] px-2.5 py-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--ink)] uppercase hover:bg-[var(--bone-deep)]";
+      const detent = btn.querySelector<HTMLElement>("[data-filter-detent]");
+      if (detent) {
+        detent.dataset.active = isActive ? "true" : "false";
+      }
     });
 
     methodCards.forEach((card) => {
-      const channel = card.dataset.channel ?? "";
-      const reliability = card.dataset.reliability ?? "";
+      const reliability = card.dataset.reliability;
+      const channel = card.dataset.channel;
       let visible = true;
-
-      if (filterKey === "online") {
-        visible = channel === "online" || channel === "hybrid";
-      } else if (filterKey === "branch") {
-        visible = channel === "branch";
-      } else if (filterKey === "high") {
-        visible = reliability === "high";
-      }
-
+      if (filterKey === "best") visible = reliability === "high";
+      else if (filterKey === "online") visible = channel === "online" || channel === "hybrid";
+      else if (filterKey === "branch") visible = channel === "branch" || channel === "hybrid";
       card.classList.toggle("hidden", !visible);
     });
-  }
+
+    window.dispatchEvent(new Event("ruling:refresh"));
+  };
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const key = btn.dataset.filterBtn;
-      if (key) {
-        handleFilterMethods(key);
+      applyFilter(btn.dataset.filter ?? "all");
+    });
+  });
+
+  // 2. Copy buttons (bank scripts, appeal email)
+  const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-copy-text]"));
+  const copyResetTimers = new WeakMap<HTMLButtonElement, number>();
+
+  copyButtons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copyText;
+      if (!text) return;
+      const originalLabel =
+        btn.dataset.originalLabel ?? (btn.dataset.originalLabel = btn.textContent?.trim() || "Копировать");
+      const existingTimer = copyResetTimers.get(btn);
+      if (existingTimer !== undefined) {
+        window.clearTimeout(existingTimer);
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Скопировано";
+        const timer = window.setTimeout(() => {
+          btn.textContent = originalLabel;
+          copyResetTimers.delete(btn);
+        }, 1800);
+        copyResetTimers.set(btn, timer);
+      } catch {
+        btn.textContent = "Не удалось — скопируйте вручную";
+        const timer = window.setTimeout(() => {
+          btn.textContent = originalLabel;
+          copyResetTimers.delete(btn);
+        }, 2200);
+        copyResetTimers.set(btn, timer);
       }
     });
   });
 
-  // Copy-to-clipboard buttons (scripts & appeal email)
-  const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-copy-text]"));
-  copyButtons.forEach((btn) => {
-    const originalText = btn.textContent ?? "Скопировать";
-    btn.addEventListener("click", async () => {
-      const text = btn.dataset.copyText ?? "";
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = "✓ Скопировано";
-        window.setTimeout(() => {
-          btn.textContent = originalText;
-        }, 1800);
-      } catch {
-        btn.textContent = "Не удалось скопировать";
-      }
+  // 3. Live 1px SVG Ruling Engine + Active Section Scroll Tracker (Desktop + Mobile + Right Margin)
+  const railTrack = document.getElementById("ruling-rail-track");
+  const railSvg = document.getElementById("ruling-engine-svg");
+  const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-rail-section]"));
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]"));
+  const mobileNavLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-mobile-nav-link]")
+  );
+  const marginNotes = Array.from(document.querySelectorAll<HTMLElement>("[data-margin-note]"));
+  const readingKeyEl = document.getElementById("reading-key");
+  const readingTitleEl = document.getElementById("reading-title");
+  const readingProgressEl = document.getElementById("reading-progress");
+  const readingFolioEl = document.getElementById("reading-folio");
+  const marginActiveKeyEl = document.getElementById("margin-active-key");
+
+  let activeSectionId = sections[0]?.id ?? "kazakhstan";
+
+  const svgNs = "http://www.w3.org/2000/svg";
+
+  const renderRulingEngine = (): void => {
+    if (!railTrack || !railSvg || sections.length === 0) return;
+
+    const trackRect = railTrack.getBoundingClientRect();
+    if (trackRect.width === 0) return;
+
+    const totalHeight = Math.max(railTrack.offsetHeight, 600);
+    const axisX = 24.5; // crisp 1px device-pixel alignment inside 48px channel
+
+    railSvg.setAttribute("viewBox", `0 0 48 ${totalHeight}`);
+    railSvg.innerHTML = "";
+
+    // Continuous 1px vertical ruling axis
+    const axis = document.createElementNS(svgNs, "line");
+    axis.setAttribute("x1", String(axisX));
+    axis.setAttribute("y1", "30");
+    axis.setAttribute("x2", String(axisX));
+    axis.setAttribute("y2", String(totalHeight - 24));
+    axis.setAttribute("stroke", "#C2BCB0");
+    axis.setAttribute("stroke-width", "1");
+    railSvg.appendChild(axis);
+
+    const nodes: Array<{ sec: HTMLElement; y: number; isActive: boolean }> = sections.map((sec) => {
+      const heading = sec.querySelector<HTMLElement>("h1, h2") ?? sec;
+      const hRect = heading.getBoundingClientRect();
+      // Align detent vertically with the optical center of the first line of the section heading
+      const y = Math.round(hRect.top - trackRect.top + Math.min(hRect.height * 0.45, 22));
+      return { sec, y, isActive: sec.id === activeSectionId };
     });
+
+    const activeNode = nodes.find((n) => n.isActive) ?? nodes[0];
+
+    // Active progress segment drawn in rubric vermilion from top down to current detent
+    if (activeNode) {
+      const activeLine = document.createElementNS(svgNs, "line");
+      activeLine.setAttribute("x1", String(axisX));
+      activeLine.setAttribute("y1", "30");
+      activeLine.setAttribute("x2", String(axisX));
+      activeLine.setAttribute("y2", String(Math.max(30, activeNode.y)));
+      activeLine.setAttribute("stroke", "#C23A2A");
+      activeLine.setAttribute("stroke-width", "1");
+      railSvg.appendChild(activeLine);
+    }
+
+    // Draw each node AFTER the vertical lines so bone masks break the axis cleanly around labels & detents
+    nodes.forEach(({ sec, y, isActive }) => {
+      const key = sec.dataset.railKey ?? "";
+
+      // Horizontal leader line connecting the axis to the reading column heading
+      const tick = document.createElementNS(svgNs, "line");
+      tick.setAttribute("x1", String(axisX + (isActive ? 7.5 : 4.5)));
+      tick.setAttribute("y1", String(y + 0.5));
+      tick.setAttribute("x2", "48");
+      tick.setAttribute("y2", String(y + 0.5));
+      tick.setAttribute("stroke", isActive ? "#C23A2A" : "#C2BCB0");
+      tick.setAttribute("stroke-width", "1");
+      railSvg.appendChild(tick);
+
+      const group = document.createElementNS(svgNs, "g");
+      group.style.cursor = "pointer";
+      group.addEventListener("click", () => {
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      // Opaque bone mask behind rubric key label so vertical axis NEVER strikes through letters
+      const labelMask = document.createElementNS(svgNs, "rect");
+      labelMask.setAttribute("x", String(axisX - 11));
+      labelMask.setAttribute("y", String(y - 26));
+      labelMask.setAttribute("width", "22");
+      labelMask.setAttribute("height", "13");
+      labelMask.setAttribute("fill", "#F3EEE3");
+      group.appendChild(labelMask);
+
+      // Rubric key label with generous clearance above the 15x15 active focus bracket
+      const label = document.createElementNS(svgNs, "text");
+      label.setAttribute("x", String(axisX));
+      label.setAttribute("y", String(y - 16));
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("font-family", "JetBrains Mono, monospace");
+      label.setAttribute("font-size", "9.5");
+      label.setAttribute("font-weight", "700");
+      label.setAttribute("fill", isActive ? "#C23A2A" : "#52504B");
+      label.textContent = key;
+      group.appendChild(label);
+
+      // Bone mask behind active bracket so axis doesn't slice inside the 15x15 frame
+      if (isActive) {
+        const bracketMask = document.createElementNS(svgNs, "rect");
+        bracketMask.setAttribute("x", String(axisX - 8));
+        bracketMask.setAttribute("y", String(y - 8));
+        bracketMask.setAttribute("width", "16");
+        bracketMask.setAttribute("height", "16");
+        bracketMask.setAttribute("fill", "#F3EEE3");
+        group.appendChild(bracketMask);
+
+        const bracket = document.createElementNS(svgNs, "rect");
+        bracket.setAttribute("x", String(axisX - 7.5));
+        bracket.setAttribute("y", String(y - 7.5));
+        bracket.setAttribute("width", "15");
+        bracket.setAttribute("height", "15");
+        bracket.setAttribute("fill", "none");
+        bracket.setAttribute("stroke", "#C23A2A");
+        bracket.setAttribute("stroke-width", "1");
+        group.appendChild(bracket);
+      }
+
+      // Square detent mark (□ rest, ■ active)
+      const detent = document.createElementNS(svgNs, "rect");
+      detent.setAttribute("x", String(axisX - 4.5));
+      detent.setAttribute("y", String(y - 4.5));
+      detent.setAttribute("width", "9");
+      detent.setAttribute("height", "9");
+      detent.setAttribute("fill", isActive ? "#C23A2A" : "#F3EEE3");
+      detent.setAttribute("stroke", isActive ? "#C23A2A" : "#1A1A1A");
+      detent.setAttribute("stroke-width", "1");
+      group.appendChild(detent);
+
+      railSvg.appendChild(group);
+    });
+  };
+
+  const syncActiveState = (): void => {
+    const threshold = window.innerHeight * 0.28;
+    const atBottom =
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+
+    let current = sections[0];
+    if (atBottom) {
+      current = sections[sections.length - 1];
+    } else {
+      for (const sec of sections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= threshold) {
+          current = sec;
+        }
+      }
+    }
+
+    if (current && current.id !== activeSectionId) {
+      activeSectionId = current.id;
+      renderRulingEngine();
+    }
+
+    if (current) {
+      // Desktop left nav sync
+      navLinks.forEach((link) => {
+        const isCurrent = link.dataset.navLink === current.id;
+        if (isCurrent) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+        link.className = isCurrent
+          ? "group flex items-center gap-2.5 border-l-2 border-[var(--rubric)] bg-[var(--bone-deep)] py-2 pl-2.5 text-xs font-semibold text-[var(--ink)] transition-colors"
+          : "group flex items-center gap-2.5 border-l-2 border-transparent py-2 pl-2.5 text-xs text-[var(--ink-slate)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]";
+        const detent = link.querySelector<HTMLElement>("[data-nav-detent]");
+        if (detent) {
+          detent.dataset.active = isCurrent ? "true" : "false";
+        }
+      });
+
+      // Mobile jump strip sync + horizontal scrollLeft centering (zero vertical scroll side effects)
+      mobileNavLinks.forEach((link) => {
+        const isCurrent = link.dataset.mobileNavLink === current.id;
+        if (isCurrent) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+        link.className = isCurrent
+          ? "whitespace-nowrap border-b-2 border-[var(--rubric)] px-2 py-1 font-mono text-label font-semibold text-[var(--ink)] transition-colors"
+          : "whitespace-nowrap border-b-2 border-transparent px-2 py-1 font-mono text-label text-[var(--ink-slate)] transition-colors";
+        if (isCurrent) {
+          const container = link.parentElement;
+          if (container && container.scrollWidth > container.clientWidth) {
+            const targetLeft = link.offsetLeft - (container.clientWidth - link.offsetWidth) / 2;
+            container.scrollLeft = Math.max(
+              0,
+              Math.min(targetLeft, container.scrollWidth - container.clientWidth)
+            );
+          }
+        }
+      });
+
+      // Right annotation margin context highlight (full opacity-100 contrast, bracket & heading color only)
+      marginNotes.forEach((noteEl) => {
+        const list = (noteEl.dataset.noteSections ?? "").split(",");
+        const isMatched = list.includes(current.id);
+
+        const bracket = noteEl.querySelector<SVGElement>("[data-margin-bracket]");
+        const heading = noteEl.querySelector<HTMLElement>("[data-margin-heading]");
+        if (bracket) {
+          bracket.classList.toggle("text-[var(--rubric)]", isMatched);
+          bracket.classList.toggle("text-[var(--rule-ash)]", !isMatched);
+        }
+        if (heading) {
+          heading.classList.toggle("text-[var(--rubric-dark)]", isMatched);
+          heading.classList.toggle("text-[var(--ink)]", !isMatched);
+        }
+      });
+
+      const secIndex = Math.max(0, sections.indexOf(current));
+      const keyLabel = current.dataset.railKey ?? "A1";
+      if (readingKeyEl) readingKeyEl.textContent = keyLabel;
+      if (marginActiveKeyEl) marginActiveKeyEl.textContent = keyLabel;
+      if (readingTitleEl) readingTitleEl.textContent = current.dataset.railLabel ?? "";
+      if (readingFolioEl) readingFolioEl.textContent = `РАЗД. ${secIndex + 1} / ${sections.length}`;
+      if (readingProgressEl) {
+        readingProgressEl.style.width = `${Math.round(((secIndex + 1) / sections.length) * 100)}%`;
+      }
+    }
+  };
+
+  let rafPending = false;
+  const handleScroll = (): void => {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(() => {
+      syncActiveState();
+      rafPending = false;
+    });
+  };
+
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  window.addEventListener("resize", () => {
+    renderRulingEngine();
+    syncActiveState();
   });
+  window.addEventListener("ruling:refresh", () => {
+    renderRulingEngine();
+    syncActiveState();
+  });
+
+  if (railTrack && "ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => renderRulingEngine());
+    ro.observe(railTrack);
+  }
+
+  window.addEventListener("load", () => {
+    renderRulingEngine();
+    syncActiveState();
+  });
+  renderRulingEngine();
+  syncActiveState();
 </script>

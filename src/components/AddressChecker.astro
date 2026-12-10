@@ -2,253 +2,377 @@
 import { PREFLIGHT_CHECKLIST } from "../data/verification";
 ---
 
-<div class="grid gap-6 lg:grid-cols-2">
-  {/* Interactive Address & Name Match Validator */}
-  <div class="rounded-3xl border border-stone-200/90 bg-white p-6 shadow-xs">
-    <div class="flex items-center justify-between gap-2">
-      <div>
-        <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-          Интерактивный инструмент
-        </span>
-        <h3 class="mt-1 text-lg font-bold text-stone-950">
-          Сверка Payments Profile и документа
-        </h3>
-      </div>
-      <span class="rounded-full bg-stone-100 px-2.5 py-1 font-mono text-[11px] text-stone-600">
-        100% в браузере
+<div class="space-y-6">
+  <div class="ref-plate p-5 sm:p-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--ink)] pb-3">
+      <h3 class="font-display text-lg font-bold text-[var(--ink)] sm:text-xl">
+        <span class="mr-2 font-mono text-xs font-bold text-[var(--rubric)]">B1.1</span>
+        Сверка Payments Profile и документа
+      </h3>
+      <span class="font-mono text-label tracking-[0.08em] text-[var(--ink-slate)] uppercase">
+        Работает локально в браузере
       </span>
     </div>
 
-    <p class="mt-2 text-xs leading-relaxed text-stone-600">
-      Вставьте ФИО и адрес из Google Payments Profile и из вашего PDF/выписки. Данные никуда не отправляются — проверка идёт локально в браузере.
+    <p class="mt-3 text-sm leading-relaxed text-[var(--ink-slate)]">
+      Вставьте ФИО и адрес из Google Payments Profile и из вашего документа. Проверка покажет, если отличаются алфавит, номер дома, квартира или индекс. Текст не отправляется на сервер.
     </p>
 
-    <div class="mt-5 space-y-4">
+    <div class="mt-4 space-y-4">
       <div class="grid gap-3 sm:grid-cols-2">
-        <label class="block">
-          <span class="text-xs font-semibold text-stone-700">ФИО в Google Payments</span>
-          <input
-            id="checker-profile-name"
-            type="text"
-            placeholder="ASYLBEKOV ARMAN"
-            class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 font-mono text-xs text-stone-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
-          />
-        </label>
-        <label class="block">
-          <span class="text-xs font-semibold text-stone-700">ФИО в документе</span>
-          <input
-            id="checker-doc-name"
-            type="text"
-            placeholder="Асылбеков Арман"
-            class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 font-mono text-xs text-stone-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
-          />
-        </label>
+        <div>
+          <label
+            for="profile-name"
+            class="block font-mono text-label font-semibold tracking-[0.08em] text-[var(--ink)] uppercase"
+          >
+            ФИО в Google Payments Profile
+          </label>
+          <div class="ref-input-frame mt-1.5">
+            <input
+              id="profile-name"
+              type="text"
+              placeholder="Например: IVANOV IVAN"
+              class="w-full border border-[var(--rule-ash)] bg-[var(--bone)] px-3 py-2 font-mono text-xs text-[var(--ink)] placeholder:text-[var(--ink-slate)] focus:border-[var(--rubric)] focus:bg-[var(--bone-sheet)] focus:outline-none"
+            />
+          </div>
+        </div>
+        <div>
+          <label
+            for="doc-name"
+            class="block font-mono text-label font-semibold tracking-[0.08em] text-[var(--ink)] uppercase"
+          >
+            ФИО в документе (PDF)
+          </label>
+          <div class="ref-input-frame mt-1.5">
+            <input
+              id="doc-name"
+              type="text"
+              placeholder="Например: Иванов Иван Иванович"
+              class="w-full border border-[var(--rule-ash)] bg-[var(--bone)] px-3 py-2 font-mono text-xs text-[var(--ink)] placeholder:text-[var(--ink-slate)] focus:border-[var(--rubric)] focus:bg-[var(--bone-sheet)] focus:outline-none"
+            />
+          </div>
+        </div>
       </div>
 
       <div class="grid gap-3 sm:grid-cols-2">
-        <label class="block">
-          <span class="text-xs font-semibold text-stone-700">Адрес в Google Payments</span>
-          <textarea
-            id="checker-profile-addr"
-            rows="3"
-            placeholder="45 Abay Ave, Apt 12, Almaty, 050000"
-            class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 font-mono text-xs text-stone-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
-          ></textarea>
-        </label>
-        <label class="block">
-          <span class="text-xs font-semibold text-stone-700">Адрес в документе</span>
-          <textarea
-            id="checker-doc-addr"
-            rows="3"
-            placeholder="г. Алматы, пр. Абая 45, кв. 12, 050000"
-            class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 font-mono text-xs text-stone-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
-          ></textarea>
-        </label>
+        <div>
+          <label
+            for="profile-address"
+            class="block font-mono text-label font-semibold tracking-[0.08em] text-[var(--ink)] uppercase"
+          >
+            Адрес в Google Payments Profile
+          </label>
+          <div class="ref-input-frame mt-1.5">
+            <textarea
+              id="profile-address"
+              rows="3"
+              placeholder="Например: Almaty, Abay ave. 10, apt 24, 050000"
+              class="block w-full border border-[var(--rule-ash)] bg-[var(--bone)] px-3 py-2 font-mono text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-slate)] focus:border-[var(--rubric)] focus:bg-[var(--bone-sheet)] focus:outline-none"
+            ></textarea>
+          </div>
+        </div>
+        <div>
+          <label
+            for="doc-address"
+            class="block font-mono text-label font-semibold tracking-[0.08em] text-[var(--ink)] uppercase"
+          >
+            Адрес в документе (PDF)
+          </label>
+          <div class="ref-input-frame mt-1.5">
+            <textarea
+              id="doc-address"
+              rows="3"
+              placeholder="Например: г. Алматы, пр. Абая, д. 10, кв. 24, 050000"
+              class="block w-full border border-[var(--rule-ash)] bg-[var(--bone)] px-3 py-2 font-mono text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-slate)] focus:border-[var(--rubric)] focus:bg-[var(--bone-sheet)] focus:outline-none"
+            ></textarea>
+          </div>
+        </div>
       </div>
 
-      <div id="checker-result" class="rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs text-stone-600">
-        Заполните поля выше — покажем расхождения по алфавиту, цифрам, индексу и формату до отправки в Google.
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="btn-fill-sample-bad"
+          class="cursor-pointer border border-[var(--ink)] bg-[var(--bone)] px-2.5 py-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--ink)] uppercase transition-colors hover:bg-[var(--ink)] hover:text-[var(--bone)]"
+        >
+          Показать пример ошибки
+        </button>
+        <button
+          type="button"
+          id="btn-fill-sample-good"
+          class="cursor-pointer border border-[var(--ink)] bg-[var(--bone)] px-2.5 py-1.5 font-mono text-label font-semibold tracking-[0.06em] text-[var(--ink)] uppercase transition-colors hover:bg-[var(--ink)] hover:text-[var(--bone)]"
+        >
+          Показать совпадение
+        </button>
+        <button
+          type="button"
+          id="btn-clear-checker"
+          disabled
+          class="cursor-pointer border border-[var(--rule-ash)] px-2.5 py-1.5 font-mono text-label tracking-[0.06em] text-[var(--ink-slate)] uppercase transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[var(--rule-ash)] disabled:hover:text-[var(--ink-slate)]"
+        >
+          Очистить поля
+        </button>
+      </div>
+
+      <div
+        id="checker-result"
+        aria-live="polite"
+        class="border border-[var(--rule-ash)] bg-[var(--bone)] p-3.5 text-sm text-[var(--ink-slate)]"
+      >
+        Вставьте ФИО и адрес из профиля и документа — расхождения появятся здесь сразу.
       </div>
     </div>
   </div>
 
-  {/* Interactive Pre-flight Checklist */}
-  <div class="rounded-3xl border border-stone-200/90 bg-white p-6 shadow-xs">
-    <div class="flex items-center justify-between gap-2">
-      <div>
-        <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-          Предполётная проверка
-        </span>
-        <h3 class="mt-1 text-lg font-bold text-stone-950">
-          Чеклист перед загрузкой в Play Console
+  <div class="ref-plate p-5 sm:p-6">
+    <div>
+      <div class="flex items-baseline justify-between gap-2 border-b border-[var(--ink)] pb-3">
+        <h3 class="font-display text-lg font-bold text-[var(--ink)] sm:text-xl">
+          <span class="mr-2 font-mono text-xs font-bold text-[var(--rubric)]">B1.2</span>
+          Чеклист перед отправкой
         </h3>
+        <span
+          id="checklist-progress"
+          class="tabular border border-[var(--ink)] bg-[var(--bone)] px-2 py-0.5 font-mono text-label font-bold text-[var(--ink)]"
+        >
+          0 / {PREFLIGHT_CHECKLIST.length}
+        </span>
       </div>
-      <span
-        id="checklist-counter"
-        class="rounded-full bg-stone-100 px-3 py-1 font-mono text-xs font-bold text-stone-700"
-      >
-        0 / {PREFLIGHT_CHECKLIST.length}
-      </span>
+
+      <p class="mt-3 text-xs leading-relaxed text-[var(--ink-slate)]">
+        Проверьте все 6 пунктов до нажатия «Отправить» в Google Play Console — число попыток верификации ограничено.
+      </p>
+
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {
+          PREFLIGHT_CHECKLIST.map((item) => (
+            <li class="border border-[var(--rule-ash)] bg-[var(--bone)] p-3">
+              <label class="flex cursor-pointer items-start gap-3">
+                <input
+                  type="checkbox"
+                  data-checklist-item
+                  class="detent-checkbox"
+                />
+                <div class="text-xs leading-relaxed">
+                  <div class="font-semibold text-[var(--ink)]">
+                    {item.title}
+                    {item.critical && (
+                      <span class="ml-1.5 font-mono text-label font-bold tracking-[0.06em] text-[var(--rubric-dark)] uppercase">
+                        [КРИТИЧНО]
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-1 text-[var(--ink-slate)]">{item.detail}</p>
+                </div>
+              </label>
+            </li>
+          ))
+        }
+      </ul>
     </div>
 
-    <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-stone-100">
-      <div
-        id="checklist-progress"
-        class="h-full w-0 rounded-full bg-emerald-600 transition-all duration-300"
-      ></div>
-    </div>
-
-    <div class="mt-4 space-y-2.5">
-      {PREFLIGHT_CHECKLIST.map((item) => (
-        <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-stone-200/80 p-3 transition-colors hover:bg-stone-50">
-          <input
-            type="checkbox"
-            data-preflight-check
-            class="mt-1 h-4 w-4 shrink-0 rounded border-stone-300 accent-emerald-600"
-          />
-          <div class="text-xs leading-relaxed">
-            <div class="flex flex-wrap items-center gap-1.5 font-semibold text-stone-900">
-              <span>{item.title}</span>
-              {item.critical && (
-                <span class="rounded bg-red-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-red-700">
-                  критично
-                </span>
-              )}
-            </div>
-            <p class="mt-0.5 text-stone-500">{item.detail}</p>
-          </div>
-        </label>
-      ))}
+    <div
+      id="checklist-banner"
+      aria-live="polite"
+      class="mt-4 border border-[var(--rule-ash)] bg-[var(--bone)] p-3 font-mono text-label leading-relaxed text-[var(--ink-slate)]"
+    >
+      Отметьте все 6 пунктов, чтобы убедиться, что документы готовы к отправке.
     </div>
   </div>
 </div>
 
 <script>
-  const profileNameEl = document.getElementById("checker-profile-name") as HTMLInputElement | null;
-  const docNameEl = document.getElementById("checker-doc-name") as HTMLInputElement | null;
-  const profileAddrEl = document.getElementById("checker-profile-addr") as HTMLTextAreaElement | null;
-  const docAddrEl = document.getElementById("checker-doc-addr") as HTMLTextAreaElement | null;
+  const detectScript = (text: string): "cyrillic" | "latin" | "mixed" | "none" => {
+    const hasCyr = /[а-яёәіңғүұқөһ]/i.test(text);
+    const hasLat = /[a-z]/i.test(text);
+    if (hasCyr && hasLat) return "mixed";
+    if (hasCyr) return "cyrillic";
+    if (hasLat) return "latin";
+    return "none";
+  };
+
+  const extractNumbers = (text: string): string[] => {
+    return (text.match(/\d+/g) ?? []).sort();
+  };
+
+  const normalize = (text: string): string => {
+    return text.toLowerCase().replace(/\s+/g, " ").trim();
+  };
+
+  const profileNameEl = document.getElementById("profile-name") as HTMLInputElement | null;
+  const docNameEl = document.getElementById("doc-name") as HTMLInputElement | null;
+  const profileAddressEl = document.getElementById("profile-address") as HTMLTextAreaElement | null;
+  const docAddressEl = document.getElementById("doc-address") as HTMLTextAreaElement | null;
+  const clearBtnEl = document.getElementById("btn-clear-checker") as HTMLButtonElement | null;
   const resultEl = document.getElementById("checker-result");
 
-  function hasCyrillic(value: string): boolean {
-    return /[а-яёәіңғүұқөһ]/i.test(value);
-  }
-
-  function hasLatin(value: string): boolean {
-    return /[a-z]/i.test(value);
-  }
-
-  function normalizeText(value: string): string {
-    return value
-      .toLowerCase()
-      .replace(/[.,;:/\-_#№()]/g, " ")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  function extractNumbers(value: string): string[] {
-    return (value.match(/\d+/g) ?? []).sort();
-  }
-
-  function handleCheckerUpdate(): void {
-    if (!profileNameEl || !docNameEl || !profileAddrEl || !docAddrEl || !resultEl) {
+  const evaluateMatch = (): void => {
+    if (!profileNameEl || !docNameEl || !profileAddressEl || !docAddressEl || !resultEl) {
       return;
     }
 
     const pName = profileNameEl.value.trim();
     const dName = docNameEl.value.trim();
-    const pAddr = profileAddrEl.value.trim();
-    const dAddr = docAddrEl.value.trim();
+    const pAddr = profileAddressEl.value.trim();
+    const dAddr = docAddressEl.value.trim();
+
+    if (clearBtnEl) {
+      clearBtnEl.disabled = !pName && !dName && !pAddr && !dAddr;
+    }
 
     if (!pName && !dName && !pAddr && !dAddr) {
-      resultEl.className = "rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs text-stone-600";
+      resultEl.className =
+        "border border-[var(--rule-ash)] bg-[var(--bone)] p-3.5 text-sm text-[var(--ink-slate)]";
       resultEl.textContent =
-        "Заполните поля выше — покажем расхождения по алфавиту, цифрам, индексу и формату до отправки в Google.";
+        "Вставьте ФИО и адрес из профиля и документа — расхождения появятся здесь сразу.";
       return;
     }
 
-    const issues: string[] = [];
     const warnings: string[] = [];
+    const tips: string[] = [];
 
-    // Name checks
+    const pNameScript = detectScript(pName);
+    const dNameScript = detectScript(dName);
     if (pName && dName) {
-      if (hasCyrillic(pName) !== hasCyrillic(dName)) {
-        issues.push("Разный алфавит в ФИО (кириллица vs латиница). Приведите Google Payments Profile к тому же языку, что в документе.");
-      } else if (normalizeText(pName) !== normalizeText(dName)) {
-        const pTokens = normalizeText(pName).split(" ").sort().join(" ");
-        const dTokens = normalizeText(dName).split(" ").sort().join(" ");
-        if (pTokens === dTokens) {
-          warnings.push("В ФИО отличается порядок слов (Имя Фамилия vs Фамилия Имя). Лучше выставить ровно как в документе.");
-        } else {
-          issues.push("ФИО в профиле и в документе не совпадают буквально — проверьте каждую букву и отчество.");
-        }
+      if (pNameScript !== dNameScript && pNameScript !== "none" && dNameScript !== "none") {
+        warnings.push(
+          "ФИО на разных алфавитах (кириллица vs латиница). Перепишите имя в Payments Profile через значок редактирования точно как в выписке."
+        );
+      } else if (normalize(pName) !== normalize(dName)) {
+        warnings.push(
+          "ФИО различаются по написанию или отчеству. Приведите Payments Profile к точному виду из документа."
+        );
       }
     }
 
-    // Address checks
+    const pAddrScript = detectScript(pAddr);
+    const dAddrScript = detectScript(dAddr);
     if (pAddr && dAddr) {
-      if (hasCyrillic(pAddr) !== hasCyrillic(dAddr) && (hasLatin(pAddr) || hasLatin(dAddr))) {
-        issues.push("Разный язык адреса в профиле и документе. Через карандаш (✏️) в Play Console впишите адрес на том же языке, что на бумаге/PDF.");
+      if (pAddrScript !== dAddrScript && pAddrScript !== "none" && dAddrScript !== "none") {
+        warnings.push(
+          "Адрес в профиле и в документе на разных языках. Это главная причина отказа «Address does not match»."
+        );
       }
 
       const pNums = extractNumbers(pAddr);
       const dNums = extractNumbers(dAddr);
       if (pNums.join(",") !== dNums.join(",")) {
-        issues.push(
-          `Не совпадают числа в адресе (дом / квартира / индекс): в профиле [${pNums.join(", ") || "нет"}], в документе [${dNums.join(", ") || "нет"}].`,
+        warnings.push(
+          `Отличаются числа (дом, квартира или индекс): в профиле [${pNums.join(", ") || "нет"}], в документе [${dNums.join(", ") || "нет"}].`
         );
       }
 
       if (!/\b\d{5,6}\b/.test(pAddr)) {
-        warnings.push("В адресе Payments Profile не видно почтового индекса (5–6 цифр) — добавьте его, если он есть в документе.");
+        tips.push("Рекомендуется указать почтовый индекс (6 цифр для Казахстана, например 050000).");
       }
 
-      if (normalizeText(pAddr) !== normalizeText(dAddr) && issues.length === 0) {
-        warnings.push("Есть мелкие отличия в сокращениях или порядке слов (например, «пр.» vs «проспект»). Чем ближе к документу, тем выше шанс автоодобрения.");
+      if (normalize(pAddr) !== normalize(dAddr) && warnings.length === 0) {
+        tips.push(
+          "Строки отличаются пунктуацией или сокращениями («ул.» vs «улица»). Для максимальной надёжности скопируйте формулировку точь-в-точь."
+        );
       }
     }
 
-    if (issues.length > 0) {
-      resultEl.className = "rounded-2xl border border-red-200 bg-red-50 p-4 text-xs text-red-900 space-y-1.5";
-      resultEl.innerHTML = `<div class="font-bold text-red-800">✕ Высокий риск отказа (${issues.length})</div>` +
-        issues.map((item) => `<div>• ${item}</div>`).join("") +
-        warnings.map((item) => `<div class="text-amber-900">⚠ ${item}</div>`).join("");
-    } else if (warnings.length > 0) {
-      resultEl.className = "rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950 space-y-1.5";
-      resultEl.innerHTML = `<div class="font-bold text-amber-900">⚠ Почти идеально — проверьте нюансы</div>` +
-        warnings.map((item) => `<div>• ${item}</div>`).join("");
-    } else if ((pName && dName) || (pAddr && dAddr)) {
-      resultEl.className = "rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950";
-      resultEl.innerHTML =
-        `<div class="font-bold text-emerald-800">✓ Отлично! Поля совпадают</div><div class="mt-1">Алфавит, цифры и ключевые данные синхронизированы. Проверьте чеклист справа и можно загружать документ.</div>`;
+    if (warnings.length > 0) {
+      resultEl.className =
+        "border border-[var(--rubric)] bg-[var(--rubric-tint)] p-3.5 text-sm text-[var(--ink)]";
+      resultEl.innerHTML = `
+        <div class="font-mono text-label font-bold tracking-[0.06em] text-[var(--rubric-dark)] uppercase">
+          Найдены расхождения — высокий риск отказа
+        </div>
+        <ul class="mt-2 space-y-1 text-xs leading-relaxed">
+          ${warnings.map((w) => `<li>— ${w}</li>`).join("")}
+        </ul>
+      `;
+    } else if (pName && dName && pAddr && dAddr) {
+      resultEl.className =
+        "border border-[var(--ink)] bg-[var(--bone-sheet)] p-3.5 text-sm text-[var(--ink)]";
+      resultEl.innerHTML = `
+        <div class="font-mono text-label font-bold tracking-[0.06em] text-[var(--ink)] uppercase">
+          Алфавит и цифры совпадают
+        </div>
+        ${
+          tips.length > 0
+            ? `<ul class="mt-2 space-y-1 text-xs text-[var(--ink-slate)]">${tips.map((t) => `<li>— ${t}</li>`).join("")}</ul>`
+            : `<p class="mt-1.5 text-xs text-[var(--ink-slate)]">Перед отправкой проверьте дату выдачи документа (не старше 60–90 дней) и убедитесь, что файл не редактировался.</p>`
+        }
+      `;
+    } else {
+      const missingFields: string[] = [];
+      if (!pName) missingFields.push("ФИО в профиле");
+      if (!dName) missingFields.push("ФИО в документе");
+      if (!pAddr) missingFields.push("адрес в профиле");
+      if (!dAddr) missingFields.push("адрес в документе");
+      resultEl.className =
+        "border border-[var(--rule-ash)] bg-[var(--bone)] p-3.5 text-xs text-[var(--ink-slate)]";
+      resultEl.textContent = `Чтобы завершить сверку, заполните: ${missingFields.join(", ")}.`;
     }
-  }
+  };
 
-  [profileNameEl, docNameEl, profileAddrEl, docAddrEl].forEach((el) => {
-    el?.addEventListener("input", handleCheckerUpdate);
+  [profileNameEl, docNameEl, profileAddressEl, docAddressEl].forEach((el) => {
+    el?.addEventListener("input", evaluateMatch);
   });
 
-  // Checklist progress
-  const checks = Array.from(document.querySelectorAll<HTMLInputElement>("[data-preflight-check]"));
-  const counterEl = document.getElementById("checklist-counter");
+  document.getElementById("btn-fill-sample-bad")?.addEventListener("click", () => {
+    if (!profileNameEl || !docNameEl || !profileAddressEl || !docAddressEl) return;
+    profileNameEl.value = "IVANOV IVAN";
+    docNameEl.value = "Иванов Иван Иванович";
+    profileAddressEl.value = "Almaty, Abay ave 10, apt 24";
+    docAddressEl.value = "г. Алматы, пр. Абая, д. 10, кв. 24, 050000";
+    evaluateMatch();
+  });
+
+  document.getElementById("btn-fill-sample-good")?.addEventListener("click", () => {
+    if (!profileNameEl || !docNameEl || !profileAddressEl || !docAddressEl) return;
+    profileNameEl.value = "IVANOV IVAN";
+    docNameEl.value = "IVANOV IVAN";
+    profileAddressEl.value = "Almaty, Abay ave. 10, apt. 24, 050000";
+    docAddressEl.value = "Almaty, Abay ave. 10, apt. 24, 050000";
+    evaluateMatch();
+  });
+
+  document.getElementById("btn-clear-checker")?.addEventListener("click", () => {
+    if (!profileNameEl || !docNameEl || !profileAddressEl || !docAddressEl) return;
+    profileNameEl.value = "";
+    docNameEl.value = "";
+    profileAddressEl.value = "";
+    docAddressEl.value = "";
+    evaluateMatch();
+  });
+
+  const checklistBoxes = Array.from(
+    document.querySelectorAll<HTMLInputElement>("[data-checklist-item]")
+  );
   const progressEl = document.getElementById("checklist-progress");
+  const bannerEl = document.getElementById("checklist-banner");
 
-  function handleChecklistChange(): void {
-    const checkedCount = checks.filter((box) => box.checked).length;
-    const total = checks.length;
-    const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
-
-    if (counterEl) {
-      counterEl.textContent = checkedCount === total ? `✓ ${checkedCount} / ${total}` : `${checkedCount} / ${total}`;
-      counterEl.className =
-        checkedCount === total
-          ? "rounded-full bg-emerald-100 px-3 py-1 font-mono text-xs font-bold text-emerald-800"
-          : "rounded-full bg-stone-100 px-3 py-1 font-mono text-xs font-bold text-stone-700";
-    }
+  const updateChecklist = (): void => {
+    const done = checklistBoxes.filter((b) => b.checked).length;
+    const total = checklistBoxes.length;
     if (progressEl) {
-      progressEl.style.width = `${pct}%`;
+      progressEl.textContent = `${done} / ${total}`;
+      progressEl.className =
+        done === total
+          ? "tabular border border-[var(--rubric)] bg-[var(--rubric)] px-2 py-0.5 font-mono text-label font-bold text-[var(--bone-sheet)]"
+          : "tabular border border-[var(--ink)] bg-[var(--bone)] px-2 py-0.5 font-mono text-label font-bold text-[var(--ink)]";
     }
-  }
+    if (bannerEl) {
+      if (done === total) {
+        bannerEl.className =
+          "mt-4 border border-[var(--ink)] bg-[var(--ink)] p-3 font-mono text-label leading-relaxed text-[var(--bone)]";
+        bannerEl.textContent =
+          "Все 6 пунктов проверены — можно отправлять документ. Сохраните копию файла на случай повторного запроса поддержки.";
+      } else {
+        const remaining = total - done;
+        const unit =
+          remaining === 1 ? "пункт" : remaining >= 2 && remaining <= 4 ? "пункта" : "пунктов";
+        const verb = remaining === 1 ? "Остался" : "Осталось";
+        bannerEl.className =
+          "mt-4 border border-[var(--rule-ash)] bg-[var(--bone)] p-3 font-mono text-label leading-relaxed text-[var(--ink-slate)]";
+        bannerEl.textContent = `${verb} ${remaining} ${unit} из ${total}. Проверьте их до нажатия «Отправить» — число попыток ограничено.`;
+      }
+    }
+  };
 
-  checks.forEach((box) => box.addEventListener("change", handleChecklistChange));
+  checklistBoxes.forEach((box) => box.addEventListener("change", updateChecklist));
 </script>
