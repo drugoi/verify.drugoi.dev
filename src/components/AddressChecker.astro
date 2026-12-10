@@ -1,0 +1,254 @@
+---
+import { PREFLIGHT_CHECKLIST } from "../data/verification";
+---
+
+<div class="grid gap-6 lg:grid-cols-2">
+  {/* Interactive Address & Name Match Validator */}
+  <div class="rounded-3xl border border-stone-200/90 bg-white p-6 shadow-xs">
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
+          Интерактивный инструмент
+        </span>
+        <h3 class="mt-1 text-lg font-bold text-stone-950">
+          Сверка Payments Profile и документа
+        </h3>
+      </div>
+      <span class="rounded-full bg-stone-100 px-2.5 py-1 font-mono text-[11px] text-stone-600">
+        100% в браузере
+      </span>
+    </div>
+
+    <p class="mt-2 text-xs leading-relaxed text-stone-600">
+      Вставьте ФИО и адрес из Google Payments Profile и из вашего PDF/выписки. Данные никуда не отправляются — проверка идёт локально в браузере.
+    </p>
+
+    <div class="mt-5 space-y-4">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="block">
+          <span class="text-xs font-semibold text-stone-700">ФИО в Google Payments</span>
+          <input
+            id="checker-profile-name"
+            type="text"
+            placeholder="ASYLBEKOV ARMAN"
+            class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 font-mono text-xs text-stone-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-stone-700">ФИО в документе</span>
+          <input
+            id="checker-doc-name"
+            type="text"
+            placeholder="Асылбеков Арман"
+            class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 font-mono text-xs text-stone-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          />
+        </label>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="block">
+          <span class="text-xs font-semibold text-stone-700">Адрес в Google Payments</span>
+          <textarea
+            id="checker-profile-addr"
+            rows="3"
+            placeholder="45 Abay Ave, Apt 12, Almaty, 050000"
+            class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 font-mono text-xs text-stone-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          ></textarea>
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-stone-700">Адрес в документе</span>
+          <textarea
+            id="checker-doc-addr"
+            rows="3"
+            placeholder="г. Алматы, пр. Абая 45, кв. 12, 050000"
+            class="mt-1 w-full rounded-xl border border-stone-300 bg-stone-50/50 px-3 py-2 font-mono text-xs text-stone-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+          ></textarea>
+        </label>
+      </div>
+
+      <div id="checker-result" class="rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs text-stone-600">
+        Заполните поля выше — покажем расхождения по алфавиту, цифрам, индексу и формату до отправки в Google.
+      </div>
+    </div>
+  </div>
+
+  {/* Interactive Pre-flight Checklist */}
+  <div class="rounded-3xl border border-stone-200/90 bg-white p-6 shadow-xs">
+    <div class="flex items-center justify-between gap-2">
+      <div>
+        <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+          Предполётная проверка
+        </span>
+        <h3 class="mt-1 text-lg font-bold text-stone-950">
+          Чеклист перед загрузкой в Play Console
+        </h3>
+      </div>
+      <span
+        id="checklist-counter"
+        class="rounded-full bg-stone-100 px-3 py-1 font-mono text-xs font-bold text-stone-700"
+      >
+        0 / {PREFLIGHT_CHECKLIST.length}
+      </span>
+    </div>
+
+    <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-stone-100">
+      <div
+        id="checklist-progress"
+        class="h-full w-0 rounded-full bg-emerald-600 transition-all duration-300"
+      ></div>
+    </div>
+
+    <div class="mt-4 space-y-2.5">
+      {PREFLIGHT_CHECKLIST.map((item) => (
+        <label class="flex cursor-pointer items-start gap-3 rounded-2xl border border-stone-200/80 p-3 transition-colors hover:bg-stone-50">
+          <input
+            type="checkbox"
+            data-preflight-check
+            class="mt-1 h-4 w-4 shrink-0 rounded border-stone-300 accent-emerald-600"
+          />
+          <div class="text-xs leading-relaxed">
+            <div class="flex flex-wrap items-center gap-1.5 font-semibold text-stone-900">
+              <span>{item.title}</span>
+              {item.critical && (
+                <span class="rounded bg-red-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-red-700">
+                  критично
+                </span>
+              )}
+            </div>
+            <p class="mt-0.5 text-stone-500">{item.detail}</p>
+          </div>
+        </label>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const profileNameEl = document.getElementById("checker-profile-name") as HTMLInputElement | null;
+  const docNameEl = document.getElementById("checker-doc-name") as HTMLInputElement | null;
+  const profileAddrEl = document.getElementById("checker-profile-addr") as HTMLTextAreaElement | null;
+  const docAddrEl = document.getElementById("checker-doc-addr") as HTMLTextAreaElement | null;
+  const resultEl = document.getElementById("checker-result");
+
+  function hasCyrillic(value: string): boolean {
+    return /[а-яёәіңғүұқөһ]/i.test(value);
+  }
+
+  function hasLatin(value: string): boolean {
+    return /[a-z]/i.test(value);
+  }
+
+  function normalizeText(value: string): string {
+    return value
+      .toLowerCase()
+      .replace(/[.,;:/\-_#№()]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function extractNumbers(value: string): string[] {
+    return (value.match(/\d+/g) ?? []).sort();
+  }
+
+  function handleCheckerUpdate(): void {
+    if (!profileNameEl || !docNameEl || !profileAddrEl || !docAddrEl || !resultEl) {
+      return;
+    }
+
+    const pName = profileNameEl.value.trim();
+    const dName = docNameEl.value.trim();
+    const pAddr = profileAddrEl.value.trim();
+    const dAddr = docAddrEl.value.trim();
+
+    if (!pName && !dName && !pAddr && !dAddr) {
+      resultEl.className = "rounded-2xl border border-stone-200 bg-stone-50 p-4 text-xs text-stone-600";
+      resultEl.textContent =
+        "Заполните поля выше — покажем расхождения по алфавиту, цифрам, индексу и формату до отправки в Google.";
+      return;
+    }
+
+    const issues: string[] = [];
+    const warnings: string[] = [];
+
+    // Name checks
+    if (pName && dName) {
+      if (hasCyrillic(pName) !== hasCyrillic(dName)) {
+        issues.push("Разный алфавит в ФИО (кириллица vs латиница). Приведите Google Payments Profile к тому же языку, что в документе.");
+      } else if (normalizeText(pName) !== normalizeText(dName)) {
+        const pTokens = normalizeText(pName).split(" ").sort().join(" ");
+        const dTokens = normalizeText(dName).split(" ").sort().join(" ");
+        if (pTokens === dTokens) {
+          warnings.push("В ФИО отличается порядок слов (Имя Фамилия vs Фамилия Имя). Лучше выставить ровно как в документе.");
+        } else {
+          issues.push("ФИО в профиле и в документе не совпадают буквально — проверьте каждую букву и отчество.");
+        }
+      }
+    }
+
+    // Address checks
+    if (pAddr && dAddr) {
+      if (hasCyrillic(pAddr) !== hasCyrillic(dAddr) && (hasLatin(pAddr) || hasLatin(dAddr))) {
+        issues.push("Разный язык адреса в профиле и документе. Через карандаш (✏️) в Play Console впишите адрес на том же языке, что на бумаге/PDF.");
+      }
+
+      const pNums = extractNumbers(pAddr);
+      const dNums = extractNumbers(dAddr);
+      if (pNums.join(",") !== dNums.join(",")) {
+        issues.push(
+          `Не совпадают числа в адресе (дом / квартира / индекс): в профиле [${pNums.join(", ") || "нет"}], в документе [${dNums.join(", ") || "нет"}].`,
+        );
+      }
+
+      if (!/\b\d{5,6}\b/.test(pAddr)) {
+        warnings.push("В адресе Payments Profile не видно почтового индекса (5–6 цифр) — добавьте его, если он есть в документе.");
+      }
+
+      if (normalizeText(pAddr) !== normalizeText(dAddr) && issues.length === 0) {
+        warnings.push("Есть мелкие отличия в сокращениях или порядке слов (например, «пр.» vs «проспект»). Чем ближе к документу, тем выше шанс автоодобрения.");
+      }
+    }
+
+    if (issues.length > 0) {
+      resultEl.className = "rounded-2xl border border-red-200 bg-red-50 p-4 text-xs text-red-900 space-y-1.5";
+      resultEl.innerHTML = `<div class="font-bold text-red-800">✕ Высокий риск отказа (${issues.length})</div>` +
+        issues.map((item) => `<div>• ${item}</div>`).join("") +
+        warnings.map((item) => `<div class="text-amber-900">⚠ ${item}</div>`).join("");
+    } else if (warnings.length > 0) {
+      resultEl.className = "rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950 space-y-1.5";
+      resultEl.innerHTML = `<div class="font-bold text-amber-900">⚠ Почти идеально — проверьте нюансы</div>` +
+        warnings.map((item) => `<div>• ${item}</div>`).join("");
+    } else if ((pName && dName) || (pAddr && dAddr)) {
+      resultEl.className = "rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-950";
+      resultEl.innerHTML =
+        `<div class="font-bold text-emerald-800">✓ Отлично! Поля совпадают</div><div class="mt-1">Алфавит, цифры и ключевые данные синхронизированы. Проверьте чеклист справа и можно загружать документ.</div>`;
+    }
+  }
+
+  [profileNameEl, docNameEl, profileAddrEl, docAddrEl].forEach((el) => {
+    el?.addEventListener("input", handleCheckerUpdate);
+  });
+
+  // Checklist progress
+  const checks = Array.from(document.querySelectorAll<HTMLInputElement>("[data-preflight-check]"));
+  const counterEl = document.getElementById("checklist-counter");
+  const progressEl = document.getElementById("checklist-progress");
+
+  function handleChecklistChange(): void {
+    const checkedCount = checks.filter((box) => box.checked).length;
+    const total = checks.length;
+    const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+
+    if (counterEl) {
+      counterEl.textContent = checkedCount === total ? `✓ ${checkedCount} / ${total}` : `${checkedCount} / ${total}`;
+      counterEl.className =
+        checkedCount === total
+          ? "rounded-full bg-emerald-100 px-3 py-1 font-mono text-xs font-bold text-emerald-800"
+          : "rounded-full bg-stone-100 px-3 py-1 font-mono text-xs font-bold text-stone-700";
+    }
+    if (progressEl) {
+      progressEl.style.width = `${pct}%`;
+    }
+  }
+
+  checks.forEach((box) => box.addEventListener("change", handleChecklistChange));
+</script>

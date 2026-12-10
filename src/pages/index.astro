@@ -1,0 +1,563 @@
+---
+import AddressChecker from "../components/AddressChecker.astro";
+import CisTabs from "../components/CisTabs.astro";
+import DonationBlock from "../components/DonationBlock.astro";
+import MethodCard from "../components/MethodCard.astro";
+import ScreenVisual from "../components/ScreenVisual.astro";
+import { SCREEN_VISUAL_IDS } from "../config/screenshots";
+import { SITE_CONFIG } from "../config/site";
+import {
+  APPEAL_EMAIL_TEMPLATE,
+  KZ_VERIFICATION_METHODS,
+  REJECTION_CASES,
+  SOURCE_REFERENCES,
+} from "../data/verification";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  {/* Hero */}
+  <section class="border-b border-stone-200/80 bg-white">
+    <div class="mx-auto max-w-5xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
+      <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/80 px-3 py-1 text-xs font-medium text-emerald-900">
+        <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
+        <span>Проверено на {SITE_CONFIG.updatedLabel.toLowerCase()}</span>
+        <span class="text-emerald-400">·</span>
+        <span class="font-mono text-[11px]">Google Play Console KYC</span>
+      </div>
+
+      <h1 class="mt-5 max-w-3xl text-3xl font-extrabold tracking-tight text-stone-950 sm:text-5xl sm:leading-[1.08]">
+        Как подтвердить аккаунт разработчика Google Play в Казахстане и СНГ
+      </h1>
+
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg">
+        Паспорт РК отклоняют, потому что в нём нет адреса, адресные справки в ЦОН отменены, а обычные выписки банков без прописки. Собрали все рабочие способы <strong>Proof of Address</strong> на конец 2026 года — с пошаговыми экранами, сверкой профиля и разбором блокировок.
+      </p>
+
+      {/* Quick Scenario Navigation */}
+      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <a
+          href="#kazakhstan"
+          class="group rounded-2xl border border-stone-200 bg-stone-50/70 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-50/40"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-lg">🇰🇿</span>
+            <span class="font-mono text-[11px] font-semibold text-emerald-700">7 способов →</span>
+          </div>
+          <div class="mt-2 text-sm font-bold text-stone-950 group-hover:text-emerald-950">
+            Казахстан (Физлицо)
+          </div>
+          <p class="mt-0.5 text-xs text-stone-500">Halyk, Freedom, Kaspi, SWIFT, страховка, eGov</p>
+        </a>
+
+        <a
+          href="#checker"
+          class="group rounded-2xl border border-stone-200 bg-stone-50/70 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-50/40"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-lg">✏️</span>
+            <span class="font-mono text-[11px] font-semibold text-emerald-700">Чекер →</span>
+          </div>
+          <div class="mt-2 text-sm font-bold text-stone-950 group-hover:text-emerald-950">
+            Сверка адреса
+          </div>
+          <p class="mt-0.5 text-xs text-stone-500">Проверка Payments Profile vs документ до отправки</p>
+        </a>
+
+        <a
+          href="#cis"
+          class="group rounded-2xl border border-stone-200 bg-stone-50/70 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-50/40"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-lg">🌍</span>
+            <span class="font-mono text-[11px] font-semibold text-emerald-700">5 стран →</span>
+          </div>
+          <div class="mt-2 text-sm font-bold text-stone-950 group-hover:text-emerald-950">
+            Другие страны СНГ
+          </div>
+          <p class="mt-0.5 text-xs text-stone-500">РФ, Беларусь, Узбекистан, Грузия, Армения</p>
+        </a>
+
+        <a
+          href="#organizations"
+          class="group rounded-2xl border border-stone-200 bg-stone-50/70 p-4 transition-all hover:border-emerald-400 hover:bg-emerald-50/40"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-lg">🏢</span>
+            <span class="font-mono text-[11px] font-semibold text-emerald-700">D-U-N-S →</span>
+          </div>
+          <div class="mt-2 text-sm font-bold text-stone-950 group-hover:text-emerald-950">
+            ТОО / ООО (без 12 тестеров)
+          </div>
+          <p class="mt-0.5 text-xs text-stone-500">Бесплатный D-U-N-S и отличия ИП vs ТОО</p>
+        </a>
+      </div>
+
+      {/* 4 Iron Rules Strip */}
+      <div class="mt-6 grid gap-2.5 rounded-2xl border border-stone-200/80 bg-[#FAFAF8] p-4 text-xs sm:grid-cols-2 lg:grid-cols-4">
+        <div class="flex items-start gap-2">
+          <span class="font-mono font-bold text-emerald-700">01</span>
+          <span class="text-stone-700"><strong>Свежесть ≤ 90 дней</strong> (лучше до 60 дней на дату отправки)</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="font-mono font-bold text-emerald-700">02</span>
+          <span class="text-stone-700"><strong>Совпадение 1-в-1</strong> с Google Payments Profile (и алфавит!)</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="font-mono font-bold text-red-600">03</span>
+          <span class="text-stone-700"><strong>Не редактируйте PDF</strong> — за правку адреса банят аккаунт навсегда</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="font-mono font-bold text-emerald-700">04</span>
+          <span class="text-stone-700"><strong>Без скриншотов</strong> — только оригинал PDF или фото с 4 углами</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl space-y-20 px-4 py-12 sm:px-6 sm:py-16">
+    {/* Section 1: Kazakhstan Methods */}
+    <section id="kazakhstan" class="scroll-mt-24">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            Раздел 01 · Казахстан (Личный аккаунт)
+          </span>
+          <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
+            7 способов подтвердить адрес (Proof of Address)
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
+            Для шага <strong>ID</strong> подойдёт фото физического паспорта, удостоверения личности РК или прав (не цифровой документ из eGov!). А вот для второго шага — <strong>подтверждения адреса</strong> — используйте один из способов ниже, отсортированных по надёжности.
+          </p>
+        </div>
+
+        {/* Filter pills */}
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Фильтр способов">
+          <button
+            type="button"
+            data-filter-btn="all"
+            class="cursor-pointer rounded-xl border border-stone-900 bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+          >
+            Все ({KZ_VERIFICATION_METHODS.length})
+          </button>
+          <button
+            type="button"
+            data-filter-btn="online"
+            class="cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300"
+          >
+            Только онлайн
+          </button>
+          <button
+            type="button"
+            data-filter-btn="branch"
+            class="cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300"
+          >
+            В отделении
+          </button>
+          <button
+            type="button"
+            data-filter-btn="high"
+            class="cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300"
+          >
+            Макс. надёжность
+          </button>
+        </div>
+      </div>
+
+      {/* Quick comparison matrix */}
+      <div class="mt-6 overflow-x-auto rounded-2xl border border-stone-200 bg-white">
+        <table class="w-full min-w-[600px] border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-50 font-mono text-[11px] uppercase tracking-wider text-stone-500">
+              <th class="px-4 py-3">Способ</th>
+              <th class="px-4 py-3">Где получить</th>
+              <th class="px-4 py-3">Время / цена</th>
+              <th class="px-4 py-3">Проходимость</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100">
+            {KZ_VERIFICATION_METHODS.map((method) => (
+              <tr class="transition-colors hover:bg-stone-50/70">
+                <td class="px-4 py-3 font-semibold text-stone-900">
+                  <a href={`#method-${method.id}`} class="hover:text-emerald-700 hover:underline">
+                    0{method.rank}. {method.title}
+                  </a>
+                </td>
+                <td class="px-4 py-3 text-stone-600">{method.channelLabel}</td>
+                <td class="px-4 py-3 font-mono text-stone-600">
+                  {method.timeEstimate} · {method.costLabel}
+                </td>
+                <td class="px-4 py-3">
+                  <span
+                    class:list={[
+                      "inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
+                      method.reliability === "high" && "bg-emerald-50 text-emerald-800",
+                      method.reliability === "medium" && "bg-amber-50 text-amber-800",
+                      method.reliability === "fallback" && "bg-stone-100 text-stone-700",
+                    ]}
+                  >
+                    {method.reliabilityLabel}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Method Cards */}
+      <div class="mt-8 space-y-6">
+        {KZ_VERIFICATION_METHODS.map((method) => (
+          <MethodCard method={method} />
+        ))}
+      </div>
+
+      {/* Compact donation callout right after the core value */}
+      <div class="mt-8">
+        <DonationBlock variant="compact" />
+      </div>
+    </section>
+
+    {/* Section 2: Payments Profile Sync & Interactive Checker */}
+    <section id="checker" class="scroll-mt-24">
+      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
+        Раздел 02 · Главная причина 80% отказов
+      </span>
+      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
+        Сверьте Google Payments Profile ДО загрузки документа
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
+        Даже идеальную выписку из Halyk Bank отклонят, если в документе написано <code class="rounded bg-stone-200/70 px-1.5 py-0.5 font-mono text-xs">45 Abay Ave, Apt 12</code>, а в вашем старом Google Payments Profile — <code class="rounded bg-stone-200/70 px-1.5 py-0.5 font-mono text-xs">ул. Абая 45</code>. Правьте профиль через иконку карандаша прямо перед загрузкой.
+      </p>
+
+      <div class="mt-6">
+        <ScreenVisual id={SCREEN_VISUAL_IDS.PAYMENTS_PROFILE_PENCIL} />
+      </div>
+
+      <div class="mt-6">
+        <AddressChecker />
+      </div>
+    </section>
+
+    {/* Section 3: Rejections, SMS, Device Verification & Appeal */}
+    <section id="rejections" class="scroll-mt-24">
+      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
+        Раздел 03 · Отказы, SMS и Android-устройство
+      </span>
+      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
+        Если документы отклонили, не приходит SMS или заблокировали попытки
+      </h2>
+
+      {/* Device verification quick callout */}
+      <div class="mt-6 rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              Обязательно для новых личных аккаунтов
+            </span>
+            <h3 class="mt-1 text-lg font-bold text-stone-950">
+              Подтверждение доступа к Android-устройству
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-stone-600">
+              Для личных аккаунтов Google Play просит подтвердить, что у вас есть реальный Android-смартфон: установите официальное приложение <strong>Google Play Console</strong> из Play Store на телефон, войдите в тот же аккаунт и нажмите «Подтвердить устройство». Эмуляторы Android Studio не подходят.
+            </p>
+          </div>
+          <span class="rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 font-mono text-xs font-semibold text-stone-700">
+            Порядок: ID → Устройство → Телефон
+          </span>
+        </div>
+      </div>
+
+      {/* Rejection cards */}
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {REJECTION_CASES.map((item) => (
+          <div class="flex flex-col rounded-3xl border border-stone-200/90 bg-white p-6 shadow-xs">
+            <span class="w-fit rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-red-700">
+              {item.codeLabel}
+            </span>
+            <h3 class="mt-3 text-base font-bold leading-snug text-stone-950">{item.symptom}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-stone-600">
+              <strong class="text-stone-800">Причина:</strong> {item.realCause}
+            </p>
+            <div class="mt-4 border-t border-stone-100 pt-3">
+              <div class="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
+                Как исправить
+              </div>
+              <ol class="mt-2 space-y-1.5 text-xs leading-relaxed text-stone-700">
+                {item.fixSteps.map((step, idx) => (
+                  <li class="flex items-start gap-2">
+                    <span class="font-mono font-bold text-emerald-700">{idx + 1}.</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Appeal template */}
+      <div class="mt-6 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 bg-stone-50 px-6 py-4">
+          <div>
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+              Шаблон ответа в ветку Google Play Support
+            </div>
+            <h3 class="mt-0.5 text-base font-bold text-stone-950">
+              Запрос на сброс попыток (Verification Deadlock)
+            </h3>
+          </div>
+          <button
+            type="button"
+            data-copy-text={APPEAL_EMAIL_TEMPLATE}
+            class="cursor-pointer rounded-xl bg-stone-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-stone-800"
+          >
+            Скопировать письмо
+          </button>
+        </div>
+        <pre class="overflow-x-auto p-6 font-mono text-xs leading-relaxed text-stone-700">{APPEAL_EMAIL_TEMPLATE}</pre>
+      </div>
+    </section>
+
+    {/* Section 4: CIS Countries */}
+    <section id="cis" class="scroll-mt-24">
+      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
+        Раздел 04 · Другие страны СНГ
+      </span>
+      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
+        Верификация в России, Беларуси, Узбекистане, Грузии и Армении
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
+        У каждой страны свои рабочие банки и ограничения по оплате/выплатам. Выберите страну, чтобы посмотреть проверенный набор документов на декабрь 2026.
+      </p>
+
+      <div class="mt-6">
+        <CisTabs />
+      </div>
+    </section>
+
+    {/* Section 5: Organizations & D-U-N-S */}
+    <section id="organizations" class="scroll-mt-24">
+      <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
+        Раздел 05 · Юрлица, ТОО, ООО и ИП
+      </span>
+      <h2 class="mt-1.5 text-2xl font-extrabold tracking-tight text-stone-950 sm:text-3xl">
+        Аккаунт организации и бесплатный D-U-N-S
+      </h2>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-stone-600">
+        Если вы разрабатываете коммерческие приложения, финтех, медицину, VPN или просто не хотите проходить 14-дневное закрытое тестирование с 12 тестировщиками — регистрируйте аккаунт организации.
+      </p>
+
+      <div class="mt-6">
+        <ScreenVisual id={SCREEN_VISUAL_IDS.ORG_DUNS_FLOW} />
+      </div>
+
+      {/* Personal vs Organization comparison */}
+      <div class="mt-6 overflow-x-auto rounded-3xl border border-stone-200 bg-white shadow-xs">
+        <table class="w-full min-w-[580px] border-collapse text-left text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-stone-200 bg-stone-50 font-mono text-[11px] uppercase tracking-wider text-stone-500">
+              <th class="px-5 py-3.5">Критерий</th>
+              <th class="px-5 py-3.5">Личный аккаунт (Personal)</th>
+              <th class="px-5 py-3.5">Организация (Organization)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-stone-900">12 тестировщиков × 14 дней</td>
+              <td class="px-5 py-3.5 text-amber-800">Обязательно для каждого приложения</td>
+              <td class="px-5 py-3.5 font-semibold text-emerald-800">Не требуется — сразу в прод</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-stone-900">Что видно в Google Play</td>
+              <td class="px-5 py-3.5 text-stone-700">Юридическое ФИО и страна (полный адрес, если есть монетизация)</td>
+              <td class="px-5 py-3.5 text-stone-700">Название компании, юр. адрес, сайт, телефон и email</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-stone-900">Номер D-U-N-S</td>
+              <td class="px-5 py-3.5 text-stone-700">Не нужен</td>
+              <td class="px-5 py-3.5 text-stone-700">Обязателен (бесплатно, до 30 раб. дней)</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-stone-900">ИП в Казахстане</td>
+              <td class="px-5 py-3.5 text-stone-700">Подходит без проблем</td>
+              <td class="px-5 py-3.5 text-stone-700">Надёжнее ТОО; ИП с талоном и D-U-N-S проходит не всегда (в Apple ИП — строго Individual)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {/* Where to get free D-U-N-S */}
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
+          <h3 class="text-base font-bold text-stone-950">Где получить D-U-N-S бесплатно</h3>
+          <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-stone-700 sm:text-sm">
+            <li>
+              <strong>Казахстан, Узбекистан, Кыргызстан, Армения, Грузия, Азербайджан:</strong> через официального представителя D&amp;B — <strong>Интерфакс-Казахстан</strong>.
+            </li>
+            <li>
+              <strong>Россия и Беларусь:</strong> через <strong>Интерфакс — D&amp;B</strong>.
+            </li>
+            <li>
+              <strong>США / ЕС / другие страны:</strong> напрямую через международную форму Dun &amp; Bradstreet.
+            </li>
+          </ul>
+          <div class="mt-4 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs text-amber-950">
+            <strong>Не переплачивайте:</strong> сам D-U-N-S номер всегда бесплатен (срок до 30 рабочих дней). Платная услуга «D-U-N-S Registered» с бейджем для сайта для Google Play <strong>не нужна</strong>.
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs">
+          <h3 class="text-base font-bold text-stone-950">Документы для ТОО в Казахстане</h3>
+          <ul class="mt-3 space-y-2 text-xs leading-relaxed text-stone-700 sm:text-sm">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600">✓</span>
+              <span>Справка о государственной регистрации юрлица (БИН) или выписка из реестра.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600">✓</span>
+              <span>Номер D-U-N-S, причём название и адрес ТОО в Google Payments должны совпадать с базой D&amp;B.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600">✓</span>
+              <span>Удостоверение личности или паспорт уполномоченного представителя (директора) — может быть выдано в любой стране.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600">✓</span>
+              <span>Работающий сайт компании, подтверждённый в Google Search Console, и корпоративная карта для $25.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {/* Section 6: Android Developer Verification 2026 (Outside Play Store) */}
+    <section id="android-2026" class="scroll-mt-24">
+      <div class="rounded-3xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            Раздел 06 · Новое на декабрь 2026
+          </span>
+          <span class="rounded-full bg-stone-100 px-3 py-1 font-mono text-[11px] font-medium text-stone-700">
+            Android Developer Console
+          </span>
+        </div>
+
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-stone-950">
+          Верификация для приложений вне Google Play (Sideloading)
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-stone-600">
+          С <strong>30 сентября 2026 года</strong> Google начал требовать верификацию личности разработчика и регистрацию package name + ключа подписи даже для APK, распространяемых вне Google Play (в сторонних сторах вроде Galaxy Store, GetApps, RuStore и с сайтов). Первая волна уже работает в <strong>Бразилии, Индонезии, Сингапуре и Таиланде</strong>, а глобальное расширение запланировано на <strong>2027 год</strong>.
+        </p>
+
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-4 text-xs leading-relaxed">
+            <div class="font-bold text-emerald-950">Только в Google Play</div>
+            <p class="mt-1 text-stone-700">
+              Ничего нового проходить не нужно — ваша верификация Play Console и Play App Signing уже покрывают требования (~99% приложений привязаны автоматически).
+            </p>
+          </div>
+          <div class="rounded-2xl border border-stone-200 bg-stone-50/60 p-4 text-xs leading-relaxed">
+            <div class="font-bold text-stone-950">В Google Play + вне Play</div>
+            <p class="mt-1 text-stone-700">
+              Используйте тот же верифицированный аккаунт Play Console: там можно зарегистрировать package name и ключи подписи ваших внешних APK.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-stone-200 bg-stone-50/60 p-4 text-xs leading-relaxed">
+            <div class="font-bold text-stone-950">Только вне Google Play</div>
+            <p class="mt-1 text-stone-700">
+              Потребуется регистрация в отдельной <strong>Android Developer Console</strong> (полная дистрибуция требует верификации личности; до 50 устройств — лимитированный режим без KYC).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Section 7: Monetization / Donations */}
+    <DonationBlock variant="full" />
+
+    {/* Sources */}
+    <section id="sources" class="scroll-mt-24">
+      <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-stone-500">
+        Официальные ссылки и источники (декабрь 2026)
+      </h2>
+      <div class="mt-4 grid gap-3 sm:grid-cols-2">
+        {SOURCE_REFERENCES.map((source) => (
+          <a
+            href={source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-start justify-between gap-3 rounded-2xl border border-stone-200 bg-white p-4 transition-colors hover:border-emerald-300"
+          >
+            <div>
+              <div class="text-xs font-semibold text-stone-900 group-hover:text-emerald-800 sm:text-sm">
+                {source.title}
+              </div>
+              <div class="mt-1 text-xs text-stone-500">{source.note}</div>
+            </div>
+            <span class="shrink-0 font-mono text-xs text-stone-400 group-hover:text-emerald-700">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Filter Kazakhstan methods
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter-btn]"));
+  const methodCards = Array.from(document.querySelectorAll<HTMLElement>("[data-method-card]"));
+
+  function handleFilterMethods(filterKey: string): void {
+    filterButtons.forEach((btn) => {
+      const active = btn.dataset.filterBtn === filterKey;
+      btn.className = active
+        ? "cursor-pointer rounded-xl border border-stone-900 bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+        : "cursor-pointer rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-stone-300";
+    });
+
+    methodCards.forEach((card) => {
+      const channel = card.dataset.channel ?? "";
+      const reliability = card.dataset.reliability ?? "";
+      let visible = true;
+
+      if (filterKey === "online") {
+        visible = channel === "online" || channel === "hybrid";
+      } else if (filterKey === "branch") {
+        visible = channel === "branch";
+      } else if (filterKey === "high") {
+        visible = reliability === "high";
+      }
+
+      card.classList.toggle("hidden", !visible);
+    });
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.filterBtn;
+      if (key) {
+        handleFilterMethods(key);
+      }
+    });
+  });
+
+  // Copy-to-clipboard buttons (scripts & appeal email)
+  const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-copy-text]"));
+  copyButtons.forEach((btn) => {
+    const originalText = btn.textContent ?? "Скопировать";
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copyText ?? "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "✓ Скопировано";
+        window.setTimeout(() => {
+          btn.textContent = originalText;
+        }, 1800);
+      } catch {
+        btn.textContent = "Не удалось скопировать";
+      }
+    });
+  });
+</script>
