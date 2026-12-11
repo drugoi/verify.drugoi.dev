@@ -1,21 +1,21 @@
 ---
+import Icon from "../components/Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title="404 — Страница не найдена · verify.drugoi.dev">
-  <section class="mx-auto max-w-2xl px-4 py-20 sm:px-6">
-    <div class="ref-plate p-8">
+  <section class="mx-auto max-w-xl px-4 py-20 sm:px-6">
+    <div class="doc-card p-8">
       <h1 class="font-display text-3xl font-bold text-[var(--ink)]">
-        <span class="mr-2 font-mono text-base font-bold text-[var(--rubric)]">404</span>
-        Такой страницы в справочнике нет
+        404 — Страница не найдена
       </h1>
-      <p class="mt-3 text-sm leading-relaxed text-[var(--ink-slate)]">
-        Возможно, ссылка устарела или в адресе есть опечатка. Все инструкции по подтверждению аккаунта Google Play для Казахстана и СНГ собраны на главной странице.
+      <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
+        Ссылка устарела или в адресе опечатка. Все инструкции по верификации Google Play собраны на главной.
       </p>
       <div class="mt-6">
-        <a href="/" class="btn-rubric">
+        <a href="/" class="btn-primary">
           <span>Открыть главную страницу</span>
-          <span aria-hidden="true">→</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
         </a>
       </div>
     </div>

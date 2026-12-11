@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import TopicPageShell from "../components/TopicPageShell.astro";
 import { SITE_ROUTES } from "../config/routes";
 import { CIS_COUNTRY_GUIDES, SOURCE_REFERENCES } from "../data/verification";
@@ -11,41 +12,39 @@ const googleDocsUrl = SOURCE_REFERENCES[1].url;
   title={routeMeta.title}
   description={routeMeta.description}
   breadcrumbLabel="Страны СНГ (5)"
-  sectionKey="D1"
-  h1="Как пройти верификацию Google Play в странах СНГ в 2026 году?"
-  lead="Для прохождения верификации адреса (Proof of Address) в Google Play Console разработчикам из Узбекистана, Армении и Беларуси подходят официальные банковские выписки с адресом и печатью или счета ЖКХ. В Грузии верификация доступна, но Google Play Merchant не поддерживает прямые выплаты, а в России верификация по документам РФ работает при оплате взноса $25 зарубежной картой (монетизация Play Billing ограничена)."
+  h1="Верификация Google Play в странах СНГ"
+  lead="Документы для Proof of Address, нюансы SMS и ограничения выплат в России, Беларуси, Узбекистане, Грузии и Армении."
 >
-  <section class="ref-plate">
-    <div class="border-b border-[var(--ink)] bg-[var(--bone-deep)] px-4 py-2.5 font-mono text-label font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
-      <span class="mr-1.5 text-[var(--rubric)]">[D1]</span>
+  <section>
+    <h2 class="font-display text-base font-bold text-[var(--ink)]">
       Сводная матрица верификации и выплат по 5 странам СНГ
-    </div>
-    <div class="overflow-x-auto">
-      <table class="w-full border-collapse text-left">
+    </h2>
+    <div class="mt-3 overflow-x-auto border-y border-[var(--border)]">
+      <table class="w-full border-collapse text-left text-sm">
         <thead>
-          <tr class="border-b border-[var(--rule-ash)] bg-[var(--bone)] font-mono text-label tracking-[0.08em] text-[var(--ink-slate)] uppercase">
-            <th class="px-3.5 py-2.5 font-semibold">Код</th>
-            <th class="px-3.5 py-2.5 font-semibold">Страна</th>
-            <th class="px-3.5 py-2.5 font-semibold">Статус Google Play</th>
-            <th class="px-3.5 py-2.5 font-semibold">Основной Proof of Address</th>
+          <tr class="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-muted)]">
+            <th class="py-2.5 pr-3 pl-2 font-medium">Код</th>
+            <th class="px-3 py-2.5 font-medium">Страна</th>
+            <th class="px-3 py-2.5 font-medium">Статус Google Play</th>
+            <th class="py-2.5 pr-2 pl-3 font-medium">Основной Proof of Address</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-[var(--rule-ash)] text-xs">
+        <tbody class="divide-y divide-[var(--border)] text-xs sm:text-sm">
           {
             CIS_COUNTRY_GUIDES.map((country) => (
-              <tr class="hover:bg-[var(--bone)]">
-                <td class="whitespace-nowrap px-3.5 py-2.5 font-mono text-label font-bold text-[var(--rubric-dark)]">
-                  [{country.code}]
+              <tr class="transition-colors hover:bg-[var(--surface-subtle)]">
+                <td class="whitespace-nowrap py-3 pr-3 pl-2 font-mono text-xs font-semibold text-[var(--accent)]">
+                  {country.code}
                 </td>
-                <td class="whitespace-nowrap px-3.5 py-2.5 font-semibold text-[var(--ink)]">
-                  <a href={`#country-${country.id}`} class="underline-offset-2 hover:text-[var(--rubric-dark)] hover:underline">
+                <td class="whitespace-nowrap px-3 py-3 font-medium text-[var(--ink)]">
+                  <a href={`#country-${country.id}`} class="hover:text-[var(--accent)] hover:underline">
                     {country.name}
                   </a>
                 </td>
-                <td class="px-3.5 py-2.5 font-mono text-label text-[var(--ink-slate)]">
+                <td class="px-3 py-3 text-xs text-[var(--ink-secondary)]">
                   {country.shortStatus}
                 </td>
-                <td class="px-3.5 py-2.5 text-[var(--ink)]">
+                <td class="py-3 pr-2 pl-3 text-xs text-[var(--ink)]">
                   {country.workingProofOfAddress[0]}
                 </td>
               </tr>
@@ -60,40 +59,43 @@ const googleDocsUrl = SOURCE_REFERENCES[1].url;
     CIS_COUNTRY_GUIDES.map((country) => (
       <section
         id={`country-${country.id}`}
-        class="scroll-mt-24 border-t border-[var(--ink)] pt-6"
+        class="scroll-mt-24 border-t border-[var(--border)] pt-8"
       >
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="type-headline text-[var(--ink)]">
-            <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">[{country.code}]</span>
-            {country.name}: как подтвердить аккаунт Google Play?
+            {country.name}: как подтвердить аккаунт Google Play
           </h2>
-          <span class="border border-[var(--ink)] bg-[var(--bone-sheet)] px-2 py-0.5 font-mono text-label font-semibold text-[var(--ink)] uppercase">
+          <span class="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)]">
             {country.shortStatus}
           </span>
         </div>
 
-        <p class="mt-3 max-w-[66ch] text-body leading-relaxed text-[var(--ink)]">
+        <p class="mt-3 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
           {country.paymentAndPayoutNote}
         </p>
 
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
-          <div class="border border-[var(--ink)] bg-[var(--bone-sheet)] p-4">
+          <div class="doc-card p-5">
             <h3 class="font-display text-base font-bold text-[var(--ink)]">
               Документы личности и Proof of Address
             </h3>
-            <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
               {
                 country.acceptedIds.map((idDoc) => (
-                  <li class="flex gap-2">
-                    <span class="font-mono font-bold text-[var(--ink-slate)]">ID</span>
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink-secondary)]">
+                      ID
+                    </span>
                     <span>{idDoc}</span>
                   </li>
                 ))
               }
               {
                 country.workingProofOfAddress.map((doc) => (
-                  <li class="flex gap-2">
-                    <span class="font-mono font-bold text-[var(--rubric)]">+</span>
+                  <li class="flex items-start gap-2">
+                    <span class="mt-0.5 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-hover)]">
+                      PoA
+                    </span>
                     <span>{doc}</span>
                   </li>
                 ))
@@ -101,18 +103,18 @@ const googleDocsUrl = SOURCE_REFERENCES[1].url;
             </ul>
           </div>
 
-          <div class="border border-[var(--rubric)] bg-[var(--rubric-tint)]/55 p-4">
-            <h3 class="font-display text-base font-bold text-[var(--rubric-dark)]">
+          <div class="rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)]/50 p-5">
+            <h3 class="font-display text-base font-bold text-[var(--danger)]">
               SMS, ограничения и частые ошибки
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-[var(--ink)]">
-              <strong class="font-semibold">Телефон / SMS:</strong> {country.phoneNote}
+            <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink)]">
+              <strong>Телефон / SMS:</strong> {country.phoneNote}
             </p>
-            <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
               {
                 country.pitfalls.map((pitfall) => (
-                  <li class="flex gap-2">
-                    <span class="font-mono font-bold text-[var(--rubric-dark)]">!</span>
+                  <li class="flex items-start gap-2">
+                    <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--danger)]" />
                     <span>{pitfall}</span>
                   </li>
                 ))
@@ -124,29 +126,29 @@ const googleDocsUrl = SOURCE_REFERENCES[1].url;
     ))
   }
 
-  <section class="border-t border-[var(--ink)] pt-6">
+  <section class="border-t border-[var(--border)] pt-8">
     <h2 class="type-headline text-[var(--ink)]">
-      Куда перейти дальше после выбора страны?
+      Куда перейти дальше после выбора страны
     </h2>
-    <p class="mt-3 max-w-[66ch] text-body leading-relaxed text-[var(--ink-slate)]">
+    <p class="mt-3 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
       Требования Google к документам и доступным странам Merchant периодически обновляются в официальной справке{" "}
-      <a href={googleDocsUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--ink)] underline underline-offset-2 hover:text-[var(--rubric-dark)]">
+      <a href={googleDocsUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--accent)] hover:underline">
         Google Play Console Identity Verification
       </a>
       . Если вы регистрируете компанию или столкнулись с отказом по адресу, используйте профильные разделы:
     </p>
-    <div class="mt-4 flex flex-wrap gap-3">
-      <a href="/" class="btn-rubric">
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href="/" class="btn-primary">
         <span>7 способов для Казахстана</span>
-        <span aria-hidden="true">→</span>
+        <Icon name="arrow-right" class="h-4 w-4" />
       </a>
-      <a href="/duns/" class="btn-ink">
+      <a href="/duns/" class="btn-secondary">
         <span>ТОО/ООО и бесплатный D-U-N-S</span>
       </a>
-      <a href="/rejections/" class="btn-ink">
+      <a href="/rejections/" class="btn-secondary">
         <span>Отказы, SMS и Deadlock</span>
       </a>
-      <a href="/faq/" class="btn-ink">
+      <a href="/faq/" class="btn-secondary">
         <span>Частые вопросы (FAQ)</span>
       </a>
     </div>

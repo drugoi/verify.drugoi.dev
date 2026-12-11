@@ -19,41 +19,31 @@ export interface ScreenshotSource {
 }
 
 export interface ScreenshotSlotConfig {
-  /** Путь к полноразмерному замазанному скриншоту в public/screenshots/... или null, чтобы показать встроенный UI-макет */
   readonly realImageSrc: string | null;
-  /** Оптимизированная 2x Retina версия для инлайн-показа (если не задана — используется realImageSrc) */
   readonly previewImageSrc?: string;
-  /** Точные размеры инлайн-изображения (устраняет CLS при lazy-загрузке) */
   readonly imageWidth?: number;
   readonly imageHeight?: number;
   readonly alt: string;
   readonly caption: string;
-  /** Подсказка автору, какой именно скриншот снять для замены макета */
   readonly replacementHint: string;
-  /** Атрибуция источника (для экранов SCRN и официальных образцов) */
   readonly source?: ScreenshotSource;
 }
 
-/**
- * Чтобы заменить любой UI-макет на реальный скриншот:
- * 1. Положите замазанный PNG/WebP в `public/screenshots/<id>.webp`
- * 2. Пропишите `realImageSrc: "/screenshots/<id>.webp"` ниже
- */
 export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotConfig>> = {
   [SCREEN_VISUAL_IDS.FREEDOM_SUPERAPP]: {
     realImageSrc: null,
     alt: "Схема получения справки с адресом в Freedom SuperApp",
-    caption: "Freedom SuperApp: Карта → Детали → Справки и выписка → включить «Добавить адрес прописки» и выбрать English.",
-    replacementHint: "public/screenshots/freedom-superapp.webp — экран выбора справки с тумблером адреса в Freedom SuperApp",
+    caption: "Freedom SuperApp: Карта → Детали → Справки → включите «Добавить адрес прописки» и выберите English.",
+    replacementHint: "public/screenshots/freedom-superapp.webp",
   },
   [SCREEN_VISUAL_IDS.HALYK_BRANCH]: {
     realImageSrc: "/screenshots/halyk-branch.webp",
     previewImageSrc: "/screenshots/halyk-branch-preview.webp",
     imageWidth: 844,
     imageHeight: 880,
-    alt: "Реальный образец выписки по счёту Halyk Bank с логотипом, таблицей операций и электронной печатью банка",
-    caption: "Реальная выписка Halyk Bank (PDF из приложения с электронной печатью). Для верификации Google Play в отделении заказывайте англоязычную версию (~1 000 ₸) и проверяйте наличие полного адреса проживания и мокрой печати.",
-    replacementHint: "public/screenshots/halyk-branch.webp — скан англоязычной выписки Halyk из отделения с адресом",
+    alt: "Пример выписки Halyk Bank с логотипом, таблицей операций и печатью",
+    caption: "Выписка Halyk из приложения (без адреса). Для Google просите в отделении английскую версию (~1 000 ₸) с адресом и мокрой печатью.",
+    replacementHint: "public/screenshots/halyk-branch.webp",
     source: {
       label: "Screen Gallery",
       href: "https://scrn.gallery/app/halyk?screen=6a6113f11988545753b0c8df",
@@ -65,9 +55,9 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     previewImageSrc: "/screenshots/kaspi-branch-vs-app-preview.webp",
     imageWidth: 406,
     imageHeight: 880,
-    alt: "Экран Kaspi.kz «О доступном остатке (с выпиской)» с выбором языка На русском, Қазақша или English",
-    caption: "Экран «Справки» в приложении Kaspi.kz: PDF формируется на русском, казахском или английском, но без адреса проживания — за версией с адресом и печатью нужно обращаться в отделение.",
-    replacementHint: "public/screenshots/kaspi-branch-vs-app.webp — экран справок Kaspi.kz / бумажная выписка из отделения",
+    alt: "Экран справок в приложении Kaspi.kz с выбором языка",
+    caption: "В приложении Kaspi.kz справки выходят без адреса — бумажную выписку с адресом и печатью выдают в отделении.",
+    replacementHint: "public/screenshots/kaspi-branch-vs-app.webp",
     source: {
       label: "Screen Gallery",
       href: "https://scrn.gallery/app/kaspi-bank?screen=69c3e3e47ddaa66817fd62cd",
@@ -79,9 +69,9 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     previewImageSrc: "/screenshots/swift-script-preview.webp",
     imageWidth: 404,
     imageHeight: 880,
-    alt: "Экран мультивалютных реквизитов счёта в банке РК (IBAN в KZT, USD, EUR, БИК и БИН)",
-    caption: "Реквизиты мультивалютного счёта (IBAN в KZT/USD/EUR, БИК/SWIFT, БИН). В отделении просите официальную SWIFT-справку на бланке банка с обязательным полем Beneficiary address — она проходит верификацию даже там, где обычные выписки без адреса.",
-    replacementHint: "public/screenshots/swift-script.webp — пример реквизитов или SWIFT-справки банка РК",
+    alt: "Экран мультивалютных реквизитов счёта в банке РК (IBAN, БИК, БИН)",
+    caption: "Реквизиты счёта (IBAN, БИК/SWIFT). В отделении просите SWIFT-справку на бланке банка со строкой Beneficiary Address.",
+    replacementHint: "public/screenshots/swift-script.webp",
     source: {
       label: "Screen Gallery",
       href: "https://scrn.gallery/app/alatau-city-bank?screen=6aa426545dc87eaf95aba415",
@@ -90,20 +80,20 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
   },
   [SCREEN_VISUAL_IDS.INSURANCE_POLICY]: {
     realImageSrc: null,
-    alt: "Образец страхового полиса ОГПО или ДМС с ФИО, адресом и датой выдачи",
-    caption: "Страховой полис (Insurance statement) официально входит в список принимаемых документов Google для Казахстана.",
-    replacementHint: "public/screenshots/insurance-policy.webp — замазанный PDF страхового полиса с адресом страхователя",
+    alt: "Образец страхового полиса с ФИО, адресом и датой выдачи",
+    caption: "Страховой полис (Insurance statement) входит в официальный список документов Google для Казахстана.",
+    replacementHint: "public/screenshots/insurance-policy.webp",
   },
   [SCREEN_VISUAL_IDS.UTILITY_BILL]: {
     realImageSrc: "/screenshots/utility-bill.webp",
     previewImageSrc: "/screenshots/utility-bill-preview.webp",
     imageWidth: 606,
     imageHeight: 880,
-    alt: "Официальный обезличенный образец счёта на оплату коммунальных услуг АЛСЕКО с полями Плательщик, Адрес и QR-кодом",
-    caption: "Официальный бланк счёта АЛСЕКО: Google принимает такой PDF или бумажную квитанцию с вашим ФИО и адресом, но отклоняет скриншоты оплаты из банковских приложений.",
-    replacementHint: "public/screenshots/utility-bill.webp — официальный PDF-счёт Казахтелеком/АЛСЕКО",
+    alt: "Образец квитанции АЛСЕКО с полями Плательщик, Адрес и QR-кодом",
+    caption: "Бланк квитанции АЛСЕКО: Google принимает такой PDF или бумагу на ваше имя, но отклоняет скриншоты оплаты из банка.",
+    replacementHint: "public/screenshots/utility-bill.webp",
     source: {
-      label: "АЛСЕКО (официальный образец)",
+      label: "АЛСЕКО",
       href: "https://www.alseco.kz/",
       owner: "АО «АЛСЕКО»",
     },
@@ -113,9 +103,9 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     previewImageSrc: "/screenshots/egov-backup-preview.webp",
     imageWidth: 1010,
     imageHeight: 880,
-    alt: "Реальная PDF-справка Ф-2 из eGov Mobile об отсутствии (наличии) недвижимого имущества с адресом и QR-кодами ЭЦП",
-    caption: "Реальная справка Ф-2 в eGov Mobile: видны официальная шапка, строка с адресом объекта и 6 блоков QR/ЭЦП. Загружайте именно скачанный оригинал PDF, а не скриншот экрана.",
-    replacementHint: "public/screenshots/egov-backup.webp — PDF выписки Ф-2 с QR-кодом и адресом",
+    alt: "PDF-справка Ф-2 из eGov Mobile с адресом и QR-кодами ЭЦП",
+    caption: "Справка Ф-2 из eGov Mobile с адресом и QR-кодами ЭЦП. Загружайте скачанный PDF, а не скриншот экрана.",
+    replacementHint: "public/screenshots/egov-backup.webp",
     source: {
       label: "Screen Gallery",
       href: "https://scrn.gallery/app/egov?screen=6a4cc451ba7b674d6e54a930",
@@ -124,17 +114,17 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
   },
   [SCREEN_VISUAL_IDS.PAYMENTS_PROFILE_PENCIL]: {
     realImageSrc: null,
-    alt: "Окно верификации Google Play Console и иконка карандаша для синхронизации адреса с Payments Profile",
-    caption: "Нажмите иконку карандаша рядом с «Имя и домашний адрес» прямо в окне верификации и приведите текст к 100% совпадению с документом.",
-    replacementHint: "public/screenshots/payments-profile-pencil.webp — скриншот экрана верификации в Play Console с выделенным карандашом",
+    alt: "Редактирование адреса в Google Payments Profile перед загрузкой справки",
+    caption: "Нажмите карандаш рядом с «Имя и домашний адрес» и перепишите адрес точно как в документе.",
+    replacementHint: "public/screenshots/payments-profile-pencil.webp",
   },
   [SCREEN_VISUAL_IDS.ORG_DUNS_FLOW]: {
     realImageSrc: "/screenshots/org-duns-flow.webp",
     imageWidth: 686,
     imageHeight: 629,
-    alt: "Диалог Google Play Console «Confirm your D-U-N-S business info» со сравнением платёжного профиля и данных D-U-N-S",
-    caption: "Реальный шаг «Confirm your D-U-N-S business info» в Google Play Console: проверьте совпадение юрлица и адреса между Payments Profile и базой Dun & Bradstreet до отправки документов.",
-    replacementHint: "public/screenshots/org-duns-flow.webp — скриншот подтверждения D-U-N-S в Google Play Console",
+    alt: "Окно Google Play Console со сверкой данных Payments Profile и D-U-N-S",
+    caption: "Шаг «Confirm your D-U-N-S business info» в Play Console: проверьте, чтобы название компании и адрес совпадали с базой D&B.",
+    replacementHint: "public/screenshots/org-duns-flow.webp",
     source: {
       label: "GroupApp Guide",
       href: "https://www.group.app/guides/create-a-google-developer-account",

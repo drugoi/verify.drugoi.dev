@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import TopicPageShell from "../components/TopicPageShell.astro";
 import { SITE_ROUTES } from "../config/routes";
 import { CHANGELOG_ENTRIES } from "../data/verification";
@@ -10,33 +11,33 @@ const routeMeta = SITE_ROUTES.find((r) => r.path === "/changelog/")!;
   title={routeMeta.title}
   description={routeMeta.description}
   breadcrumbLabel="Журнал обновлений"
-  sectionKey="LOG"
-  h1="Журнал обновлений справочника verify.drugoi.dev (2026)"
-  lead="Хронология проверенных правок требований Google Play Console, изменений в банковских выписках Казахстана (Halyk Bank, Freedom SuperApp, Kaspi.kz) и обновлений правил Android Developer Verification 2026–2027. Все записи также публикуются в RSS-ленте (/rss.xml) для автоматического отслеживания."
+  h1="Журнал обновлений verify.drugoi.dev"
+  lead="История изменений в требованиях Google Play, банковских выписках Казахстана и правилах Android Developer Verification. Обновления дублируются в /rss.xml."
 >
-  <section class="space-y-5">
+  <section class="space-y-4">
     <h2 class="type-headline text-[var(--ink)]">
       История редакций и проверок
     </h2>
 
     {
       CHANGELOG_ENTRIES.map((entry) => (
-        <article id={entry.id} class="ref-plate p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--rule-ash)] pb-2.5 font-mono text-label uppercase">
-            <time datetime={entry.dateIso} class="font-bold text-[var(--rubric-dark)]">
+        <article id={entry.id} class="doc-card p-5 sm:p-6">
+          <h3 class="font-display text-lg font-bold text-[var(--ink)]">
+            {entry.title}
+          </h3>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3 text-xs">
+            <time datetime={entry.dateIso} class="font-mono font-semibold text-[var(--accent-hover)]">
               {entry.dateLabel} ({entry.dateIso})
             </time>
             <a
               href={entry.affectedPath}
-              class="font-semibold text-[var(--ink)] underline-offset-2 hover:text-[var(--rubric-dark)] hover:underline"
+              class="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] hover:underline"
             >
-              Перейти к разделу →
+              <span>Перейти к разделу</span>
+              <Icon name="arrow-right" class="h-3.5 w-3.5" />
             </a>
           </div>
-          <h3 class="mt-3 font-display text-lg font-bold text-[var(--ink)]">
-            {entry.title}
-          </h3>
-          <p class="mt-2 max-w-[66ch] text-body leading-relaxed text-[var(--ink-slate)]">
+          <p class="mt-3 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
             {entry.summary}
           </p>
         </article>
@@ -44,24 +45,24 @@ const routeMeta = SITE_ROUTES.find((r) => r.path === "/changelog/")!;
     }
   </section>
 
-  <section class="border-t border-[var(--ink)] pt-6">
+  <section class="border-t border-[var(--border)] pt-8">
     <h2 class="type-headline text-[var(--ink)]">
-      Как подписаться на обновления или подключить AI-агента?
+      Подписка на обновления и доступ для ИИ
     </h2>
-    <p class="mt-3 max-w-[66ch] text-body leading-relaxed text-[var(--ink-slate)]">
-      Для автоматического мониторинга изменений требований Google Play используйте стандартную RSS-ленту по адресу{" "}
-      <code class="border border-[var(--rule-ash)] bg-[var(--bone-sheet)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">https://verify.drugoi.dev/rss.xml</code>,
-      машиночитаемый индекс{" "}
-      <code class="border border-[var(--rule-ash)] bg-[var(--bone-sheet)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">/llms.txt</code>{" "}
-      или полный текстовый дайджест{" "}
-      <code class="border border-[var(--rule-ash)] bg-[var(--bone-sheet)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">/llms-full.txt</code>.
+    <p class="mt-3 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+      Новые записи выходят в RSS:{" "}
+      <code class="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">https://verify.drugoi.dev/rss.xml</code>.
+      Для ИИ-ассистентов есть текстовые версии{" "}
+      <code class="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">/llms.txt</code>{" "}
+      и{" "}
+      <code class="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">/llms-full.txt</code>.
     </p>
     <div class="mt-5 flex flex-wrap gap-3">
-      <a href="/" class="btn-rubric">
+      <a href="/" class="btn-primary">
         <span>К главному справочнику</span>
-        <span aria-hidden="true">→</span>
+        <Icon name="arrow-right" class="h-4 w-4" />
       </a>
-      <a href="/faq/" class="btn-ink">
+      <a href="/faq/" class="btn-secondary">
         <span>Частые вопросы (FAQ)</span>
       </a>
     </div>

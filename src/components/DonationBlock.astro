@@ -1,186 +1,82 @@
 ---
 import { SITE_CONFIG } from "../config/site";
 
-interface Props {
-  readonly variant?: "compact" | "full";
-}
-
-const { variant = "full" } = Astro.props;
 const { kaspi, international } = SITE_CONFIG.monetization;
 ---
 
-{
-  variant === "compact" ? (
-    <aside class="ref-plate p-4 sm:p-5">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div class="max-w-lg">
-          <div class="font-mono text-label font-bold tracking-[0.08em] text-[var(--rubric-dark)] uppercase">
-            Справочник бесплатный и без пейволлов
-          </div>
-          <p class="mt-1 text-sm leading-relaxed text-[var(--ink)]">
-            Если инструкция сэкономила время и нервы — можно угостить автора кофе через Kaspi.kz, Telegram Tribute или {international.platformName}.
-          </p>
-        </div>
+<section
+  aria-label="Поддержка проекта"
+  class="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-6 sm:p-8"
+>
+  <div class="flex flex-col gap-5">
+    <div class="max-w-2xl">
+      <h3 class="font-display text-xl font-bold text-[var(--ink)]">
+        Помогло пройти верификацию?
+      </h3>
+      <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+        Гайд бесплатный и без рекламы. Если он сэкономил время или спас аккаунт — можно угостить автора кофе.
+      </p>
+    </div>
 
-        <div class="flex shrink-0 flex-wrap gap-2">
+    <div class="flex flex-wrap items-center gap-3">
+      {
+        kaspi.enabled && (
           <a
             href={kaspi.payUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Поддержать автора переводом через Kaspi.kz"
-            class="btn-rubric"
+            class="btn-primary"
           >
-            Перевести в Kaspi →
+            Kaspi Gold (KZ)
           </a>
-          <a
-            href={international.tributeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Поддержать автора через Telegram Tribute"
-            class="btn-ink"
-          >
-            Поддержать в Tribute +
-          </a>
-        </div>
-      </div>
-    </aside>
-  ) : (
-    <section
-      id="support"
-      data-rail-section
-      data-rail-key="G1"
-      data-rail-label="Поддержать проект"
-      class="ref-plate-double scroll-mt-28 p-6 sm:p-8 lg:scroll-mt-24"
-    >
-      <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--ink)] pb-4">
-        <h2 class="type-headline text-[var(--ink)]">
-          <span class="mr-2 font-mono text-sm font-bold text-[var(--rubric)]">G1</span>
-          Поддержать справочник и обновление базы
-        </h2>
-        <span class="font-mono text-label tracking-[0.08em] text-[var(--ink-slate)] uppercase">
-          Добровольный донат · 0 рекламы
-        </span>
-      </div>
+        )
+      }
 
-      <p class="mt-4 max-w-[64ch] text-body leading-relaxed text-[var(--ink-slate)]">
-        Google регулярно меняет формы верификации, списки документов и правила 2026–2027 года. Этот справочник остаётся полностью бесплатным для всех разработчиков Казахстана и СНГ. Любой донат помогает проверять актуальные выписки банков и обновлять инструкции.
-      </p>
-
-      <div class="mt-6 grid gap-4 md:grid-cols-3">
-        <div class="flex flex-col justify-between border border-[var(--ink)] bg-[var(--bone)] p-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 border-b border-[var(--rule-ash)] pb-2">
-              <span class="font-mono text-xs font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
-                Kaspi.kz
-              </span>
-              <span class="font-mono text-label text-[var(--rubric-dark)] uppercase">
-                Казахстан · KZT
-              </span>
-            </div>
-            <p class="mt-2.5 text-xs leading-relaxed text-[var(--ink-slate)]">
-              {kaspi.recipientNote}
-            </p>
-            <div class="tabular mt-3 space-y-1.5 font-mono text-label text-[var(--ink)]">
-              {kaspi.presets.map((preset) => (
-                <div class="flex items-center justify-between border border-[var(--rule-ash)] bg-[var(--bone-sheet)] px-2 py-1">
-                  <span>{preset.label}</span>
-                  <span class="font-bold">{preset.amount}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div class="mt-4">
-            <a
-              href={kaspi.payUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Перевести через Kaspi.kz"
-              class="btn-rubric w-full px-3 text-center"
-            >
-              Перевести в Kaspi →
-            </a>
-          </div>
-        </div>
-
-        <div class="flex flex-col justify-between border border-[var(--ink)] bg-[var(--bone)] p-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 border-b border-[var(--rule-ash)] pb-2">
-              <span class="font-mono text-xs font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
-                Telegram Tribute
-              </span>
-              <span class="font-mono text-label text-[var(--rubric-dark)] uppercase">
-                РФ / Мир / Stars
-              </span>
-            </div>
-            <p class="mt-2.5 text-xs leading-relaxed text-[var(--ink-slate)]">
-              Удобно для разработчиков из России, СНГ и мира: оплата в рублях, валюте или Telegram Stars прямо внутри Telegram.
-            </p>
-          </div>
-
-          <div class="mt-4">
+      {
+        international.enabled && (
+          <>
             <a
               href={international.tributeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Поддержать через Telegram Tribute"
-              class="btn-rubric w-full px-3 text-center"
+              class="btn-secondary"
             >
-              Открыть Tribute →
+              Telegram Tribute
             </a>
-          </div>
-        </div>
 
-        <div class="flex flex-col justify-between border border-[var(--ink)] bg-[var(--bone)] p-4">
-          <div>
-            <div class="flex items-center justify-between gap-2 border-b border-[var(--rule-ash)] pb-2">
-              <span class="font-mono text-xs font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
-                {international.platformName}
-              </span>
-              <span class="font-mono text-label text-[var(--ink-slate)] uppercase">
-                Visa / MC / USD
-              </span>
-            </div>
-            <p class="mt-2.5 text-xs leading-relaxed text-[var(--ink-slate)]">
-              Международная поддержка в долларах из любой страны мира.
-            </p>
-            <div class="tabular mt-3 space-y-1.5 font-mono text-label text-[var(--ink)]">
-              {international.presets.map((preset) => (
-                <div class="flex items-center justify-between border border-[var(--rule-ash)] bg-[var(--bone-sheet)] px-2 py-1">
-                  <span>{preset.label}</span>
-                  <span class="font-bold">{preset.amount}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div class="mt-4">
             <a
               href={international.url}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Поддержать автора через ${international.platformName}`}
-              class="btn-ink w-full px-3 text-center"
+              class="btn-secondary"
             >
-              {international.platformName} →
+              {international.platformName}
             </a>
-          </div>
-        </div>
-      </div>
+          </>
+        )
+      }
+    </div>
+  </div>
 
-      <div class="mt-6 flex flex-col justify-between gap-3 border-t border-[var(--rule-ash)] pt-4 sm:flex-row sm:items-center">
-        <p class="text-xs leading-relaxed text-[var(--ink-slate)]">
-          Прошли верификацию через другой банк (Jusan, RBK, Home Credit) или столкнулись с новым требованием? Пришлите кейс — добавим в справочник с указанием авторства.
-        </p>
-        <a
-          href={SITE_CONFIG.author.telegramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="shrink-0 font-mono text-label font-semibold tracking-[0.08em] text-[var(--rubric-dark)] uppercase underline hover:text-[var(--ink)]"
-        >
-          Отправить кейс в Telegram →
-        </a>
-      </div>
-    </section>
-  )
-}
+  <p class="mt-5 border-t border-[var(--border)] pt-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+    Прошли через другой банк или получили новый тип отказа? Напишите{" "}
+    <a
+      href={SITE_CONFIG.author.telegramUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-medium text-[var(--accent)] underline decoration-[var(--accent-border)] hover:text-[var(--accent-hover)]"
+    >
+      в Telegram ({SITE_CONFIG.author.handle})
+    </a>{" "}
+    или в{" "}
+    <a
+      href={SITE_CONFIG.author.threadsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-medium text-[var(--accent)] underline decoration-[var(--accent-border)] hover:text-[var(--accent-hover)]"
+    >
+      Threads
+    </a>{" "}
+    — обновлю инструкцию.
+  </p>
+</section>

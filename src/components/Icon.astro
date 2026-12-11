@@ -1,0 +1,45 @@
+---
+interface Props {
+  readonly name: "arrow-right" | "arrow-up-right" | "check" | "chevron-down" | "pencil";
+  readonly class?: string;
+}
+
+const { name, class: className = "h-4 w-4" } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 16 16"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    name === "arrow-right" && (
+      <>
+        <line x1="3" y1="8" x2="13" y2="8" />
+        <polyline points="9 4 13 8 9 12" />
+      </>
+    )
+  }
+  {
+    name === "arrow-up-right" && (
+      <>
+        <line x1="4.5" y1="11.5" x2="11.5" y2="4.5" />
+        <polyline points="6 4.5 11.5 4.5 11.5 10" />
+      </>
+    )
+  }
+  {
+    name === "check" && <polyline points="3.5 8.5 6.5 11.5 12.5 5" />
+  }
+  {
+    name === "chevron-down" && <polyline points="4 6 8 10 12 6" />
+  }
+  {
+    name === "pencil" && <path d="M11.5 2.5a1.8 1.8 0 0 1 2.5 2.5L5.5 13.5 2 14.5l1-3.5 8.5-8.5Z" />
+  }
+</svg>

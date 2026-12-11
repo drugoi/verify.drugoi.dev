@@ -101,15 +101,13 @@ const structuredData = {
   "@graph": jsonLdGraph,
 };
 
-const MOBILE_NAV_ITEMS = [
-  { key: "A", id: "kazakhstan", label: "Казахстан" },
-  { key: "B", id: "checker", label: "Сверка" },
-  { key: "C", id: "rejections", label: "Отказы" },
-  { key: "D", id: "cis", label: "СНГ" },
-  { key: "E", id: "organizations", label: "ТОО и D-U-N-S" },
-  { key: "F", id: "android-2026", label: "APK 2026" },
-  { key: "G", id: "support", label: "Поддержать" },
-  { key: "H", id: "sources", label: "Источники" },
+const NAV_ITEMS = [
+  { href: `${hashPrefix}methods-list`, label: "Казахстан" },
+  { href: `${hashPrefix}checker`, label: "Сверка адреса" },
+  { href: `${hashPrefix}rejections`, label: "Отказы" },
+  { href: `${hashPrefix}cis`, label: "СНГ" },
+  { href: `${hashPrefix}organizations`, label: "ТОО и D-U-N-S" },
+  { href: "/faq/", label: "FAQ" },
 ] as const;
 ---
 
@@ -150,138 +148,127 @@ const MOBILE_NAV_ITEMS = [
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body class="flex min-h-screen flex-col bg-[var(--bone)] text-[var(--ink)] antialiased">
+  <body class="flex min-h-screen flex-col bg-[var(--surface)] text-[var(--ink)] antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:border focus:border-[var(--ink)] focus:bg-[var(--bone-sheet)] focus:px-3 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[var(--ink)] focus:uppercase"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:border focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--ink)]"
     >
       Перейти к содержанию
     </a>
-    <header class="sticky top-0 z-40 border-b border-[var(--ink)] bg-[var(--bone)]/95 backdrop-blur-xs">
-      <div class="mx-auto flex h-[52px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        <div class="flex min-w-0 items-center gap-3">
-          <svg
+
+    <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-sm">
+      <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <a
+          href="/"
+          class="flex items-center gap-2.5 whitespace-nowrap text-[var(--ink)] no-underline"
+        >
+          <span
             aria-hidden="true"
-            class="hidden h-4 w-4 shrink-0 text-[var(--ink)] sm:block"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1"
+            class="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--accent)] text-white"
           >
-            <circle cx="8" cy="8" r="4.5" />
-            <line x1="8" y1="0.5" x2="8" y2="15.5" />
-            <line x1="0.5" y1="8" x2="15.5" y2="8" />
-          </svg>
-          <a
-            href="/"
-            class="flex items-center gap-2.5 whitespace-nowrap text-[var(--ink)] no-underline"
-          >
-            <span class="font-mono text-xs font-bold tracking-[0.12em] uppercase">
-              {SITE_CONFIG.domain}
-            </span>
-            <span aria-hidden="true" class="text-[var(--rubric)]">+</span>
-            <span class="hidden font-mono text-label tracking-[0.08em] text-[var(--ink-slate)] uppercase md:inline">
-              Верификация Google Play
-            </span>
-          </a>
-        </div>
+            <svg class="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3.5 8.5 6.5 11.5 12.5 5" />
+            </svg>
+          </span>
+          <span class="font-display text-[15px] font-bold tracking-[-0.02em]">
+            {SITE_CONFIG.domain}
+          </span>
+        </a>
 
-        <div class="hidden items-center gap-3 font-mono text-label tracking-[0.08em] text-[var(--rubric-dark)] uppercase xl:flex">
-          <span>Ред. XII·2026</span>
-          <span aria-hidden="true" class="text-[var(--rule-ash)]">/</span>
-          <span class="text-[var(--ink-slate)]">Казахстан и СНГ</span>
-        </div>
+        <nav aria-label="Основная навигация" class="hidden items-center gap-6 md:flex">
+          {
+            NAV_ITEMS.map((item) => {
+              const isCurrentRoute = !item.href.includes("#") && Astro.url.pathname === item.href;
+              return (
+                <a
+                  href={item.href}
+                  aria-current={isCurrentRoute ? "page" : undefined}
+                  class:list={[
+                    "whitespace-nowrap text-sm transition-colors hover:text-[var(--ink)]",
+                    isCurrentRoute
+                      ? "font-semibold text-[var(--accent-hover)]"
+                      : "text-[var(--ink-secondary)]",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
 
-        <div class="flex shrink-0 items-center gap-3">
-          <a
-            href="/faq/"
-            class="hidden whitespace-nowrap font-mono text-label font-semibold tracking-[0.08em] text-[var(--ink-slate)] uppercase transition-colors hover:text-[var(--ink)] md:inline"
-          >
-            FAQ
-          </a>
-          <a
-            href={`${hashPrefix}checker`}
-            class="hidden whitespace-nowrap font-mono text-label font-semibold tracking-[0.08em] text-[var(--ink-slate)] uppercase transition-colors hover:text-[var(--ink)] sm:inline"
-          >
-            Сверка адреса
-          </a>
+        <div class="flex shrink-0 items-center gap-2.5">
           <a
             href={`${hashPrefix}support`}
-            class="group inline-flex items-center gap-2 whitespace-nowrap border border-[var(--ink)] px-3 py-1.5 font-mono text-label font-semibold tracking-[0.08em] text-[var(--ink)] uppercase transition-colors hover:bg-[var(--ink)] hover:text-[var(--bone)]"
+            class="btn-primary px-3.5 py-2 text-xs sm:text-sm"
           >
-            <span>Поддержать</span>
-            <span aria-hidden="true" class="text-[var(--rubric)] transition-colors group-hover:text-[var(--bone)]">+</span>
+            Поддержать
           </a>
-          <svg
-            aria-hidden="true"
-            class="hidden h-4 w-4 shrink-0 text-[var(--ink)] sm:block"
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1"
-          >
-            <circle cx="8" cy="8" r="4.5" />
-            <line x1="8" y1="0.5" x2="8" y2="15.5" />
-            <line x1="0.5" y1="8" x2="15.5" y2="8" />
-          </svg>
         </div>
       </div>
 
-      <nav
-        aria-label="Разделы справочника (мобильная навигация)"
-        class="flex items-center gap-1 overflow-x-auto border-t border-[var(--rule-ash)] bg-[var(--bone-deep)] px-3 py-1.5 lg:hidden"
-      >
-        {
-          MOBILE_NAV_ITEMS.map((item, idx) => (
-            <a
-              href={`${hashPrefix}${item.id}`}
-              data-mobile-nav-link={item.id}
-              aria-current={isHome && idx === 0 ? "location" : undefined}
-              class:list={[
-                "whitespace-nowrap border-b-2 px-2 py-1 font-mono text-label transition-colors",
-                isHome && idx === 0
-                  ? "border-[var(--rubric)] font-semibold text-[var(--ink)]"
-                  : "border-transparent text-[var(--ink-slate)]",
-              ]}
-            >
-              <span class="mr-1 font-bold text-[var(--rubric-dark)]">{item.key}</span>
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
+      <div class="relative border-t border-[var(--border)] bg-[var(--surface-subtle)] md:hidden">
+        <nav
+          aria-label="Разделы справочника (мобильная навигация)"
+          class="flex items-center gap-1 overflow-x-auto px-3 py-2 pr-10"
+        >
+          {
+            NAV_ITEMS.map((item) => {
+              const isCurrentRoute = !item.href.includes("#") && Astro.url.pathname === item.href;
+              return (
+                <a
+                  href={item.href}
+                  aria-current={isCurrentRoute ? "page" : undefined}
+                  class:list={[
+                    "whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                    isCurrentRoute
+                      ? "bg-[var(--accent-soft)] text-[var(--accent-hover)]"
+                      : "text-[var(--ink-secondary)] hover:bg-[var(--surface)] hover:text-[var(--ink)]",
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[var(--surface-subtle)] via-[var(--surface-subtle)]/80 to-transparent"
+        />
+      </div>
     </header>
 
     <main id="main-content" class="flex-1">
       <slot />
     </main>
 
-    <footer class="border-t border-[var(--ink)] bg-[var(--bone-deep)]">
-      <div class="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
-        <div class="flex flex-col justify-between gap-6 border-b border-[var(--rule-ash)] pb-6 md:flex-row md:items-end">
-          <div class="max-w-xl">
-            <div class="font-mono text-xs font-bold tracking-[0.12em] text-[var(--ink)] uppercase">
+    <footer class="mt-20 border-t border-[var(--border)] bg-[var(--surface-subtle)]">
+      <div class="mx-auto max-w-[1120px] px-4 py-12 sm:px-6 lg:px-8">
+        <div class="flex flex-col justify-between gap-8 border-b border-[var(--border)] pb-8 md:flex-row md:items-start">
+          <div class="max-w-lg">
+            <div class="font-display text-sm font-bold text-[var(--ink)]">
               {SITE_CONFIG.domain}
             </div>
-            <p class="mt-2 text-xs leading-relaxed text-[var(--ink-slate)]">
-              Независимое практическое издание для мобильных разработчиков ({SITE_CONFIG.author.name}, {SITE_CONFIG.author.handle}). Не аффилировано с Google LLC и упомянутыми банками. Используйте только подлинные документы без редактирования.
+            <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+              Справочник для Android-разработчиков ({SITE_CONFIG.author.name}, {SITE_CONFIG.author.handle}). Не связан с Google LLC и банками. Используйте только подлинные документы.
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-5 font-mono text-label tracking-[0.06em] text-[var(--ink)] uppercase">
-            <a href={SITE_CONFIG.author.siteUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rubric-dark)] hover:underline">
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-[var(--ink-secondary)]">
+            <a href={SITE_CONFIG.author.siteUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--accent)]">
               {SITE_CONFIG.author.handle}
             </a>
-            <a href={SITE_CONFIG.author.threadsUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rubric-dark)] hover:underline">
+            <a href={SITE_CONFIG.author.threadsUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--accent)]">
               Threads
             </a>
-            <a href={SITE_CONFIG.author.telegramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--rubric-dark)] hover:underline">
+            <a href={SITE_CONFIG.author.telegramUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--accent)]">
               Telegram
             </a>
-            <a href="/faq/" class="hover:text-[var(--rubric-dark)] hover:underline">
+            <a href="/faq/" class="transition-colors hover:text-[var(--accent)]">
               FAQ
             </a>
-            <a href="/changelog/" class="hover:text-[var(--rubric-dark)] hover:underline">
+            <a href="/changelog/" class="transition-colors hover:text-[var(--accent)]">
               Обновления
             </a>
           </div>
@@ -289,19 +276,19 @@ const MOBILE_NAV_ITEMS = [
 
         <nav
           aria-label="Тематические страницы справочника"
-          class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--rule-ash)] py-4 font-mono text-label tracking-[0.06em] text-[var(--ink)] uppercase"
+          class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--border)] py-5 text-sm"
         >
-          <span class="font-bold text-[var(--rubric-dark)]">Разделы:</span>
+          <span class="font-medium text-[var(--ink-muted)]">Страницы:</span>
           {
             SITE_ROUTES.map((route) => (
               <a
                 href={route.path}
                 aria-current={Astro.url.pathname === route.path ? "page" : undefined}
                 class:list={[
-                  "transition-colors hover:text-[var(--rubric-dark)] hover:underline",
+                  "transition-colors hover:text-[var(--accent)]",
                   Astro.url.pathname === route.path
-                    ? "font-bold text-[var(--rubric-dark)] underline underline-offset-4"
-                    : "text-[var(--ink)]",
+                    ? "font-semibold text-[var(--accent)]"
+                    : "text-[var(--ink-secondary)]",
                 ]}
               >
                 {route.shortLabel}
@@ -310,44 +297,11 @@ const MOBILE_NAV_ITEMS = [
           }
         </nav>
 
-        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-label tracking-[0.08em] text-[var(--ink-slate)] uppercase">
-          <span class="inline-flex items-center gap-2.5">
-            <svg
-              aria-hidden="true"
-              class="hidden h-3.5 w-3.5 shrink-0 text-[var(--ink)] sm:block"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1"
-            >
-              <circle cx="8" cy="8" r="4.5" />
-              <line x1="8" y1="0.5" x2="8" y2="15.5" />
-              <line x1="0.5" y1="8" x2="15.5" y2="8" />
-            </svg>
-            <span>
-              РЕД. XII·2026 (<time datetime={SITE_CONFIG.updatedIso}>{SITE_CONFIG.updatedIso}</time>)
-            </span>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
+          <span>
+            Обновлено: <time datetime={SITE_CONFIG.updatedIso}>{SITE_CONFIG.updatedDateLabel}</time>
           </span>
-          <span class="flex items-center gap-2">
-            <span aria-hidden="true" class="text-[var(--rubric)]">+</span>
-            <span>БЕСПЛАТНО · БЕЗ РЕКЛАМЫ · БЕЗ ПЕЙВОЛЛОВ</span>
-            <span aria-hidden="true" class="text-[var(--rubric)]">+</span>
-          </span>
-          <span class="inline-flex items-center gap-2.5">
-            <span>ЧЕКЕР РАБОТАЕТ ЛОКАЛЬНО</span>
-            <svg
-              aria-hidden="true"
-              class="hidden h-3.5 w-3.5 shrink-0 text-[var(--ink)] sm:block"
-              viewBox="0 0 16 16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1"
-            >
-              <circle cx="8" cy="8" r="4.5" />
-              <line x1="8" y1="0.5" x2="8" y2="15.5" />
-              <line x1="0.5" y1="8" x2="15.5" y2="8" />
-            </svg>
-          </span>
+          <span>Без рекламы · Сверка адреса работает локально в браузере</span>
         </div>
       </div>
     </footer>

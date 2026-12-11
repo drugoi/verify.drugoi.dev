@@ -2,130 +2,113 @@
 import { CIS_COUNTRY_GUIDES } from "../data/verification";
 ---
 
-<div class="ref-plate">
-  <div
-    role="tablist"
-    aria-label="Страны СНГ"
-    class="grid grid-cols-2 border-b border-[var(--ink)] bg-[var(--bone-deep)] sm:flex sm:flex-wrap"
-  >
-    {
-      CIS_COUNTRY_GUIDES.map((country, idx) => (
-        <button
-          type="button"
-          role="tab"
-          id={`cis-tab-${country.id}`}
-          aria-controls={`cis-panel-${country.id}`}
-          aria-selected={idx === 0 ? "true" : "false"}
-          tabindex={idx === 0 ? "0" : "-1"}
-          data-cis-tab={country.id}
-          data-cis-span={idx === CIS_COUNTRY_GUIDES.length - 1 ? "last" : "normal"}
-          class:list={[
-            "inline-flex cursor-pointer items-center gap-2 border-b border-[var(--rule-ash)] px-3 py-2.5 font-mono text-label font-semibold tracking-[0.05em] uppercase transition-colors sm:border-r sm:border-b-0",
-            idx === CIS_COUNTRY_GUIDES.length - 1
-              ? "col-span-2 border-r-0 sm:col-span-1"
-              : idx % 2 === 0
-                ? "border-r"
-                : "border-r-0",
-            idx === 0
-              ? "border-b-2 border-b-[var(--rubric)] bg-[var(--bone-sheet)] text-[var(--ink)] sm:border-b-2 sm:border-b-[var(--rubric)]"
-              : "text-[var(--ink-slate)] hover:bg-[var(--bone)] hover:text-[var(--ink)]",
-          ]}
-        >
-          <span
-            class="detent-sq"
-            data-tab-detent
-            data-active={idx === 0 ? "true" : "false"}
-          />
-          <span class="font-bold text-[var(--rubric-dark)]">{country.code}</span>
-          <span>{country.name}</span>
-        </button>
-      ))
-    }
+<div data-cis-tabs class="doc-card overflow-hidden">
+  <div class="relative border-b border-[var(--border)] bg-[var(--surface-subtle)]">
+    <div
+      role="tablist"
+      aria-label="Страны СНГ и Южного Кавказа"
+      class="flex flex-nowrap gap-1 overflow-x-auto px-3 pt-2 pr-8 sm:px-5"
+    >
+      {
+        CIS_COUNTRY_GUIDES.map((country, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`cis-tab-${country.id}`}
+            aria-controls={`cis-panel-${country.id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            data-cis-tab={country.id}
+            class:list={[
+              "relative -mb-px flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors",
+              index === 0
+                ? "border-[var(--accent)] bg-[var(--surface)] text-[var(--accent-hover)]"
+                : "border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink)]",
+            ]}
+          >
+            <span class="font-mono text-xs opacity-75">{country.code}</span>
+            <span>{country.name}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[var(--surface-subtle)] to-transparent sm:hidden"
+    />
   </div>
 
   <div class="p-5 sm:p-6">
     {
-      CIS_COUNTRY_GUIDES.map((country, idx) => (
+      CIS_COUNTRY_GUIDES.map((country, index) => (
         <div
           id={`cis-panel-${country.id}`}
           role="tabpanel"
           aria-labelledby={`cis-tab-${country.id}`}
           data-cis-panel={country.id}
-          class:list={[idx !== 0 && "hidden"]}
+          hidden={index !== 0}
+          class="space-y-5"
         >
-          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--rule-ash)] pb-3">
-            <h3 class="font-display text-xl font-bold text-[var(--ink)] sm:text-2xl">
-              <span class="mr-2 font-mono text-xs font-bold text-[var(--rubric)]">
-                [{country.code}]
-              </span>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
+            <h3 class="font-display text-xl font-bold text-[var(--ink)]">
               {country.name}
             </h3>
-            <span class="font-mono text-label font-semibold text-[var(--ink-slate)]">
+            <span class="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)]">
               {country.shortStatus}
             </span>
           </div>
 
-          <div class="mt-5 grid gap-5 md:grid-cols-2">
-            <div class="border border-[var(--rule-ash)] bg-[var(--bone)] p-4">
-              <h4 class="font-mono text-label font-bold tracking-[0.08em] text-[var(--ink)] uppercase">
-                Подтверждение личности (ID)
+          <p class="max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+            {country.paymentAndPayoutNote}
+          </p>
+
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div>
+              <h4 class="text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+                Подходящие документы
               </h4>
-              <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
-                {country.acceptedIds.map((item) => (
-                  <li class="flex gap-2">
-                    <span aria-hidden="true" class="font-mono font-bold text-[var(--ink)]">+</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
+              <ul class="mt-3 space-y-2 text-sm leading-[1.65] text-[var(--ink)]">
+                {
+                  country.acceptedIds.map((doc) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-0.5 rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--ink-secondary)]">
+                        ID
+                      </span>
+                      <span>{doc}</span>
+                    </li>
+                  ))
+                }
+                {
+                  country.workingProofOfAddress.map((doc) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-0.5 rounded bg-[var(--accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-hover)]">
+                        PoA
+                      </span>
+                      <span>{doc}</span>
+                    </li>
+                  ))
+                }
               </ul>
             </div>
 
-            <div class="border border-[var(--ink)] bg-[var(--bone-sheet)] p-4">
-              <h4 class="font-mono text-label font-bold tracking-[0.08em] text-[var(--rubric-dark)] uppercase">
-                Чем подтвердить адрес (Proof of Address)
+            <div class="border-t border-[var(--border)] pt-5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
+              <h4 class="text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
+                SMS и частые ошибки
               </h4>
-              <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
-                {country.workingProofOfAddress.map((item) => (
-                  <li class="flex gap-2">
-                    <span aria-hidden="true" class="font-mono font-bold text-[var(--rubric)]">→</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
+              <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink)]">
+                <strong>Телефон / SMS:</strong> {country.phoneNote}
+              </p>
+              <ul class="mt-3 space-y-2 text-sm leading-[1.6] text-[var(--ink-secondary)]">
+                {
+                  country.pitfalls.map((pitfall) => (
+                    <li class="flex items-start gap-2">
+                      <span aria-hidden="true" class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--danger)]" />
+                      <span>{pitfall}</span>
+                    </li>
+                  ))
+                }
               </ul>
             </div>
-          </div>
-
-          <div class="mt-4 grid gap-4 border-t border-[var(--rule-ash)] pt-4 md:grid-cols-2">
-            <div>
-              <div class="font-mono text-label font-bold tracking-[0.08em] text-[var(--ink-slate)] uppercase">
-                Оплата $25 и выплаты
-              </div>
-              <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
-                {country.paymentAndPayoutNote}
-              </p>
-            </div>
-            <div>
-              <div class="font-mono text-label font-bold tracking-[0.08em] text-[var(--ink-slate)] uppercase">
-                Подтверждение телефона (SMS)
-              </div>
-              <p class="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
-                {country.phoneNote}
-              </p>
-            </div>
-          </div>
-
-          <div class="mt-4 border border-[var(--rubric)] bg-[var(--rubric-tint)]/55 p-3.5">
-            <div class="font-mono text-label font-bold tracking-[0.08em] text-[var(--rubric-dark)] uppercase">
-              На что обратить внимание
-            </div>
-            <ul class="mt-1.5 space-y-1 text-sm leading-relaxed text-[var(--ink)]">
-              {country.pitfalls.map((pitfall) => (
-                <li class="flex gap-2">
-                  <span aria-hidden="true" class="font-mono font-bold text-[var(--rubric)]">—</span>
-                  <span>{pitfall}</span>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       ))
@@ -134,58 +117,51 @@ import { CIS_COUNTRY_GUIDES } from "../data/verification";
 </div>
 
 <script>
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-cis-tab]"));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-cis-panel]"));
+  const tabRoots = document.querySelectorAll("[data-cis-tabs]");
+  for (const root of tabRoots) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-cis-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-cis-panel]"));
 
-  const activateTab = (targetTab: HTMLButtonElement, focus = false): void => {
-    const targetId = targetTab.dataset.cisTab;
-    if (!targetId) return;
-
-    tabs.forEach((item, index) => {
-      const isActive = item.dataset.cisTab === targetId;
-      const isLast = item.dataset.cisSpan === "last";
-      item.setAttribute("aria-selected", isActive ? "true" : "false");
-      item.tabIndex = isActive ? 0 : -1;
-      item.className = [
-        "inline-flex cursor-pointer items-center gap-2 border-b border-[var(--rule-ash)] px-3 py-2.5 font-mono text-label font-semibold tracking-[0.05em] uppercase transition-colors sm:border-r sm:border-b-0",
-        isLast ? "col-span-2 border-r-0 sm:col-span-1" : index % 2 === 0 ? "border-r" : "border-r-0",
-        isActive
-          ? "border-b-2 border-b-[var(--rubric)] bg-[var(--bone-sheet)] text-[var(--ink)] sm:border-b-2 sm:border-b-[var(--rubric)]"
-          : "text-[var(--ink-slate)] hover:bg-[var(--bone)] hover:text-[var(--ink)]",
-      ]
-        .filter(Boolean)
-        .join(" ");
-
-      const detent = item.querySelector<HTMLElement>("[data-tab-detent]");
-      if (detent) {
-        detent.dataset.active = isActive ? "true" : "false";
+    function activateTab(code: string, focusTab = false): void {
+      for (const tab of tabs) {
+        const isActive = tab.dataset.cisTab === code;
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        tab.tabIndex = isActive ? 0 : -1;
+        tab.classList.toggle("border-[var(--accent)]", isActive);
+        tab.classList.toggle("bg-[var(--surface)]", isActive);
+        tab.classList.toggle("text-[var(--accent-hover)]", isActive);
+        tab.classList.toggle("border-transparent", !isActive);
+        tab.classList.toggle("text-[var(--ink-secondary)]", !isActive);
+        if (isActive && focusTab) {
+          tab.focus();
+          tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+        }
       }
-    });
 
-    panels.forEach((panel) => {
-      panel.classList.toggle("hidden", panel.dataset.cisPanel !== targetId);
-    });
-
-    if (focus) {
-      targetTab.focus();
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.cisPanel !== code;
+      }
     }
 
-    window.dispatchEvent(new Event("ruling:refresh"));
-  };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        const code = tab.dataset.cisTab;
+        if (code) activateTab(code);
+      });
 
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => activateTab(tab));
-    tab.addEventListener("keydown", (event) => {
-      let nextIdx: number | null = null;
-      if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
-      else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
-      else if (event.key === "Home") nextIdx = 0;
-      else if (event.key === "End") nextIdx = tabs.length - 1;
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex: number | null = null;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
 
-      if (nextIdx !== null && tabs[nextIdx]) {
-        event.preventDefault();
-        activateTab(tabs[nextIdx], true);
-      }
+        if (nextIndex !== null) {
+          event.preventDefault();
+          const targetCode = tabs[nextIndex]?.dataset.cisTab;
+          if (targetCode) activateTab(targetCode, true);
+        }
+      });
     });
-  });
+  }
 </script>

@@ -51,14 +51,15 @@ Starting with **Google Play Console** (personal, organization/D-U-N-S, and 2026 
 - **Domain & identity:** `verify.drugoi.dev`, authored by Nikita (`@drugoi`, `drugoi.dev`).
 - **Voice:** Developer-to-developer — direct, practical, honest about edge cases and failure rates, zero fluff, zero infobiz or upsell pressure.
 - **Independence:** Independent developer handbook; explicitly not affiliated with Google LLC, Apple Inc., or any listed bank.
+- **Visual standard:** Clean light developer documentation at Stripe Docs craft level — crisp white ground (`#FFFFFF`), soft slate surfaces (`#F8FAFC`), subtle `#E2E8F0` borders, deep slate ink (`#0F172A`), single cobalt-blue (`#2563EB`) primary interactive accent, generous vertical air, and a single-column guided reading layout free of competing sidebars or boxy apparatus codes.
 
 ## Evidence on Hand
 
 - **Verified research & structured content (as of December 2026):** `src/data/verification.ts` (official Google Play Console country requirements, Freedom Bank Oct 2026 knowledge base, Android Developer Verification 2026 docs, verified developer reports across KZ/CIS).
-- **Annotated UI mockup visuals with screenshot drop-in slots:** `src/components/ScreenVisual.astro` and `src/config/screenshots.ts` (9 slots ready to swap for real redacted screenshots in `public/screenshots/`).
+- **Verified real screenshots + annotated fallback schematics:** 6 real redacted screenshots (`public/screenshots/*.webp` + `*-preview.webp` for Halyk Bank, Kaspi.kz, Alatau City Bank SWIFT details, Alseco utility invoice, eGov Form-2 PDF, and Google Play Console D-U-N-S confirmation) with source attribution, plus 3 clean fallback UI schematics (Freedom SuperApp address toggle, Insurance policy, Payments Profile pencil) in `src/components/ScreenVisual.astro` and `src/config/screenshots.ts`.
 - **Explicit absences (must not be fabricated):**
-  - Real redacted screenshots of banking apps / Play Console are not yet supplied (`realImageSrc: null` in `src/config/screenshots.ts`).
-  - Final production donation links and Kaspi QR image (`src/config/site.ts` currently holds placeholder base URLs and `qrImagePath: null`).
+  - 3 remaining slots (`freedom-superapp`, `insurance-policy`, `payments-profile-pencil`) do not yet have verified real screenshots and keep schematic diagrams.
+  - Final production Kaspi QR image (`qrImagePath: null` in `src/config/site.ts`).
   - User testimonials, verified pass-rate percentages, or donation counts do not exist and must not be invented.
 
 ## Product Principles
