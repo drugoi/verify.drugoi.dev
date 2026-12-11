@@ -14,6 +14,15 @@ export interface SiteConfig {
   readonly updatedDateLabel: string;
   readonly updatedIso: string;
   readonly publishedIso: string;
+  readonly ogImage: {
+    readonly path: string;
+    readonly width: number;
+    readonly height: number;
+    readonly alt: string;
+  };
+  readonly analytics: {
+    readonly cloudflareBeaconToken: string | null;
+  };
   readonly author: {
     readonly name: string;
     readonly handle: string;
@@ -49,6 +58,15 @@ export const SITE_CONFIG: SiteConfig = {
   updatedDateLabel: "11 декабря 2026",
   updatedIso: "2026-12-11",
   publishedIso: "2026-12-01",
+  ogImage: {
+    path: "/og-image.png",
+    width: 1200,
+    height: 630,
+    alt: "verify.drugoi.dev — Верификация Google Play в 2026: рабочие документы для Казахстана и СНГ",
+  },
+  analytics: {
+    cloudflareBeaconToken: "3bc0fb6a80324ca5b52d032453222dd2",
+  },
   author: {
     name: "Никита",
     handle: "@drugoi",
