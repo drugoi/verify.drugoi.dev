@@ -15,7 +15,7 @@ export const GET: APIRoute = () => {
   const sections: string[] = [
     buildLlmsTxt().trim(),
     "---",
-    "## 1. Казахстан — развилка: резиденты vs нерезиденты РК",
+    "## 1. Казахстан — резиденты и нерезиденты РК",
     ...KZ_RESIDENCY_FORK.map(
       (g) =>
         `### ${g.title} (${g.subtitle})\n- Работает:\n${g.works.map((w) => `  - ${w}`).join("\n")}\n- Не работает:\n${g.doesNotWork.map((n) => `  - ${n}`).join("\n")}`
