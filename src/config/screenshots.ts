@@ -50,14 +50,9 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     previewImageSrc: "/screenshots/bcc-app-preview.webp",
     imageWidth: 406,
     imageHeight: 880,
-    alt: "Экран «Выписка и справки» в приложении Банка ЦентрКредит (bcc.kz)",
-    caption: "Приложение bcc.kz: «Выписка и справки» → «Справка о наличии счёта» → выберите язык English и вариант с адресом.",
+    alt: "Экран заказа справки по депозитному счёту в приложении bcc.kz с выбором английского языка и галочкой «Адрес проживания — Добавить в справку»",
+    caption: "Приложение bcc.kz (только для депозитного счёта): выберите язык «Английский», включите галочку «Адрес проживания → Добавить в справку» и нажмите «Заказать справку».",
     replacementHint: "public/screenshots/bcc-app.webp",
-    source: {
-      label: "Screen Gallery",
-      href: "https://scrn.gallery/app/bcc?screen=6a109439e0b338ad77640298",
-      owner: "Банк ЦентрКредит (БЦК)",
-    },
   },
   [SCREEN_VISUAL_IDS.HALYK_BRANCH]: {
     realImageSrc: "/screenshots/halyk-branch.webp",
