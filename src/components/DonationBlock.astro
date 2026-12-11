@@ -39,7 +39,7 @@ const { kaspi, international } = SITE_CONFIG.monetization;
               href={international.tributeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-secondary"
+              class={kaspi.enabled ? "btn-secondary" : "btn-primary"}
             >
               Telegram Tribute
             </a>

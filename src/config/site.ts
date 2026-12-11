@@ -59,7 +59,7 @@ export const SITE_CONFIG: SiteConfig = {
   },
   monetization: {
     kaspi: {
-      enabled: true,
+      enabled: false,
       // Вставьте прямую ссылку Kaspi Pay / Kaspi Перевод (например https://pay.kaspi.kz/pay/...)
       payUrl: "https://pay.kaspi.kz/",
       // Положите свой QR в public/donations/kaspi-qr.png и укажите "/donations/kaspi-qr.png"
