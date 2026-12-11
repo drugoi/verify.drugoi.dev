@@ -49,7 +49,7 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
       </div>
 
       <p class="mt-5 max-w-[65ch] text-base leading-[1.7] text-[var(--ink-secondary)]">
-        Рабочие способы подтвердить личность и адрес (Proof of Address) в Google Play Console.
+        Как подтвердить личность и адрес в Google Play Console с первого раза.
       </p>
 
       <nav aria-label="Быстрый выбор сценария" class="mt-7 grid gap-3 sm:grid-cols-2">
@@ -225,10 +225,10 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
     <div class="mt-16 space-y-16 sm:mt-20 sm:space-y-20">
       <section id="methods-list" aria-labelledby="methods-heading" class="scroll-mt-24">
         <h2 id="methods-heading" class="type-headline text-[var(--ink)]">
-          Способы подтверждения адреса в Казахстане
+          8 способов подтвердить адрес в Казахстане
         </h2>
         <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
-          Документ должен быть выдан на ваше имя не раньше чем 60–90 дней назад. Сначала выберите свой статус в РК — часть документов у нерезидентов не работает.
+          Нужен документ на ваше имя не старше 60–90 дней. Сначала выберите свой статус — часть справок у нерезидентов не работает.
         </p>
 
         <div id="residency-fork" class="mt-6 grid scroll-mt-24 gap-4 sm:grid-cols-2">
@@ -341,10 +341,10 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
 
       <section id="checker" aria-labelledby="checker-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
         <h2 id="checker-heading" class="type-headline text-[var(--ink)]">
-          Сверка адреса и чек-лист перед отправкой
+          Сверка адреса перед отправкой
         </h2>
         <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
-          Большинство отказов случается из-за расхождения между Google Payments Profile и справкой. Сверьте текст до загрузки — проверка идёт локально в браузере.
+          Чаще всего отказывают из-за расхождений между Google Payments Profile и справкой. Сверьте текст до загрузки — всё работает локально в браузере.
         </p>
 
         <div class="mt-6">
@@ -429,7 +429,7 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
       <section id="cis" aria-labelledby="cis-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="cis-heading" class="type-headline text-[var(--ink)]">
-            Другие страны СНГ и Южного Кавказа
+            Другие страны СНГ
           </h2>
           <a
             href="/cis/"
@@ -440,7 +440,7 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
           </a>
         </div>
         <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
-          Документы, SMS и ограничения выплат для России, Беларуси, Узбекистана, Грузии и Армении.
+          Документы, SMS и ограничения выплат в России, Беларуси, Узбекистане, Грузии и Армении.
         </p>
 
         <div class="mt-6">
@@ -451,7 +451,7 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
       <section id="organizations" aria-labelledby="org-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
         <div class="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="org-heading" class="type-headline text-[var(--ink)]">
-            ТОО / ООО и бесплатный номер D-U-N-S
+            ТОО, ООО и бесплатный D-U-N-S
           </h2>
           <a
             href="/duns/"
@@ -462,7 +462,7 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
           </a>
         </div>
         <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
-          Аккаунт организации не требует 12 тестировщиков на 14 дней. Для ТОО в Казахстане 9-значный D-U-N-S выдают бесплатно (до 30 дней) через Интерфакс-Казахстан.
+          Организациям не нужны 12 тестировщиков на 14 дней. Для ТОО в Казахстане D-U-N-S делают бесплатно за 30 дней через Интерфакс-Казахстан.
         </p>
 
         <div class="mt-6 overflow-x-auto border-y border-[var(--border)]">
@@ -470,7 +470,7 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
             <thead>
               <tr class="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-muted)]">
                 <th class="py-2.5 pr-4 pl-2 font-medium">Критерий</th>
-                <th class="px-3 py-2.5 font-medium">Личный (Personal)</th>
+                <th class="px-3 py-2.5 font-medium">Личный аккаунт</th>
                 <th class="py-2.5 pr-2 pl-3 font-medium">Организация (ТОО / ООО)</th>
               </tr>
             </thead>
@@ -478,7 +478,7 @@ const branchCount = KZ_VERIFICATION_METHODS.filter(
               <tr>
                 <td class="py-3 pr-4 pl-2 font-medium text-[var(--ink)]">12 тестировщиков на 14 дней</td>
                 <td class="px-3 py-3 font-medium text-[var(--danger)]">Обязательно для новых приложений</td>
-                <td class="py-3 pr-2 pl-3 font-medium text-[var(--success)]">Не требуется (сразу в Production)</td>
+                <td class="py-3 pr-2 pl-3 font-medium text-[var(--success)]">Не нужно — сразу в релиз</td>
               </tr>
               <tr>
                 <td class="py-3 pr-4 pl-2 font-medium text-[var(--ink)]">Номер D-U-N-S</td>

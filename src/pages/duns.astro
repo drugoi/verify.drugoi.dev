@@ -19,14 +19,14 @@ const googleVerifyUrl = SOURCE_REFERENCES[1].url;
 >
   <section>
     <h2 class="font-display text-base font-bold text-[var(--ink)]">
-      Личный аккаунт vs Аккаунт организации (Google Play Console 2026)
+      Личный аккаунт или организация
     </h2>
     <div class="mt-3 overflow-x-auto border-y border-[var(--border)]">
       <table class="w-full border-collapse text-left text-sm">
         <thead>
           <tr class="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-muted)]">
             <th class="py-2.5 pr-4 pl-2 font-medium">Критерий</th>
-            <th class="px-3 py-2.5 font-medium">Личный (Personal)</th>
+            <th class="px-3 py-2.5 font-medium">Личный аккаунт</th>
             <th class="py-2.5 pr-2 pl-3 font-medium">Организация (ТОО / ООО)</th>
           </tr>
         </thead>
@@ -34,7 +34,7 @@ const googleVerifyUrl = SOURCE_REFERENCES[1].url;
           <tr>
             <td class="py-3 pr-4 pl-2 font-medium text-[var(--ink)]">12 тестировщиков на 14 дней</td>
             <td class="px-3 py-3 font-medium text-[var(--danger)]">Обязательно для каждого нового приложения</td>
-            <td class="py-3 pr-2 pl-3 font-medium text-[var(--success)]">Не требуется (публикация сразу в Production)</td>
+            <td class="py-3 pr-2 pl-3 font-medium text-[var(--success)]">Не нужно — сразу в релиз</td>
           </tr>
           <tr>
             <td class="py-3 pr-4 pl-2 font-medium text-[var(--ink)]">Номер D-U-N-S</td>
@@ -43,8 +43,8 @@ const googleVerifyUrl = SOURCE_REFERENCES[1].url;
           </tr>
           <tr>
             <td class="py-3 pr-4 pl-2 font-medium text-[var(--ink)]">ИП в Казахстане</td>
-            <td class="px-3 py-3 text-[var(--ink)]">Рекомендуется как Personal</td>
-            <td class="py-3 pr-2 pl-3 text-[var(--ink-secondary)]">Обычно не подходит — нужен статус юрлица (ТОО)</td>
+            <td class="px-3 py-3 text-[var(--ink)]">Подходит как личный аккаунт</td>
+            <td class="py-3 pr-2 pl-3 text-[var(--ink-secondary)]">Обычно не подходит — нужно юрлицо (ТОО)</td>
           </tr>
           <tr>
             <td class="py-3 pr-4 pl-2 font-medium text-[var(--ink)]">Проверка сайта и домена</td>
@@ -97,23 +97,23 @@ const googleVerifyUrl = SOURCE_REFERENCES[1].url;
 
   <section class="border-t border-[var(--border)] pt-8">
     <h2 class="type-headline text-[var(--ink)]">
-      Какие ошибки чаще всего тормозят верификацию ТОО
+      Частые ошибки при проверке ТОО
     </h2>
     <div class="mt-5 grid gap-4 sm:grid-cols-2">
       <div class="doc-card-subtle p-5">
         <h3 class="font-display text-base font-bold text-[var(--ink)]">
-          Попытка зарегистрировать ИП как организацию
+          ИП вместо ТОО
         </h3>
         <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-          В Казахстане индивидуальное предпринимательство (ИП) не считается юридическим лицом в системе D&amp;B. Подавайте ИП как личный аккаунт (Personal) либо открывайте ТОО.
+          В базе D&amp;B казахстанское ИП не считается юрлицом. Подавайте ИП как личный аккаунт или открывайте ТОО.
         </p>
       </div>
       <div class="doc-card-subtle p-5">
         <h3 class="font-display text-base font-bold text-[var(--ink)]">
-          Несоответствие адреса между D&amp;B и Payments Profile
+          Разные адреса в D&amp;B и Payments Profile
         </h3>
         <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-          Если юридический адрес ТОО менялся в eGov, обновите его в базе D&amp;B за 5–7 рабочих дней до загрузки документов в Google Play Console.
+          Если юрадрес ТОО менялся в eGov, сначала обновите его в D&amp;B за 5–7 рабочих дней до подачи в Google Play.
         </p>
       </div>
     </div>

@@ -74,7 +74,7 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     imageWidth: 406,
     imageHeight: 880,
     alt: "Экран справок в приложении Kaspi.kz с выбором языка",
-    caption: "В приложении Kaspi.kz справки выходят без адреса, а бумажную выписку с адресом в отделении не выдают — через Kaspi работает только заверенная квитанция ЖКХ на ваше имя.",
+    caption: "В приложении Kaspi адреса в справках нет, а в отделении бумажную выписку с адресом не дают — работает только квитанция ЖКХ на ваше имя с печатью.",
     replacementHint: "public/screenshots/kaspi-branch-vs-app.webp",
     source: {
       label: "Screen Gallery",
@@ -136,7 +136,7 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     imageWidth: 762,
     imageHeight: 880,
     alt: "Раздел Settings в Google Payments Profile с иконками карандаша у полей Name и Address",
-    caption: "Google Payments Centre → Settings → Payments profile: нажмите на карандаш рядом с Name и Address и перепишите данные точно как в документе до загрузки в Play Console.",
+    caption: "Google Payments → Settings: нажмите карандаш у Name и Address и перепишите данные точно как в документе до загрузки.",
     replacementHint: "public/screenshots/payments-profile-pencil.webp",
     source: {
       label: "Google Payments Centre",

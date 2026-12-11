@@ -81,9 +81,7 @@ export const SITE_CONFIG: SiteConfig = {
   monetization: {
     kaspi: {
       enabled: false,
-      // Вставьте прямую ссылку Kaspi Pay / Kaspi Перевод (например https://pay.kaspi.kz/pay/...)
       payUrl: "https://pay.kaspi.kz/",
-      // Положите свой QR в public/donations/kaspi-qr.png и укажите "/donations/kaspi-qr.png"
       qrImagePath: null,
       recipientNote: "Перевод через Kaspi.kz (Казахстан)",
       presets: [
@@ -95,7 +93,6 @@ export const SITE_CONFIG: SiteConfig = {
     international: {
       enabled: true,
       platformName: "Buy Me a Coffee",
-      // Замените на свою ссылку Buy Me a Coffee при необходимости
       url: "https://buymeacoffee.com/drugoi",
       tributeUrl: "https://web.tribute.tg/d/W4D",
       presets: [

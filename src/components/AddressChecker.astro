@@ -9,7 +9,7 @@ import ScreenVisual from "./ScreenVisual.astro";
     <div class="doc-card p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h3 class="font-display text-lg font-bold text-[var(--ink)]">
-          Сверка Payments Profile и документа
+          Сверка профиля и документа
         </h3>
         <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)]">
           Локально в браузере
@@ -17,7 +17,7 @@ import ScreenVisual from "./ScreenVisual.astro";
       </div>
 
       <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-        Скопируйте имя и адрес из <strong class="text-[var(--ink)]">pay.google.com → Настройки</strong> и из выписки.
+        Вставьте имя и адрес из <strong class="text-[var(--ink)]">pay.google.com → Настройки</strong> и из выписки.
       </p>
 
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
@@ -271,12 +271,12 @@ import ScreenVisual from "./ScreenVisual.astro";
       outputBox.className =
         "mt-5 rounded-lg bg-[var(--success-soft)] p-4 text-sm text-[var(--ink)]";
       headline.className += " text-[var(--success)]";
-      headline.textContent = "Критичных расхождений нет — можно загружать документ.";
+      headline.textContent = "Всё совпадает — можно загружать.";
     } else if (warnings.length > 0) {
       outputBox.className =
         "mt-5 rounded-lg bg-[var(--danger-soft)] p-4 text-sm text-[var(--ink)]";
       headline.className += " text-[var(--danger)]";
-      headline.textContent = `Найдены расхождения (${warnings.length}) — поправьте профиль до отправки.`;
+      headline.textContent = `Есть расхождения (${warnings.length}) — поправьте профиль до отправки.`;
     } else {
       outputBox.className =
         "mt-5 rounded-lg bg-[var(--surface-subtle)] p-4 text-sm text-[var(--ink-secondary)]";
@@ -301,7 +301,7 @@ import ScreenVisual from "./ScreenVisual.astro";
       posList.className = "space-y-1 text-xs leading-relaxed text-[var(--ink-secondary)]";
       for (const pos of positives) {
         const li = document.createElement("li");
-        li.textContent = `OK: ${pos}`;
+        li.textContent = `✓ ${pos}`;
         posList.appendChild(li);
       }
       wrapper.appendChild(posList);

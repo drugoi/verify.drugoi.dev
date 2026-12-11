@@ -13,11 +13,11 @@ const googleDocsUrl = SOURCE_REFERENCES[1].url;
   description={routeMeta.description}
   breadcrumbLabel="Страны СНГ (5)"
   h1="Верификация Google Play в странах СНГ"
-  lead="Документы для Proof of Address, нюансы SMS и ограничения выплат в России, Беларуси, Узбекистане, Грузии и Армении."
+  lead="Какие документы с адресом принимают, как ходят SMS и где работают выплаты в России, Беларуси, Узбекистане, Грузии и Армении."
 >
   <section>
     <h2 class="font-display text-base font-bold text-[var(--ink)]">
-      Сводная матрица верификации и выплат по 5 странам СНГ
+      5 стран СНГ: документы и выплаты
     </h2>
     <div class="mt-3 overflow-x-auto border-y border-[var(--border)]">
       <table class="w-full border-collapse text-left text-sm">
@@ -25,8 +25,8 @@ const googleDocsUrl = SOURCE_REFERENCES[1].url;
           <tr class="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-muted)]">
             <th class="py-2.5 pr-3 pl-2 font-medium">Код</th>
             <th class="px-3 py-2.5 font-medium">Страна</th>
-            <th class="px-3 py-2.5 font-medium">Статус Google Play</th>
-            <th class="py-2.5 pr-2 pl-3 font-medium">Основной Proof of Address</th>
+            <th class="px-3 py-2.5 font-medium">Статус</th>
+            <th class="py-2.5 pr-2 pl-3 font-medium">Документ с адресом</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[var(--border)] text-xs sm:text-sm">
@@ -77,7 +77,7 @@ const googleDocsUrl = SOURCE_REFERENCES[1].url;
         <div class="mt-5 grid gap-5 sm:grid-cols-2">
           <div class="doc-card p-5">
             <h3 class="font-display text-base font-bold text-[var(--ink)]">
-              Документы личности и Proof of Address
+              Документы личности и адреса
             </h3>
             <ul class="mt-3 space-y-2 text-sm leading-relaxed text-[var(--ink)]">
               {
@@ -128,14 +128,14 @@ const googleDocsUrl = SOURCE_REFERENCES[1].url;
 
   <section class="border-t border-[var(--border)] pt-8">
     <h2 class="type-headline text-[var(--ink)]">
-      Куда перейти дальше после выбора страны
+      Что посмотреть дальше
     </h2>
     <p class="mt-3 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
-      Требования Google к документам и доступным странам Merchant периодически обновляются в официальной справке{" "}
+      Актуальный список документов и стран для выплат Google обновляет в справке{" "}
       <a href={googleDocsUrl} target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--accent)] hover:underline">
-        Google Play Console Identity Verification
+        Google Play Console
       </a>
-      . Если вы регистрируете компанию или столкнулись с отказом по адресу, используйте профильные разделы:
+      . Полезные разделы рядом:
     </p>
     <div class="mt-5 flex flex-wrap gap-3">
       <a href="/" class="btn-primary">
