@@ -136,10 +136,18 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     },
   },
   [SCREEN_VISUAL_IDS.PAYMENTS_PROFILE_PENCIL]: {
-    realImageSrc: null,
-    alt: "Редактирование адреса в Google Payments Profile перед загрузкой справки",
-    caption: "Нажмите карандаш рядом с «Имя и домашний адрес» и перепишите адрес точно как в документе.",
+    realImageSrc: "/screenshots/payments-profile-pencil.webp",
+    previewImageSrc: "/screenshots/payments-profile-pencil-preview.webp",
+    imageWidth: 762,
+    imageHeight: 880,
+    alt: "Раздел Settings в Google Payments Profile с иконками карандаша у полей Name и Address",
+    caption: "Google Payments Centre → Settings → Payments profile: нажмите на карандаш рядом с Name и Address и перепишите данные точно как в документе до загрузки в Play Console.",
     replacementHint: "public/screenshots/payments-profile-pencil.webp",
+    source: {
+      label: "Google Payments Centre",
+      href: "https://payments.google.com/gp/w/home/settings",
+      owner: "Google",
+    },
   },
   [SCREEN_VISUAL_IDS.ORG_DUNS_FLOW]: {
     realImageSrc: "/screenshots/org-duns-flow.webp",
