@@ -1,0 +1,97 @@
+name: "Добавить рабочий способ"
+description: "Поделиться банком, документом или кейсом, с которым вы успешно прошли верификацию Google Play"
+title: "[Способ] "
+labels: ["new-method", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаете обновлять справочник **[verify.drugoi.dev](https://verify.drugoi.dev)**!
+        Мы добавляем только **реальные подлинные документы** — способы с правкой PDF и «рисованием» адресов не публикуем.
+
+  - type: dropdown
+    id: country
+    attributes:
+      label: Страна аккаунта / платёжного профиля
+      options:
+        - Казахстан
+        - Узбекистан
+        - Армения
+        - Грузия
+        - Кыргызстан
+        - Азербайджан
+        - Молдова
+        - Другая страна (укажите в описании)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: residency
+    attributes:
+      label: Ваш статус в этой стране
+      options:
+        - Гражданин / резидент
+        - ВНЖ (вид на жительство)
+        - Нерезидент (без ВНЖ / по РВП / загранпаспорт)
+        - Организация (ТОО / ИП / ООО / D-U-N-S)
+    validations:
+      required: true
+
+  - type: input
+    id: provider
+    attributes:
+      label: Банк, сервис или организация
+      placeholder: "Например: Банк ЦентрКредит (bcc.kz), Freedom Insurance, eGov"
+    validations:
+      required: true
+
+  - type: input
+    id: document
+    attributes:
+      label: Какой именно документ приняли
+      placeholder: "Например: Справка о наличии счёта на английском (PDF) с адресом прописки"
+    validations:
+      required: true
+
+  - type: input
+    id: verified_date
+    attributes:
+      label: Когда вы прошли верификацию
+      placeholder: "Например: Декабрь 2026"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как получить этот документ (пошагово)
+      description: "Укажите точный путь в приложении или что сказать в отделении, стоимость и срок выдачи."
+      placeholder: |
+        1. Открыл приложение → раздел ...
+        2. Выбрал язык English и галочку «Добавить адрес»
+        3. Стоимость: 0 ₸, заняло 5 минут
+    validations:
+      required: true
+
+  - type: textarea
+    id: nuances
+    attributes:
+      label: Подводные камни и важные детали (необязательно)
+      description: "Что пришлось поправить в Payments Profile, на каком языке писали адрес, сколько ждали проверку."
+      placeholder: "Например: адрес в Payments Profile переписал латиницей точно как в PDF, проверили за 4 часа."
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Обезличенный скриншот (необязательно)
+      description: "Перетащите сюда скриншот экрана приложения или образца документа. ОБЯЗАТЕЛЬНО замажьте ФИО, ИИН, номера счетов, телефон и реальный адрес!"
+
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Подтверждение
+      options:
+        - label: "Документ подлинный (без редактирования PDF и фотошопа)"
+          required: true
+        - label: "Если я приложил скриншот, все личные данные на нём скрыты"
+          required: false

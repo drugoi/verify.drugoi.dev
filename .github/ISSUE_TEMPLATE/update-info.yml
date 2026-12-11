@@ -1,0 +1,52 @@
+name: "Обновить или поправить информацию"
+description: "Сообщить, что способ перестал работать, поменялись условия/цена, меню в банке или нашлась неточность"
+title: "[Обновление] "
+labels: ["update", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Банки и правила Google Play часто меняются — спасибо, что держите **[verify.drugoi.dev](https://verify.drugoi.dev)** в актуальном состоянии!
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Что нужно поправить
+      options:
+        - Способ перестал работать / документ больше не принимают
+        - Изменились условия, стоимость, сроки или путь в приложении
+        - Изменились требования Google Play Console / Payments Profile
+        - Фактическая неточность, битая ссылка или опечатка
+        - Предложение по улучшению сайта
+    validations:
+      required: true
+
+  - type: dropdown
+    id: section
+    attributes:
+      label: Раздел сайта
+      options:
+        - Казахстан — способы и развилка резидент/нерезидент
+        - Сверка адреса и чек-лист
+        - Разбор отказов и дедлок
+        - Страны СНГ (/cis/)
+        - Организации, ТОО и D-U-N-S (/duns/)
+        - Частые вопросы (/faq/)
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Что указано сейчас и как на самом деле
+      description: "Опишите, что именно изменилось и с чем вы столкнулись на практике."
+      placeholder: "Например: в отделении банка X с декабря 2026 перестали выдавать справку на английском / теперь она стоит 2 000 ₸."
+    validations:
+      required: true
+
+  - type: input
+    id: checked_date
+    attributes:
+      label: Когда проверяли (необязательно)
+      placeholder: "Например: Декабрь 2026, Алматы"

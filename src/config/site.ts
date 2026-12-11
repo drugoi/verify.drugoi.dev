@@ -29,6 +29,8 @@ export interface SiteConfig {
     readonly siteUrl: string;
     readonly telegramUrl: string;
     readonly threadsUrl: string;
+    readonly repoUrl: string;
+    readonly newIssueUrl: string;
   };
   readonly monetization: {
     readonly kaspi: {
@@ -71,9 +73,10 @@ export const SITE_CONFIG: SiteConfig = {
     name: "Никита",
     handle: "@drugoi",
     siteUrl: "https://drugoi.dev",
-    // Замените на свои актуальные ссылки перед релизом
     telegramUrl: "https://t.me/drugoi",
     threadsUrl: "https://www.threads.com/@drugoi",
+    repoUrl: "https://github.com/drugoi/verify.drugoi.dev",
+    newIssueUrl: "https://github.com/drugoi/verify.drugoi.dev/issues/new/choose",
   },
   monetization: {
     kaspi: {

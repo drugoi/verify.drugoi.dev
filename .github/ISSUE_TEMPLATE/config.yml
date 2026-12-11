@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Открыть справочник verify.drugoi.dev"
+    url: https://verify.drugoi.dev
+    about: "Актуальная опубликованная версия гайда по верификации Google Play"
+  - name: "Написать автору в Telegram"
+    url: https://t.me/drugoi
+    about: "Если хотите поделиться кейсом или скриншотом приватно (без публикации на GitHub)"

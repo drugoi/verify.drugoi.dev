@@ -1,14 +1,27 @@
 # verify.drugoi.dev
 
-Практический справочник по верификации аккаунтов разработчика **Google Play Console** (Казахстан и СНГ, организации и D-U-N-S, разбор отказов и Android Developer Verification 2026).
+Практический открытый справочник по верификации аккаунтов разработчика **Google Play Console** в 2026 году: рабочие способы для резидентов и нерезидентов Казахстана, страны СНГ, организации и D-U-N-S, интерактивная сверка адреса и разбор отказов.
+
+Сайт: **[https://verify.drugoi.dev](https://verify.drugoi.dev)**
+
+## Как предложить способ или поправить информацию
+
+Банки и правила Google Play постоянно меняются — вклад сообщества держит гайд живым:
+
+- **[Добавить рабочий способ](https://github.com/drugoi/verify.drugoi.dev/issues/new?template=add-method.yml)** — если вы недавно успешно прошли верификацию через банк или документ, которого ещё нет на сайте.
+- **[Сообщить об изменении / ошибке](https://github.com/drugoi/verify.drugoi.dev/issues/new?template=update-info.yml)** — если способ перестал работать, поменялась цена, сроки или путь в приложении.
+- **[Прислать обезличенный скриншот](https://github.com/drugoi/verify.drugoi.dev/issues/new?template=add-screenshot.yml)** — если можете помочь с реальными образцами документов (предварительно скрыв все личные данные).
+- Или сразу откройте **Pull Request** с правкой в `src/data/verification.ts`!
+
+> Мы публикуем только **подлинные документы**. Способы с редактированием PDF, «рисованием» адреса и платными посредниками в справочник не добавляются.
 
 ## Стек
 
 - **Astro 5** + **TypeScript (strict)** + **Tailwind CSS v4**
 - **Cloudflare Workers (Static Assets)** с кастомным доменом `verify.drugoi.dev` (`wrangler.jsonc`)
-- **Ручной деплой** (без авто-CI)
+- **Cloudflare Web Analytics** (без cookies и баннеров согласия)
 
-## Команды
+## Локальный запуск
 
 ```bash
 pnpm install           # установка зависимостей
@@ -16,22 +29,13 @@ pnpm dev               # локальный dev-сервер
 pnpm check             # проверка TypeScript / Astro
 pnpm build             # сборка статики в ./dist
 pnpm deploy:dry-run    # проверка сборки и упаковки Wrangler без публикации
-pnpm deploy            # ручной деплой на https://verify.drugoi.dev
+pnpm deploy            # деплой на https://verify.drugoi.dev
 ```
 
-## Как подставить реальные скриншоты вместо UI-макетов
+## Как добавить или заменить скриншот
 
-Сейчас для всех 9 визуальных блоков отрисованы интерактивные UI-схемы с пометками шагов. Чтобы заменить любой макет на реальный (замазанный) скриншот:
-
-1. Положите PNG/WebP в `public/screenshots/<id>.png` (например, `public/screenshots/freedom-superapp.png`).
-2. В файле `src/config/screenshots.ts` укажите `realImageSrc: "/screenshots/freedom-superapp.png"`.
-3. Выполните `pnpm deploy`.
-
-## Как подключить реквизиты монетизации (Kaspi / Buy Me a Coffee / Tribute)
-
-Откройте `src/config/site.ts` и обновите блок `monetization`:
-
-- `kaspi.payUrl` — ваша прямая ссылка Kaspi Pay / Kaspi Перевод.
-- `kaspi.qrImagePath` — положите QR-код в `public/donations/kaspi-qr.png` и укажите `"/donations/kaspi-qr.png"`.
-- `international.url` и `international.tributeUrl` — ссылки на Buy Me a Coffee и Telegram Tribute.
-- `author.telegramUrl` и `author.threadsUrl` — контакты для сбора свежих кейсов от сообщества.
+1. Подготовьте полностью обезличенный скриншот (без реальных ФИО, ИИН, адреса и номеров счетов) в формате WebP:
+   - `public/screenshots/<id>.webp` — оригинал;
+   - `public/screenshots/<id>-preview.webp` — превью высотой до `880px` для быстрой загрузки.
+2. Пропишите пути, размеры и источник в `src/config/screenshots.ts`.
+3. Проверьте сборку через `pnpm check && pnpm build`.

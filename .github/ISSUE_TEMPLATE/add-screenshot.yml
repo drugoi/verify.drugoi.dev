@@ -1,0 +1,37 @@
+name: "Прислать обезличенный скриншот"
+description: "Помочь с реальным скриншотом экрана приложения или образца документа для справочника"
+title: "[Скриншот] "
+labels: ["screenshots", "community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Важно про приватность:** перед загрузкой обязательно замажьте ФИО, ИИН, номера счетов/карт, телефон и свой реальный адрес.
+
+  - type: dropdown
+    id: slot
+    attributes:
+      label: Для какого блока скриншот
+      options:
+        - Страховой полис EN PDF с адресом (issue #3)
+        - Бумажная английская выписка Halyk Bank из отделения (issue #4)
+        - SWIFT-письмо со строкой Beneficiary Address (issue #6)
+        - Другой банк или экран (укажите ниже)
+    validations:
+      required: true
+
+  - type: textarea
+    id: image
+    attributes:
+      label: Скриншот и короткий комментарий
+      description: "Перетащите изображение прямо в это поле и напишите, что на нём показано."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Проверка безопасности
+      options:
+        - label: "Я проверил(а), что на изображении нет моих реальных ФИО, ИИН, адреса, телефона и номеров счетов"
+          required: true
