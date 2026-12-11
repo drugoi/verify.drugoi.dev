@@ -33,6 +33,7 @@ export interface SiteConfig {
     readonly newIssueUrl: string;
   };
   readonly monetization: {
+    readonly enabled: boolean;
     readonly kaspi: {
       readonly enabled: boolean;
       readonly payUrl: string;
@@ -79,6 +80,7 @@ export const SITE_CONFIG: SiteConfig = {
     newIssueUrl: "https://github.com/drugoi/verify.drugoi.dev/issues/new/choose",
   },
   monetization: {
+    enabled: false,
     kaspi: {
       enabled: false,
       payUrl: "https://pay.kaspi.kz/",

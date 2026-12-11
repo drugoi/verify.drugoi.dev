@@ -217,14 +217,18 @@ const NAV_ITEMS = [
           }
         </nav>
 
-        <div class="flex shrink-0 items-center gap-2.5">
-          <a
-            href={`${hashPrefix}support`}
-            class="btn-primary px-3.5 py-2 text-xs sm:text-sm"
-          >
-            Поддержать
-          </a>
-        </div>
+        {
+          SITE_CONFIG.monetization.enabled && (
+            <div class="flex shrink-0 items-center gap-2.5">
+              <a
+                href={`${hashPrefix}support`}
+                class="btn-primary px-3.5 py-2 text-xs sm:text-sm"
+              >
+                Поддержать
+              </a>
+            </div>
+          )
+        }
       </div>
 
       <div class="relative border-t border-[var(--border)] bg-[var(--surface-subtle)] md:hidden">
