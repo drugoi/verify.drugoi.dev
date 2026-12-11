@@ -12,6 +12,7 @@ interface Props {
   readonly modifiedIso?: string;
   readonly includeFaqSchema?: boolean;
   readonly breadcrumbLabel?: string;
+  readonly noindex?: boolean;
 }
 
 const {
@@ -22,6 +23,7 @@ const {
   modifiedIso = SITE_CONFIG.updatedIso,
   includeFaqSchema = false,
   breadcrumbLabel,
+  noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.url).toString();
@@ -65,7 +67,9 @@ const articleNode = {
   publisher: { "@id": `${SITE_CONFIG.url}/#author` },
 };
 
-const jsonLdGraph: Record<string, unknown>[] = [websiteNode, authorNode, articleNode];
+const jsonLdGraph: Record<string, unknown>[] = noindex
+  ? [websiteNode, authorNode]
+  : [websiteNode, authorNode, articleNode];
 
 if (breadcrumbLabel) {
   jsonLdGraph.push({
@@ -123,8 +127,13 @@ const NAV_ITEMS = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}
+    />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta name="author" content={`${SITE_CONFIG.author.name} (${SITE_CONFIG.author.handle})`} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="alternate"
@@ -133,18 +142,26 @@ const NAV_ITEMS = [
       href="/rss.xml"
     />
 
-    <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE_CONFIG.domain} />
+    <meta property="og:type" content={noindex ? "website" : ogType} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content={String(SITE_CONFIG.ogImage.width)} />
     <meta property="og:image:height" content={String(SITE_CONFIG.ogImage.height)} />
     <meta property="og:image:alt" content={SITE_CONFIG.ogImage.alt} />
     <meta property="og:locale" content="ru_RU" />
-    <meta property="article:author" content={SITE_CONFIG.author.siteUrl} />
-    <meta property="article:published_time" content={`${publishedIso}T00:00:00Z`} />
-    <meta property="article:modified_time" content={`${modifiedIso}T00:00:00Z`} />
+    {
+      !noindex && ogType === "article" && (
+        <>
+          <meta property="article:author" content={SITE_CONFIG.author.siteUrl} />
+          <meta property="article:published_time" content={`${publishedIso}T00:00:00Z`} />
+          <meta property="article:modified_time" content={`${modifiedIso}T00:00:00Z`} />
+        </>
+      )
+    }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

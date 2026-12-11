@@ -54,9 +54,9 @@ export interface SiteConfig {
 export const SITE_CONFIG: SiteConfig = {
   domain: "verify.drugoi.dev",
   url: "https://verify.drugoi.dev",
-  title: "Верификация аккаунта Google Play в 2026 — Казахстан и СНГ | verify.drugoi.dev",
+  title: "Верификация Google Play в 2026: Казахстан и СНГ · 8 способов",
   description:
-    "Рабочие способы подтверждения личности и адреса (Proof of Address) в Google Play Console на декабрь 2026: Halyk, Freedom, БЦК, страховка, ЖКХ, eGov, развилка для резидентов и нерезидентов РК, D-U-N-S, СНГ и разбор отказов.",
+    "8 рабочих способов подтвердить адрес в Google Play в Казахстане: Halyk, Freedom, БЦК, страховка, ЖКХ, развилка для нерезидентов, сверка адреса и D-U-N-S.",
   updatedLabel: "Декабрь 2026",
   updatedDateLabel: "11 декабря 2026",
   updatedIso: "2026-12-11",

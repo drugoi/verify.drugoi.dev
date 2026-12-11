@@ -21,45 +21,45 @@ export const SITE_ROUTES: readonly SiteRouteMeta[] = [
   {
     path: "/cis/",
     shortLabel: "Страны СНГ",
-    title: "Верификация Google Play в странах СНГ (2026): RU, BY, UZ, GE, AM | verify.drugoi.dev",
+    title: "Верификация Google Play в СНГ (2026): РФ, РБ, UZ, GE, AM",
     description:
-      "Как подтвердить аккаунт Google Play Console и Proof of Address в России, Беларуси, Узбекистане, Грузии и Армении в 2026 году: рабочие банки, выплаты Merchant и ограничения.",
+      "Как подтвердить аккаунт и адрес в Google Play в России, Беларуси, Узбекистане, Грузии и Армении: рабочие банки, SMS и ограничения выплат.",
     changefreq: "monthly",
     priority: "0.9",
   },
   {
     path: "/duns/",
     shortLabel: "ТОО и D-U-N-S",
-    title: "Бесплатный D-U-N-S для Google Play в Казахстане и СНГ (2026) | verify.drugoi.dev",
+    title: "Бесплатный D-U-N-S для Google Play в Казахстане (2026)",
     description:
-      "Как получить бесплатный номер D-U-N-S (0 ₸) для ТОО в Казахстане через Интерфакс-Казахстан, пройти верификацию организации в Google Play Console и обойти 12 тестировщиков на 14 дней.",
+      "Как ТОО в Казахстане бесплатно получить D-U-N-S через Интерфакс-Казахстан за 30 дней, подтвердить организацию в Google Play и обойти 12 тестировщиков.",
     changefreq: "monthly",
     priority: "0.9",
   },
   {
     path: "/rejections/",
     shortLabel: "Отказы и Deadlock",
-    title: "Отказы Google Play Console, SMS и Deadlock: как разблокировать (2026) | verify.drugoi.dev",
+    title: "Отказы Google Play, SMS и Deadlock: как разблокировать",
     description:
-      "Разбор 4 типовых отказов верификации Google Play в Казахстане и СНГ: несовпадение адреса, неподдерживаемый документ, пропала кнопка загрузки (Deadlock), SMS на Activ/Kcell и шаблон письма.",
+      "Разбор 4 отказов верификации Google Play в Казахстане и СНГ: адрес не совпадает, неподходящий файл, Deadlock, SMS на Activ/Kcell и шаблон письма.",
     changefreq: "monthly",
     priority: "0.9",
   },
   {
     path: "/faq/",
     shortLabel: "Частые вопросы (FAQ)",
-    title: "Частые вопросы о верификации Google Play в Казахстане и СНГ (FAQ 2026) | verify.drugoi.dev",
+    title: "Частые вопросы о верификации Google Play (FAQ 2026)",
     description:
-      "Прямые ответы на 7 главных вопросов по верификации Google Play Console в Казахстане и СНГ: Halyk, Kaspi, Freedom, D-U-N-S, Deadlock, SMS и Android Developer Verification 2026–2027.",
+      "Ответы на 7 главных вопросов по проверке Google Play в Казахстане и СНГ: Halyk, БЦК, Freedom, Kaspi, D-U-N-S, Deadlock и Android Verification 2026.",
     changefreq: "weekly",
     priority: "0.85",
   },
   {
     path: "/changelog/",
     shortLabel: "Обновления",
-    title: "Журнал обновлений справочника Google Play KYC (2026) | verify.drugoi.dev",
+    title: "Обновления справочника верификации Google Play (2026)",
     description:
-      "Хронология проверенных изменений требований Google Play Console, банковских выписок Казахстана (Halyk, Freedom, Kaspi) и правил Android Developer Verification в 2026 году.",
+      "История обновлений гайда: что изменилось в справках Halyk, Freedom, БЦК и Kaspi, правилах Google Play Console и графике Android Verification.",
     changefreq: "weekly",
     priority: "0.75",
   },

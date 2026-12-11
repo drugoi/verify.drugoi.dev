@@ -3,7 +3,12 @@ import Icon from "../components/Icon.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="404 — Страница не найдена · verify.drugoi.dev">
+<BaseLayout
+  title="404 — Страница не найдена"
+  description="Запрошенная страница не найдена. Все инструкции по верификации Google Play собраны на главной verify.drugoi.dev."
+  ogType="website"
+  noindex={true}
+>
   <section class="mx-auto max-w-xl px-4 py-20 sm:px-6">
     <div class="doc-card p-8">
       <h1 class="font-display text-3xl font-bold text-[var(--ink)]">
