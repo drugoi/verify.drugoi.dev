@@ -1,6 +1,6 @@
 ---
 interface Props {
-  readonly name: "arrow-right" | "arrow-up-right" | "check" | "chevron-down" | "pencil";
+  readonly name: "arrow-right" | "arrow-up-right" | "check" | "chevron-down" | "pencil" | "x";
   readonly class?: string;
 }
 
@@ -41,5 +41,13 @@ const { name, class: className = "h-4 w-4" } = Astro.props;
   }
   {
     name === "pencil" && <path d="M11.5 2.5a1.8 1.8 0 0 1 2.5 2.5L5.5 13.5 2 14.5l1-3.5 8.5-8.5Z" />
+  }
+  {
+    name === "x" && (
+      <>
+        <line x1="4" y1="4" x2="12" y2="12" />
+        <line x1="12" y1="4" x2="4" y2="12" />
+      </>
+    )
   }
 </svg>

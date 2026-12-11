@@ -44,10 +44,10 @@ export const SITE_CONFIG: SiteConfig = {
   url: "https://verify.drugoi.dev",
   title: "Верификация аккаунта Google Play в 2026 — Казахстан и СНГ | verify.drugoi.dev",
   description:
-    "Рабочие способы подтверждения личности и адреса (Proof of Address) в Google Play Console на декабрь 2026: Freedom, Halyk, Kaspi, страховка, eGov, D-U-N-S, СНГ и разбор отказов.",
+    "Рабочие способы подтверждения личности и адреса (Proof of Address) в Google Play Console на декабрь 2026: Halyk, Freedom, БЦК, страховка, ЖКХ, eGov, развилка для резидентов и нерезидентов РК, D-U-N-S, СНГ и разбор отказов.",
   updatedLabel: "Декабрь 2026",
-  updatedDateLabel: "10 декабря 2026",
-  updatedIso: "2026-12-10",
+  updatedDateLabel: "11 декабря 2026",
+  updatedIso: "2026-12-11",
   publishedIso: "2026-12-01",
   author: {
     name: "Никита",

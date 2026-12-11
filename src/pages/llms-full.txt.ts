@@ -5,6 +5,7 @@ import {
   CHANGELOG_ENTRIES,
   CIS_COUNTRY_GUIDES,
   FAQ_ITEMS,
+  KZ_RESIDENCY_FORK,
   KZ_VERIFICATION_METHODS,
   REJECTION_CASES,
   SOURCE_REFERENCES,
@@ -14,7 +15,13 @@ export const GET: APIRoute = () => {
   const sections: string[] = [
     buildLlmsTxt().trim(),
     "---",
-    "## 1. Казахстан — 7 рабочих способов Proof of Address",
+    "## 1. Казахстан — развилка: резиденты vs нерезиденты РК",
+    ...KZ_RESIDENCY_FORK.map(
+      (g) =>
+        `### ${g.title} (${g.subtitle})\n- Работает:\n${g.works.map((w) => `  - ${w}`).join("\n")}\n- Не работает:\n${g.doesNotWork.map((n) => `  - ${n}`).join("\n")}`
+    ),
+    "---",
+    `## 2. Казахстан — ${KZ_VERIFICATION_METHODS.length} способов Proof of Address`,
     ...KZ_VERIFICATION_METHODS.map(
       (m, i) =>
         `### A1.${i + 1} ${m.title}\n- Категория Google: ${m.officialGoogleCategory}\n- Стоимость: ${m.costLabel} | Срок: ${m.timeEstimate} | Канал: ${m.channelLabel}\n- Проходимость: ${m.reliabilityLabel}\n- Суть: ${m.subtitle} ${m.summary}\n- Шаги:\n${m.steps.map((s, idx) => `  ${idx + 1}. ${s}`).join("\n")}\n- Важно: ${m.caveats.join(" ")}`

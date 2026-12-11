@@ -1,5 +1,6 @@
 export const SCREEN_VISUAL_IDS = {
   FREEDOM_SUPERAPP: "freedom-superapp",
+  BCC_APP: "bcc-app",
   HALYK_BRANCH: "halyk-branch",
   KASPI_BRANCH_VS_APP: "kaspi-branch-vs-app",
   SWIFT_SCRIPT: "swift-script",
@@ -36,6 +37,12 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     caption: "Freedom SuperApp: Карта → Детали → Справки → включите «Добавить адрес прописки» и выберите English.",
     replacementHint: "public/screenshots/freedom-superapp.webp",
   },
+  [SCREEN_VISUAL_IDS.BCC_APP]: {
+    realImageSrc: null,
+    alt: "Схема получения английской справки с адресом в приложении Банка ЦентрКредит (БЦК)",
+    caption: "Приложение bcc.kz: закажите справку о наличии счёта на английском языке и выберите вариант с адресом.",
+    replacementHint: "public/screenshots/bcc-app.webp",
+  },
   [SCREEN_VISUAL_IDS.HALYK_BRANCH]: {
     realImageSrc: "/screenshots/halyk-branch.webp",
     previewImageSrc: "/screenshots/halyk-branch-preview.webp",
@@ -56,7 +63,7 @@ export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotCon
     imageWidth: 406,
     imageHeight: 880,
     alt: "Экран справок в приложении Kaspi.kz с выбором языка",
-    caption: "В приложении Kaspi.kz справки выходят без адреса — бумажную выписку с адресом и печатью выдают в отделении.",
+    caption: "В приложении Kaspi.kz справки выходят без адреса, а бумажную выписку с адресом в отделении не выдают — через Kaspi работает только заверенная квитанция ЖКХ на ваше имя.",
     replacementHint: "public/screenshots/kaspi-branch-vs-app.webp",
     source: {
       label: "Screen Gallery",
