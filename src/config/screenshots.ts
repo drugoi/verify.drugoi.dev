@@ -32,16 +32,32 @@ export interface ScreenshotSlotConfig {
 
 export const SCREENSHOT_SLOTS: Readonly<Record<ScreenVisualId, ScreenshotSlotConfig>> = {
   [SCREEN_VISUAL_IDS.FREEDOM_SUPERAPP]: {
-    realImageSrc: null,
-    alt: "Схема получения справки с адресом в Freedom SuperApp",
-    caption: "Freedom SuperApp: Карта → Детали → Справки → включите «Добавить адрес прописки» и выберите English.",
+    realImageSrc: "/screenshots/freedom-superapp.webp",
+    previewImageSrc: "/screenshots/freedom-superapp-preview.webp",
+    imageWidth: 407,
+    imageHeight: 880,
+    alt: "Экран выбора справок в приложении Freedom SuperApp",
+    caption: "Freedom SuperApp: откройте «Справки» → «О наличии счета», выберите язык English и включите «Добавить адрес прописки».",
     replacementHint: "public/screenshots/freedom-superapp.webp",
+    source: {
+      label: "Screen Gallery",
+      href: "https://scrn.gallery/app/freedom?screen=69f83552b6e40c4ef28b848a",
+      owner: "Freedom Bank",
+    },
   },
   [SCREEN_VISUAL_IDS.BCC_APP]: {
-    realImageSrc: null,
-    alt: "Схема получения английской справки с адресом в приложении Банка ЦентрКредит (БЦК)",
-    caption: "Приложение bcc.kz: закажите справку о наличии счёта на английском языке и выберите вариант с адресом.",
+    realImageSrc: "/screenshots/bcc-app.webp",
+    previewImageSrc: "/screenshots/bcc-app-preview.webp",
+    imageWidth: 406,
+    imageHeight: 880,
+    alt: "Экран «Выписка и справки» в приложении Банка ЦентрКредит (bcc.kz)",
+    caption: "Приложение bcc.kz: «Выписка и справки» → «Справка о наличии счёта» → выберите язык English и вариант с адресом.",
     replacementHint: "public/screenshots/bcc-app.webp",
+    source: {
+      label: "Screen Gallery",
+      href: "https://scrn.gallery/app/bcc?screen=6a109439e0b338ad77640298",
+      owner: "Банк ЦентрКредит (БЦК)",
+    },
   },
   [SCREEN_VISUAL_IDS.HALYK_BRANCH]: {
     realImageSrc: "/screenshots/halyk-branch.webp",
