@@ -203,7 +203,7 @@ The palette pairs a pure daylight neutral slate foundation with one cobalt-blue 
 
 **Display Font:** `Onest` (with metric-adjusted `Onest Fallback` at `size-adjust: 105.2%`, system sans-serif fallback)
 **Body Font:** `Golos Text` (with metric-adjusted `Golos Text Fallback` at `size-adjust: 104.5%`, system sans-serif fallback)
-**Mono Font:** `JetBrains Mono` (with `JetBrains Mono Fallback` and system monospace fallback)
+**Mono Font:** `JetBrains Mono` (with `JetBrains Mono Fallback` and system monospace fallback). The Kazakh locale uses `Noto Sans Mono` for full Kazakh Cyrillic and tenge sign coverage.
 
 **Character:** Calm, Cyrillic-native technical clarity — geometric neo-grotesque `Onest` anchors headings with tight negative tracking, humanist `Golos Text` sustains comfortable long-form scanning in Russian and English, and tabular `JetBrains Mono` isolates prices, addresses, error codes, and UI paths from prose.
 
@@ -220,7 +220,7 @@ The palette pairs a pure daylight neutral slate foundation with one cobalt-blue 
 ### Named Rules
 **The Readable Measure Rule.** Cap all narrative paragraphs and section leads at `65ch` (`max-w-[65ch]`) and display headings at `22ch–24ch` with `text-wrap: balance` so long Cyrillic sentences stay effortless to scan.
 
-**The Functional Monospace Rule.** Reserve `JetBrains Mono` strictly for data values (fees, indices, country codes, verification error labels, profile/document strings, and code/email templates) with `tabular-nums` on every numeric column — never set narrative paragraphs or headings in monospace.
+**The Functional Monospace Rule.** Reserve the locale’s monospace font for data values (fees, indices, country codes, verification error labels, profile/document strings, and code/email templates) with `tabular-nums` on every numeric column. Use the sans-serif styles for narrative paragraphs and headings.
 
 **The No-Eyebrow Rule.** Never stack decorative uppercase category kickers above `<h1>`, `<h2>`, or `<h3>` headings; place freshness metadata (such as the update date pill) below the page title.
 

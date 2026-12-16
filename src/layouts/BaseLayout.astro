@@ -1,6 +1,7 @@
 ---
 import { SITE_CONFIG } from "../config/site";
 import {
+  LOCALES,
   LOCALE_META,
   SUPPORTED_LOCALES,
   getAlternateLinks,
@@ -210,7 +211,13 @@ const NAV_ITEMS = [
     <link rel="preload" as="font" type="font/woff2" href="/fonts/onest-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text-cyrillic.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text-latin.woff2" crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-cyrillic.woff2" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={locale === LOCALES.KK ? "/fonts/noto-sans-mono-kk.woff2" : "/fonts/jetbrains-mono-cyrillic.woff2"}
+      crossorigin
+    />
     {
       meta.needsCyrillicExtPreload && (
         <>
