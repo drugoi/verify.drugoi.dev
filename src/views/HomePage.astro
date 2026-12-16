@@ -1,0 +1,719 @@
+---
+import AddressChecker from "../components/AddressChecker.astro";
+import CisTabs from "../components/CisTabs.astro";
+import DonationBlock from "../components/DonationBlock.astro";
+import Icon from "../components/Icon.astro";
+import MethodCard from "../components/MethodCard.astro";
+import ScreenVisual from "../components/ScreenVisual.astro";
+import { SCREEN_VISUAL_IDS } from "../config/screenshots";
+import { SITE_CONFIG } from "../config/site";
+import { APPEAL_EMAIL_TEMPLATE } from "../data/verification";
+import { getLocaleBundle, localizePath, type Locale } from "../i18n";
+import { compareToneClass } from "../i18n/tone";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getLocaleBundle(locale);
+const methods = t.data.methods;
+const residencyFork = t.data.residencyFork;
+const rejectionCases = t.data.rejectionCases;
+const faqItems = t.data.faqItems;
+
+const highChanceCount = methods.filter((m) => m.reliability === "high").length;
+const onlineCount = methods.filter((m) => m.channel === "online" || m.channel === "hybrid").length;
+const branchCount = methods.filter((m) => m.channel === "branch" || m.channel === "hybrid").length;
+
+const rejectionsHref = localizePath("/rejections/", locale);
+const cisHref = localizePath("/cis/", locale);
+const dunsHref = localizePath("/duns/", locale);
+const faqHref = localizePath("/faq/", locale);
+---
+
+<BaseLayout locale={locale} ogType="website" title={t.site.title} description={t.site.description}>
+  <div class="mx-auto max-w-[880px] px-4 pt-10 pb-8 sm:px-6 sm:pt-14">
+    <section id="overview" aria-labelledby="page-title">
+      <h1 id="page-title" class="type-display max-w-[22ch] text-[var(--ink)]">
+        {t.home.h1}
+      </h1>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--ink-secondary)]">
+        <span class="inline-flex items-center rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-hover)]">
+          {t.home.updatedPrefix} <time datetime={SITE_CONFIG.updatedIso} class="ml-1">{t.site.updatedDateLabel}</time>
+        </span>
+        <span class="sm:border-l sm:border-[var(--border)] sm:pl-3">
+          <a
+            href={SITE_CONFIG.author.siteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-[var(--ink)] underline decoration-[var(--border-strong)] hover:text-[var(--accent)]"
+          >
+            {SITE_CONFIG.author.name} ({SITE_CONFIG.author.handle})
+          </a>
+        </span>
+      </div>
+
+      <p class="mt-5 max-w-[65ch] text-base leading-[1.7] text-[var(--ink-secondary)]">
+        {t.home.lead}
+      </p>
+
+      <nav aria-label={t.home.quickNavAriaLabel} class="mt-7 grid gap-3 sm:grid-cols-2">
+        <a
+          href="#methods-list"
+          class="group flex flex-col justify-between rounded-xl border border-[var(--accent)] bg-[var(--surface)] p-4 transition-colors hover:bg-[var(--accent-soft)]/40"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold text-[var(--ink)]">
+              {t.home.quickCards.methodsTitle}
+            </span>
+            <Icon
+              name="arrow-right"
+              class="h-4 w-4 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-0.5"
+            />
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            {t.home.quickCards.methodsBody}
+          </p>
+        </a>
+
+        <a
+          href="#checker"
+          class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface)]"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold text-[var(--ink)]">
+              {t.home.quickCards.checkerTitle}
+            </span>
+            <Icon
+              name="arrow-right"
+              class="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+            />
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            {t.home.quickCards.checkerBody}
+          </p>
+        </a>
+
+        <a
+          href="#rejections"
+          class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface)]"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold text-[var(--ink)]">
+              {t.home.quickCards.rejectionsTitle}
+            </span>
+            <Icon
+              name="arrow-right"
+              class="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+            />
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            {t.home.quickCards.rejectionsBody}
+          </p>
+        </a>
+
+        <a
+          href="#cis"
+          class="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 transition-colors hover:border-[var(--accent)] hover:bg-[var(--surface)]"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-display text-sm font-bold text-[var(--ink)]">
+              {t.home.quickCards.cisTitle}
+            </span>
+            <Icon
+              name="arrow-right"
+              class="h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+            />
+          </div>
+          <p class="mt-1.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+            {t.home.quickCards.cisBody}
+          </p>
+        </a>
+      </nav>
+
+      <div class="mt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="font-display text-base font-bold text-[var(--ink)]">
+            {t.home.compare.heading}
+          </h2>
+          <span class="text-xs text-[var(--ink-muted)]">
+            {t.home.compare.hint}
+          </span>
+        </div>
+
+        <ul class="mt-3 divide-y divide-[var(--border)] border-y border-[var(--border)] sm:hidden">
+          {
+            methods.map((method) => (
+              <li class="py-3.5">
+                <a
+                  href={`#${method.id}`}
+                  data-open-method={method.id}
+                  class="block text-sm font-medium leading-snug text-[var(--ink)] hover:text-[var(--accent)]"
+                >
+                  {method.title}
+                </a>
+                <div class="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                  <span
+                    class:list={[
+                      "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+                      method.reliability === "high"
+                        ? "border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]"
+                        : method.reliability === "medium"
+                          ? "border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]"
+                          : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink-secondary)]",
+                    ]}
+                  >
+                    {method.reliabilityLabel}
+                  </span>
+                  <span class="font-mono text-xs font-medium text-[var(--ink)] tabular">
+                    {method.costLabel}
+                  </span>
+                  <span class="text-xs text-[var(--ink-muted)]">{method.channelLabel}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-3 hidden overflow-x-auto border-y border-[var(--border)] sm:block">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-muted)]">
+                <th class="py-2.5 pr-4 pl-2 font-medium">{t.home.compare.colMethod}</th>
+                <th class="px-3 py-2.5 font-medium">{t.home.compare.colFormat}</th>
+                <th class="px-3 py-2.5 font-medium">{t.home.compare.colPrice}</th>
+                <th class="py-2.5 pr-2 pl-3 text-right font-medium">{t.home.compare.colChance}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              {
+                methods.map((method) => (
+                  <tr class="transition-colors hover:bg-[var(--surface-subtle)]">
+                    <td class="py-3 pr-4 pl-2 font-medium text-[var(--ink)]">
+                      <a
+                        href={`#${method.id}`}
+                        data-open-method={method.id}
+                        class="text-[var(--ink)] transition-colors hover:text-[var(--accent)] hover:underline"
+                      >
+                        {method.title}
+                      </a>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-3 text-xs text-[var(--ink-secondary)]">
+                      {method.channelLabel}
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-3 font-mono text-xs text-[var(--ink)] tabular">
+                      {method.costLabel}
+                    </td>
+                    <td class="whitespace-nowrap py-3 pr-2 pl-3 text-right">
+                      <span
+                        class:list={[
+                          "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+                          method.reliability === "high"
+                            ? "border-[var(--success-border)] bg-[var(--success-soft)] text-[var(--success)]"
+                            : method.reliability === "medium"
+                              ? "border-[var(--warning-border)] bg-[var(--warning-soft)] text-[var(--warning)]"
+                              : "border-[var(--border)] bg-[var(--surface-muted)] text-[var(--ink-secondary)]",
+                        ]}
+                      >
+                        {method.reliabilityLabel}
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-16 space-y-16 sm:mt-20 sm:space-y-20">
+      <section id="methods-list" aria-labelledby="methods-heading" class="scroll-mt-24">
+        <h2 id="methods-heading" class="type-headline text-[var(--ink)]">
+          {t.home.methodsSection.heading}
+        </h2>
+        <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+          {t.home.methodsSection.lead}
+        </p>
+
+        <div id="residency-fork" class="mt-6 grid scroll-mt-24 gap-4 sm:grid-cols-2">
+          {
+            residencyFork.map((group) => (
+              <div class="doc-card flex flex-col p-5">
+                <div>
+                  <h3 class="font-display text-base font-bold text-[var(--ink)]">
+                    {group.title}
+                  </h3>
+                  <p class="mt-1 text-xs text-[var(--ink-muted)]">{group.subtitle}</p>
+                </div>
+
+                <div class="mt-4 border-t border-[var(--border)] pt-3.5">
+                  <div class="text-xs font-semibold text-[var(--success)]">{t.home.methodsSection.worksLabel}</div>
+                  <ul class="mt-2 space-y-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {group.works.map((item) => (
+                      <li class="flex items-start gap-2">
+                        <Icon
+                          name="check"
+                          class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--success)]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="mt-4 border-t border-[var(--border)] pt-3.5">
+                  <div class="text-xs font-semibold text-[var(--danger)]">{t.home.methodsSection.doesNotWorkLabel}</div>
+                  <ul class="mt-2 space-y-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                    {group.doesNotWork.map((item) => (
+                      <li class="flex items-start gap-2">
+                        <Icon
+                          name="x"
+                          class="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--danger)]"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div
+          role="note"
+          class="mt-5 rounded-xl border border-[var(--danger-border)] bg-[var(--danger-soft)] px-4 py-3 text-sm leading-relaxed text-[var(--ink)]"
+        >
+          <strong class="font-semibold text-[var(--danger)]">{t.home.methodsSection.warningTitle}</strong>{" "}
+          {t.home.methodsSection.warningBody}
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label={t.home.methodsSection.filterAriaLabel}>
+            <button
+              type="button"
+              data-filter-btn="all"
+              aria-pressed="true"
+              class="cursor-pointer rounded-lg border border-[var(--accent)] bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-white transition-colors"
+            >
+              {t.home.methodsSection.filterAll} ({methods.length})
+            </button>
+            <button
+              type="button"
+              data-filter-btn="high"
+              aria-pressed="false"
+              class="cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+            >
+              {t.home.methodsSection.filterHigh} ({highChanceCount})
+            </button>
+            <button
+              type="button"
+              data-filter-btn="online"
+              aria-pressed="false"
+              class="cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+            >
+              {t.home.methodsSection.filterOnline} ({onlineCount})
+            </button>
+            <button
+              type="button"
+              data-filter-btn="branch"
+              aria-pressed="false"
+              class="cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+            >
+              {t.home.methodsSection.filterBranch} ({branchCount})
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="toggle-all-methods"
+            data-expanded="false"
+            data-expand-label={t.home.methodsSection.expandAll}
+            data-collapse-label={t.home.methodsSection.collapseAll}
+            class="cursor-pointer text-xs font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)] hover:underline"
+          >
+            {t.home.methodsSection.expandAll}
+          </button>
+        </div>
+
+        <div class="mt-5 space-y-3" id="methods-container">
+          {
+            methods.map((method, idx) => (
+              <MethodCard locale={locale} method={method} index={idx} defaultOpen={idx === 0} />
+            ))
+          }
+        </div>
+      </section>
+
+      <section id="checker" aria-labelledby="checker-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
+        <h2 id="checker-heading" class="type-headline text-[var(--ink)]">
+          {t.home.checkerSection.heading}
+        </h2>
+        <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+          {t.home.checkerSection.lead}
+        </p>
+
+        <div class="mt-6">
+          <AddressChecker locale={locale} />
+        </div>
+      </section>
+
+      <section id="rejections" aria-labelledby="rejections-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="rejections-heading" class="type-headline text-[var(--ink)]">
+            {t.home.rejectionsSection.heading}
+          </h2>
+          <a
+            href={rejectionsHref}
+            class="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+          >
+            <span>{t.home.rejectionsSection.moreLink}</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+          {t.home.rejectionsSection.lead}
+        </p>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          {
+            rejectionCases.map((item) => (
+              <article class="doc-card flex flex-col p-5">
+                <h3 class="font-display text-base font-bold text-[var(--ink)]">
+                  {item.symptom}
+                </h3>
+                <div class="mt-1.5">
+                  <span class="inline-block rounded bg-[var(--danger-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[var(--danger)]">
+                    {item.codeLabel}
+                  </span>
+                </div>
+                <p class="mt-2.5 text-[13.5px] leading-relaxed text-[var(--ink-secondary)]">
+                  <strong class="text-[var(--ink)]">{t.home.rejectionsSection.causeLabel}</strong> {item.realCause}
+                </p>
+                <ol class="mt-3.5 space-y-2 border-t border-[var(--border)] pt-3.5 text-[13.5px] leading-relaxed text-[var(--ink)]">
+                  {
+                    item.fixSteps.map((step, sIdx) => (
+                      <li class="flex items-start gap-2">
+                        <span class="font-mono text-xs font-semibold text-[var(--accent)] tabular">
+                          {sIdx + 1}.
+                        </span>
+                        <span>{step}</span>
+                      </li>
+                    ))
+                  }
+                </ol>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="doc-card-subtle mt-6 p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-base font-bold text-[var(--ink)]">
+                {t.home.rejectionsSection.appealHeading}
+              </h3>
+              <p class="mt-1 text-xs text-[var(--ink-secondary)]">
+                {t.home.rejectionsSection.appealLeadPrefix}
+                <strong>{t.home.rejectionsSection.appealLeadHighlight}</strong>
+                {t.home.rejectionsSection.appealLeadSuffix}
+              </p>
+            </div>
+            <button
+              type="button"
+              id="copy-appeal-btn"
+              class="btn-secondary px-3 py-1.5 text-xs"
+              data-copy-label={t.home.rejectionsSection.copyTemplateLabel}
+              data-copied-label={t.home.rejectionsSection.copiedLabel}
+              data-copy-fallback-label={t.home.rejectionsSection.copyFallbackLabel}
+            >
+              {t.home.rejectionsSection.copyTemplateLabel}
+            </button>
+          </div>
+          <pre
+            id="appeal-template-text"
+            class="mt-4 overflow-x-auto rounded-lg bg-[var(--surface)] p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-[var(--ink)]"
+          >{APPEAL_EMAIL_TEMPLATE}</pre>
+        </div>
+      </section>
+
+      <section id="cis" aria-labelledby="cis-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="cis-heading" class="type-headline text-[var(--ink)]">
+            {t.home.cisSection.heading}
+          </h2>
+          <a
+            href={cisHref}
+            class="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+          >
+            <span>{t.home.cisSection.moreLink}</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+          {t.home.cisSection.lead}
+        </p>
+
+        <div class="mt-6">
+          <CisTabs locale={locale} />
+        </div>
+      </section>
+
+      <section id="organizations" aria-labelledby="org-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="org-heading" class="type-headline text-[var(--ink)]">
+            {t.home.orgSection.heading}
+          </h2>
+          <a
+            href={dunsHref}
+            class="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+          >
+            <span>{t.home.orgSection.moreLink}</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+        <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+          {t.home.orgSection.lead}
+        </p>
+
+        <div class="mt-6 overflow-x-auto border-y border-[var(--border)]">
+          <table class="w-full border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-muted)]">
+                <th class="py-2.5 pr-4 pl-2 font-medium">{t.home.orgSection.colCriterion}</th>
+                <th class="px-3 py-2.5 font-medium">{t.home.orgSection.colPersonal}</th>
+                <th class="py-2.5 pr-2 pl-3 font-medium">{t.home.orgSection.colOrganization}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] text-xs sm:text-sm">
+              {
+                t.home.orgSection.rows.map((row) => (
+                  <tr>
+                    <td class="py-3 pr-4 pl-2 font-medium text-[var(--ink)]">{row.criterion}</td>
+                    <td class={`px-3 py-3 ${compareToneClass(row.personalTone)}`}>{row.personal}</td>
+                    <td class={`py-3 pr-2 pl-3 ${compareToneClass(row.organizationTone)}`}>{row.organization}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+          <div>
+            <h3 class="font-display text-base font-bold text-[var(--ink)]">
+              {t.home.orgSection.stepsHeading}
+            </h3>
+            <ol class="mt-3.5 space-y-3 text-sm leading-[1.65] text-[var(--ink)]">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-[11px] font-semibold text-[var(--accent-hover)]">1</span>
+                <span>
+                  {t.home.orgSection.step1Prefix}
+                  <code class="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-xs">dnb.com/duns/get-a-duns.html</code>
+                  {t.home.orgSection.step1Suffix}
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-[11px] font-semibold text-[var(--accent-hover)]">2</span>
+                <span>
+                  {t.home.orgSection.step2Prefix}
+                  <strong>{t.home.orgSection.step2Highlight}</strong>
+                  {t.home.orgSection.step2Suffix}
+                </span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-[11px] font-semibold text-[var(--accent-hover)]">3</span>
+                <span>{t.home.orgSection.step3}</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-soft)] font-mono text-[11px] font-semibold text-[var(--accent-hover)]">4</span>
+                <span>{t.home.orgSection.step4}</span>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <ScreenVisual locale={locale} visualId={SCREEN_VISUAL_IDS.ORG_DUNS_FLOW} />
+          </div>
+        </div>
+      </section>
+
+      <section id="android-2026" aria-labelledby="android-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
+        <h2 id="android-heading" class="type-headline text-[var(--ink)]">
+          {t.home.androidSection.heading}
+        </h2>
+        <p class="mt-2.5 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+          {t.home.androidSection.lead}
+        </p>
+
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          {
+            t.home.androidSection.cards.map((card) => (
+              <div class="doc-card-subtle p-5">
+                <h3 class="font-display text-base font-bold text-[var(--ink)]">
+                  {card.title}
+                </h3>
+                <div class="mt-1 font-mono text-xs font-semibold text-[var(--accent-hover)]">{card.date}</div>
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                  {card.body}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      {
+        SITE_CONFIG.monetization.enabled && (
+          <section id="support" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
+            <DonationBlock locale={locale} />
+          </section>
+        )
+      }
+
+      <section id="sources" aria-labelledby="sources-heading" class="scroll-mt-24 border-t border-[var(--border)] pt-14">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="sources-heading" class="type-headline text-[var(--ink)]">
+            {t.home.faqSection.heading}
+          </h2>
+          <a
+            href={faqHref}
+            class="inline-flex items-center gap-1 text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline"
+          >
+            <span>{t.home.faqSection.moreLink}</span>
+            <Icon name="arrow-right" class="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <div class="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          {
+            faqItems.map((item) => (
+              <details class="method-drawer group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[15px] font-bold text-[var(--ink)] hover:text-[var(--accent)]">
+                  <span>{item.question}</span>
+                  <Icon
+                    name="chevron-down"
+                    class="drawer-chevron h-4 w-4 shrink-0 text-[var(--ink-muted)] transition-transform duration-150"
+                  />
+                </summary>
+                <p class="mt-3 max-w-[65ch] text-sm leading-[1.7] text-[var(--ink-secondary)]">
+                  {item.answer}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter-btn]"));
+  const methodCards = Array.from(document.querySelectorAll<HTMLDetailsElement>("[data-method-card]"));
+  const toggleAllBtn = document.getElementById("toggle-all-methods") as HTMLButtonElement | null;
+
+  function applyFilter(filterKey: string): void {
+    for (const btn of filterButtons) {
+      const isActive = btn.dataset.filterBtn === filterKey;
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      btn.classList.toggle("border-[var(--accent)]", isActive);
+      btn.classList.toggle("bg-[var(--accent)]", isActive);
+      btn.classList.toggle("text-white", isActive);
+      btn.classList.toggle("border-[var(--border)]", !isActive);
+      btn.classList.toggle("bg-[var(--surface)]", !isActive);
+      btn.classList.toggle("text-[var(--ink-secondary)]", !isActive);
+    }
+
+    let openedFirst = false;
+    for (const card of methodCards) {
+      const tokens = (card.dataset.filters ?? "").split(/\s+/);
+      const matches = filterKey === "all" || tokens.includes(filterKey);
+      card.hidden = !matches;
+      if (matches && !openedFirst) {
+        card.open = true;
+        openedFirst = true;
+      }
+    }
+  }
+
+  for (const btn of filterButtons) {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.filterBtn;
+      if (key) applyFilter(key);
+    });
+  }
+
+  toggleAllBtn?.addEventListener("click", () => {
+    const isExpanded = toggleAllBtn.dataset.expanded === "true";
+    const nextExpanded = !isExpanded;
+    toggleAllBtn.dataset.expanded = String(nextExpanded);
+    toggleAllBtn.textContent = nextExpanded
+      ? (toggleAllBtn.dataset.collapseLabel ?? "")
+      : (toggleAllBtn.dataset.expandLabel ?? "");
+    for (const card of methodCards) {
+      if (!card.hidden) {
+        card.open = nextExpanded;
+      }
+    }
+  });
+
+  const openLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-open-method]"));
+  for (const link of openLinks) {
+    link.addEventListener("click", () => {
+      const targetId = link.dataset.openMethod;
+      if (!targetId) return;
+      applyFilter("all");
+      for (const card of methodCards) {
+        card.open = card.id === targetId;
+        card.classList.remove("method-jump-highlight");
+      }
+      const targetCard = document.getElementById(targetId) as HTMLDetailsElement | null;
+      if (targetCard) {
+        void targetCard.offsetWidth;
+        targetCard.classList.add("method-jump-highlight");
+      }
+    });
+  }
+
+  const copyButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-copy-text]"));
+  for (const btn of copyButtons) {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copyText ?? "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = btn.textContent ?? "";
+        btn.textContent = btn.dataset.copiedLabel ?? original;
+        window.setTimeout(() => {
+          btn.textContent = original;
+        }, 1600);
+      } catch {
+        btn.textContent = btn.dataset.copyFallbackLabel ?? btn.textContent;
+      }
+    });
+  }
+
+  const appealCopyBtn = document.getElementById("copy-appeal-btn") as HTMLButtonElement | null;
+  const appealTemplateEl = document.getElementById("appeal-template-text");
+  let appealTimer: number | undefined;
+
+  appealCopyBtn?.addEventListener("click", async () => {
+    const text = appealTemplateEl?.textContent?.trim() ?? "";
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      appealCopyBtn.textContent = appealCopyBtn.dataset.copiedLabel ?? appealCopyBtn.textContent;
+      window.clearTimeout(appealTimer);
+      appealTimer = window.setTimeout(() => {
+        appealCopyBtn.textContent = appealCopyBtn.dataset.copyLabel ?? appealCopyBtn.textContent;
+      }, 1800);
+    } catch {
+      appealCopyBtn.textContent = appealCopyBtn.dataset.copyFallbackLabel ?? appealCopyBtn.textContent;
+    }
+  });
+</script>

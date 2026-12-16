@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
-import { buildLlmsTxt } from "../config/routes";
+import { DEFAULT_LOCALE, buildLlmsTxt } from "../i18n";
 
 export const GET: APIRoute = () =>
-  new Response(buildLlmsTxt(), {
+  new Response(buildLlmsTxt(DEFAULT_LOCALE), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
     },

@@ -1,28 +1,5 @@
 ---
-import Icon from "../components/Icon.astro";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import NotFoundPage from "../views/NotFoundPage.astro";
 ---
 
-<BaseLayout
-  title="404 — Страница не найдена"
-  description="Запрошенная страница не найдена. Все инструкции по верификации Google Play собраны на главной verify.drugoi.dev."
-  ogType="website"
-  noindex={true}
->
-  <section class="mx-auto max-w-xl px-4 py-20 sm:px-6">
-    <div class="doc-card p-8">
-      <h1 class="font-display text-3xl font-bold text-[var(--ink)]">
-        404 — Страница не найдена
-      </h1>
-      <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">
-        Ссылка устарела или в адресе опечатка. Все инструкции по верификации Google Play собраны на главной.
-      </p>
-      <div class="mt-6">
-        <a href="/" class="btn-primary">
-          <span>Открыть главную страницу</span>
-          <Icon name="arrow-right" class="h-4 w-4" />
-        </a>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<NotFoundPage />

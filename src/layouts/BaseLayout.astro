@@ -1,10 +1,20 @@
 ---
-import { SITE_ROUTES } from "../config/routes";
 import { SITE_CONFIG } from "../config/site";
-import { FAQ_ITEMS } from "../data/verification";
+import {
+  LOCALE_META,
+  SUPPORTED_LOCALES,
+  getAlternateLinks,
+  getLocaleBundle,
+  getLocaleFromPathname,
+  getLocalizedRoutes,
+  localizePath,
+  stripLocalePrefix,
+  type Locale,
+} from "../i18n";
 import "../styles/global.css";
 
 interface Props {
+  readonly locale?: Locale;
   readonly title?: string;
   readonly description?: string;
   readonly ogType?: "website" | "article";
@@ -16,8 +26,7 @@ interface Props {
 }
 
 const {
-  title = SITE_CONFIG.title,
-  description = SITE_CONFIG.description,
+  locale = getLocaleFromPathname(Astro.url.pathname),
   ogType = "article",
   publishedIso = SITE_CONFIG.publishedIso,
   modifiedIso = SITE_CONFIG.updatedIso,
@@ -26,13 +35,29 @@ const {
   noindex = false,
 } = Astro.props;
 
+const t = getLocaleBundle(locale);
+const meta = LOCALE_META[locale];
+const localizedRoutes = getLocalizedRoutes(locale);
+
+const title = Astro.props.title ?? t.site.title;
+const description = Astro.props.description ?? t.site.description;
+
 const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.url).toString();
 const ogImageUrl = new URL(SITE_CONFIG.ogImage.path, SITE_CONFIG.url).toString();
-const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "/index.html";
-const hashPrefix = isHome ? "#" : "/#";
+const canonicalBasePath = noindex ? "/" : stripLocalePrefix(Astro.url.pathname);
+const homeHref = localizePath("/", locale);
+const isHome = canonicalBasePath === "/" && !noindex;
+const hashPrefix = isHome ? "#" : `${homeHref}#`;
+const rssHref = localizePath("/rss.xml", locale);
+const alternateLinks = noindex ? [] : getAlternateLinks(Astro.url.pathname, SITE_CONFIG.url);
+const alternateOgLocales = SUPPORTED_LOCALES.filter((loc) => loc !== locale).map(
+  (loc) => LOCALE_META[loc].ogLocale,
+);
 const cfBeaconConfig = SITE_CONFIG.analytics.cloudflareBeaconToken
   ? JSON.stringify({ token: SITE_CONFIG.analytics.cloudflareBeaconToken })
   : null;
+
+const homeAbsoluteUrl = new URL(homeHref, SITE_CONFIG.url).toString();
 
 const authorNode = {
   "@type": "Person",
@@ -44,11 +69,11 @@ const authorNode = {
 
 const websiteNode = {
   "@type": "WebSite",
-  "@id": `${SITE_CONFIG.url}/#website`,
+  "@id": `${homeAbsoluteUrl}#website`,
   name: SITE_CONFIG.domain,
-  url: `${SITE_CONFIG.url}/`,
-  inLanguage: "ru",
-  description: SITE_CONFIG.description,
+  url: homeAbsoluteUrl,
+  inLanguage: meta.htmlLang,
+  description: t.site.description,
   publisher: { "@id": `${SITE_CONFIG.url}/#author` },
 };
 
@@ -60,7 +85,7 @@ const articleNode = {
   image: ogImageUrl,
   url: canonicalUrl,
   mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
-  inLanguage: "ru",
+  inLanguage: meta.htmlLang,
   datePublished: `${publishedIso}T00:00:00Z`,
   dateModified: `${modifiedIso}T00:00:00Z`,
   author: { "@id": `${SITE_CONFIG.url}/#author` },
@@ -78,8 +103,8 @@ if (breadcrumbLabel) {
       {
         "@type": "ListItem",
         position: 1,
-        name: "Казахстан — главный справочник",
-        item: `${SITE_CONFIG.url}/`,
+        name: t.layout.breadcrumbHomeSchemaName,
+        item: homeAbsoluteUrl,
       },
       {
         "@type": "ListItem",
@@ -94,7 +119,7 @@ if (breadcrumbLabel) {
 if (includeFaqSchema) {
   jsonLdGraph.push({
     "@type": "FAQPage",
-    mainEntity: FAQ_ITEMS.map((item) => ({
+    mainEntity: t.data.faqItems.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {
@@ -110,18 +135,21 @@ const structuredData = {
   "@graph": jsonLdGraph,
 };
 
+const faqHref = localizePath("/faq/", locale);
+const changelogHref = localizePath("/changelog/", locale);
+
 const NAV_ITEMS = [
-  { href: `${hashPrefix}methods-list`, label: "Казахстан" },
-  { href: `${hashPrefix}checker`, label: "Сверка адреса" },
-  { href: `${hashPrefix}rejections`, label: "Отказы" },
-  { href: `${hashPrefix}cis`, label: "СНГ" },
-  { href: `${hashPrefix}organizations`, label: "ТОО и D-U-N-S" },
-  { href: "/faq/", label: "FAQ" },
+  { id: "methods", href: `${hashPrefix}methods-list`, label: t.layout.nav.methods },
+  { id: "checker", href: `${hashPrefix}checker`, label: t.layout.nav.checker },
+  { id: "rejections", href: `${hashPrefix}rejections`, label: t.layout.nav.rejections },
+  { id: "cis", href: `${hashPrefix}cis`, label: t.layout.nav.cis },
+  { id: "organizations", href: `${hashPrefix}organizations`, label: t.layout.nav.organizations },
+  { id: "faq", href: faqHref, label: t.layout.nav.faq },
 ] as const;
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang={meta.htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -134,12 +162,17 @@ const NAV_ITEMS = [
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="author" content={`${SITE_CONFIG.author.name} (${SITE_CONFIG.author.handle})`} />
     {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {
+      alternateLinks.map((alt) => (
+        <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+      ))
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="verify.drugoi.dev — Обновления справочника"
-      href="/rss.xml"
+      title={t.site.rssTitle}
+      href={rssHref}
     />
 
     <meta property="og:site_name" content={SITE_CONFIG.domain} />
@@ -151,8 +184,13 @@ const NAV_ITEMS = [
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content={String(SITE_CONFIG.ogImage.width)} />
     <meta property="og:image:height" content={String(SITE_CONFIG.ogImage.height)} />
-    <meta property="og:image:alt" content={SITE_CONFIG.ogImage.alt} />
-    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image:alt" content={t.site.ogImageAlt} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      alternateOgLocales.map((altLocale) => (
+        <meta property="og:locale:alternate" content={altLocale} />
+      ))
+    }
     {
       !noindex && ogType === "article" && (
         <>
@@ -166,13 +204,21 @@ const NAV_ITEMS = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content={SITE_CONFIG.ogImage.alt} />
+    <meta name="twitter:image:alt" content={t.site.ogImageAlt} />
 
     <link rel="preload" as="font" type="font/woff2" href="/fonts/onest-cyrillic.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/onest-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text-cyrillic.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text-latin.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-cyrillic.woff2" crossorigin />
+    {
+      meta.needsCyrillicExtPreload && (
+        <>
+          <link rel="preload" as="font" type="font/woff2" href="/fonts/onest-cyrillic-ext.woff2" crossorigin />
+          <link rel="preload" as="font" type="font/woff2" href="/fonts/golos-text-cyrillic-ext.woff2" crossorigin />
+        </>
+      )
+    }
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     {
@@ -188,15 +234,17 @@ const NAV_ITEMS = [
   <body class="flex min-h-screen flex-col bg-[var(--surface)] text-[var(--ink)] antialiased">
     <a
       href="#main-content"
+      data-i18n-skip
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:border focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--ink)]"
     >
-      Перейти к содержанию
+      {t.layout.skipToContent}
     </a>
 
     <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-sm">
       <div class="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a
-          href="/"
+          href={homeHref}
+          data-i18n-home
           class="flex items-center gap-2.5 whitespace-nowrap text-[var(--ink)] no-underline"
         >
           <span
@@ -212,13 +260,18 @@ const NAV_ITEMS = [
           </span>
         </a>
 
-        <nav aria-label="Основная навигация" class="hidden items-center gap-6 md:flex">
+        <nav
+          aria-label={t.layout.mainNavAriaLabel}
+          data-i18n-main-nav
+          class="hidden items-center gap-6 md:flex"
+        >
           {
             NAV_ITEMS.map((item) => {
               const isCurrentRoute = !item.href.includes("#") && Astro.url.pathname === item.href;
               return (
                 <a
                   href={item.href}
+                  data-nav={item.id}
                   aria-current={isCurrentRoute ? "page" : undefined}
                   class:list={[
                     "whitespace-nowrap text-sm transition-colors hover:text-[var(--ink)]",
@@ -234,23 +287,61 @@ const NAV_ITEMS = [
           }
         </nav>
 
-        {
-          SITE_CONFIG.monetization.enabled && (
-            <div class="flex shrink-0 items-center gap-2.5">
+        <div class="flex shrink-0 items-center gap-2.5">
+          <div
+            role="group"
+            aria-label={t.layout.languageSwitcherAriaLabel}
+            data-i18n-lang
+            class="inline-flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5 text-xs"
+          >
+            {
+              SUPPORTED_LOCALES.map((loc) => {
+                const locMeta = LOCALE_META[loc];
+                const isActive = loc === locale;
+                const switchHref = localizePath(canonicalBasePath, loc);
+                return isActive ? (
+                  <span
+                    aria-current="true"
+                    lang={locMeta.htmlLang}
+                    data-lang={loc}
+                    class="rounded-md bg-[var(--surface)] px-2 py-1 font-semibold text-[var(--ink)] shadow-2xs"
+                  >
+                    {locMeta.shortLabel}
+                  </span>
+                ) : (
+                  <a
+                    href={switchHref}
+                    hreflang={locMeta.htmlLang}
+                    lang={locMeta.htmlLang}
+                    data-lang={loc}
+                    title={locMeta.nativeName}
+                    class="rounded-md px-2 py-1 font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
+                  >
+                    {locMeta.shortLabel}
+                  </a>
+                );
+              })
+            }
+          </div>
+
+          {
+            SITE_CONFIG.monetization.enabled && (
               <a
                 href={`${hashPrefix}support`}
+                data-i18n-support
                 class="btn-primary px-3.5 py-2 text-xs sm:text-sm"
               >
-                Поддержать
+                {t.layout.supportButtonLabel}
               </a>
-            </div>
-          )
-        }
+            )
+          }
+        </div>
       </div>
 
       <div class="relative border-t border-[var(--border)] bg-[var(--surface-subtle)] md:hidden">
         <nav
-          aria-label="Разделы справочника (мобильная навигация)"
+          aria-label={t.layout.mobileNavAriaLabel}
+          data-i18n-mobile-nav
           class="flex items-center gap-1 overflow-x-auto px-3 py-2 pr-10"
         >
           {
@@ -259,6 +350,7 @@ const NAV_ITEMS = [
               return (
                 <a
                   href={item.href}
+                  data-nav={item.id}
                   aria-current={isCurrentRoute ? "page" : undefined}
                   class:list={[
                     "whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
@@ -291,8 +383,8 @@ const NAV_ITEMS = [
             <div class="font-display text-sm font-bold text-[var(--ink)]">
               {SITE_CONFIG.domain}
             </div>
-            <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Справочник для Android-разработчиков ({SITE_CONFIG.author.name}, {SITE_CONFIG.author.handle}). Не связан с Google LLC и банками. Используйте только подлинные документы.
+            <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]" data-i18n-footer-description>
+              {t.layout.footer.descriptionPrefix} ({SITE_CONFIG.author.name}, {SITE_CONFIG.author.handle}). {t.layout.footer.descriptionSuffix}
             </p>
           </div>
 
@@ -303,27 +395,41 @@ const NAV_ITEMS = [
             <a href={SITE_CONFIG.author.telegramUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--accent)]">
               Telegram
             </a>
-            <a href={SITE_CONFIG.author.newIssueUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-[var(--accent)]">
-              Предложить правку (GitHub)
+            <a
+              href={SITE_CONFIG.author.newIssueUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n-footer-suggest
+              class="transition-colors hover:text-[var(--accent)]"
+            >
+              {t.layout.footer.suggestEditLabel}
             </a>
-            <a href="/faq/" class="transition-colors hover:text-[var(--accent)]">
-              FAQ
+            <a href={faqHref} data-i18n-footer-faq class="transition-colors hover:text-[var(--accent)]">
+              {t.layout.footer.faqLabel}
             </a>
-            <a href="/changelog/" class="transition-colors hover:text-[var(--accent)]">
-              Обновления
+            <a
+              href={changelogHref}
+              data-i18n-footer-changelog
+              class="transition-colors hover:text-[var(--accent)]"
+            >
+              {t.layout.footer.changelogLabel}
             </a>
           </div>
         </div>
 
         <nav
-          aria-label="Тематические страницы справочника"
+          aria-label={t.layout.footer.pagesNavAriaLabel}
+          data-i18n-footer-pages
           class="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--border)] py-5 text-sm"
         >
-          <span class="font-medium text-[var(--ink-muted)]">Страницы:</span>
+          <span class="font-medium text-[var(--ink-muted)]" data-i18n-footer-pages-label>
+            {t.layout.footer.pagesLabel}
+          </span>
           {
-            SITE_ROUTES.map((route) => (
+            localizedRoutes.map((route) => (
               <a
                 href={route.path}
+                data-footer-route={route.id}
                 aria-current={Astro.url.pathname === route.path ? "page" : undefined}
                 class:list={[
                   "transition-colors hover:text-[var(--accent)]",
@@ -339,10 +445,11 @@ const NAV_ITEMS = [
         </nav>
 
         <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--ink-muted)]">
-          <span>
-            Обновлено: <time datetime={SITE_CONFIG.updatedIso}>{SITE_CONFIG.updatedDateLabel}</time>
+          <span data-i18n-footer-updated>
+            {t.layout.footer.updatedPrefix}{" "}
+            <time datetime={SITE_CONFIG.updatedIso}>{t.site.updatedDateLabel}</time>
           </span>
-          <span>Без рекламы · Сверка адреса работает локально в браузере</span>
+          <span data-i18n-footer-note>{t.layout.footer.note}</span>
         </div>
       </div>
     </footer>

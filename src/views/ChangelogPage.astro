@@ -1,0 +1,84 @@
+---
+import Icon from "../components/Icon.astro";
+import TopicPageShell from "../components/TopicPageShell.astro";
+import { SITE_CONFIG } from "../config/site";
+import { getLocaleBundle, getRouteMeta, localizePath, ROUTE_IDS, type Locale } from "../i18n";
+
+interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getLocaleBundle(locale);
+const page = t.pages.changelog;
+const routeMeta = getRouteMeta(locale, ROUTE_IDS.CHANGELOG);
+const homeHref = localizePath("/", locale);
+const faqHref = localizePath("/faq/", locale);
+const rssUrl = new URL(localizePath("/rss.xml", locale), SITE_CONFIG.url).toString();
+const llmsPath = localizePath("/llms.txt", locale);
+const llmsFullPath = localizePath("/llms-full.txt", locale);
+---
+
+<TopicPageShell
+  locale={locale}
+  title={routeMeta.title}
+  description={routeMeta.description}
+  breadcrumbLabel={page.breadcrumbLabel}
+  h1={page.h1}
+  lead={page.lead}
+>
+  <section class="space-y-4">
+    <h2 class="type-headline text-[var(--ink)]">
+      {page.latestHeading}
+    </h2>
+
+    {
+      t.data.changelogEntries.map((entry) => (
+        <article id={entry.id} class="doc-card p-5 sm:p-6">
+          <h3 class="font-display text-lg font-bold text-[var(--ink)]">
+            {entry.title}
+          </h3>
+          <div class="mt-2 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3 text-xs">
+            <time datetime={entry.dateIso} class="font-mono font-semibold text-[var(--accent-hover)]">
+              {entry.dateLabel} ({entry.dateIso})
+            </time>
+            <a
+              href={localizePath(entry.affectedPath, locale)}
+              class="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] hover:underline"
+            >
+              <span>{page.goToSection}</span>
+              <Icon name="arrow-right" class="h-3.5 w-3.5" />
+            </a>
+          </div>
+          <p class="mt-3 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+            {entry.summary}
+          </p>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="border-t border-[var(--border)] pt-8">
+    <h2 class="type-headline text-[var(--ink)]">
+      {page.subscribeHeading}
+    </h2>
+    <p class="mt-3 max-w-[65ch] text-[15px] leading-[1.7] text-[var(--ink-secondary)]">
+      {page.subscribePart1}
+      <code class="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">{rssUrl}</code>
+      {page.subscribePart2}
+      <code class="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">{llmsPath}</code>
+      {page.subscribeAnd}
+      <code class="rounded bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-xs text-[var(--ink)]">{llmsFullPath}</code>
+      {page.subscribeSuffix}
+    </p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href={homeHref} class="btn-primary">
+        <span>{page.ctaHome}</span>
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+      <a href={faqHref} class="btn-secondary">
+        <span>{page.ctaFaq}</span>
+      </a>
+    </div>
+  </section>
+</TopicPageShell>

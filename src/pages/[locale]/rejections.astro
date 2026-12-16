@@ -1,0 +1,12 @@
+---
+import { getLocaleFromParam, getNonDefaultLocaleStaticPaths } from "../../i18n";
+import RejectionsPage from "../../views/RejectionsPage.astro";
+
+export function getStaticPaths() {
+  return getNonDefaultLocaleStaticPaths();
+}
+
+const locale = getLocaleFromParam(Astro.params.locale);
+---
+
+<RejectionsPage locale={locale} />

@@ -1,0 +1,12 @@
+---
+import { getLocaleFromParam, getNonDefaultLocaleStaticPaths } from "../../i18n";
+import FaqPage from "../../views/FaqPage.astro";
+
+export function getStaticPaths() {
+  return getNonDefaultLocaleStaticPaths();
+}
+
+const locale = getLocaleFromParam(Astro.params.locale);
+---
+
+<FaqPage locale={locale} />
