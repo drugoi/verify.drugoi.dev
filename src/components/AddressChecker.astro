@@ -183,21 +183,17 @@ const messagesJson = JSON.stringify(checker.scriptMessages);
 
   const CYRILLIC_RE = /[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/;
   const LATIN_RE = /[A-Za-z]/;
+  const ADDRESS_STOP_WORDS =
+    /(?<![\p{L}\p{N}_])(ул|улица|пр|проспект|кв|квартира|дом|д|г|город|мкр|микрорайон|көше|көш|даңғыл|даңғылы|пәтер|пәт|үй|қала|қ|шағын аудан|шағынаудан|мөлтек|st|str|street|ave|avenue|apt|apartment|flat|bldg|kz|kazakhstan|казахстан|қазақстан|республика)(?![\p{L}\p{N}_])/gu;
 
   function fillTemplate(template: string, values: Record<string, string | number>): string {
     return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
   }
 
-  function tokenize(raw: string): string[] {
-    return raw
-      .toLowerCase()
-      .replace(/[.,;:/\\()'"-]+/g, " ")
-      .replace(
-        /(?<![\p{L}\p{N}_])(ул|улица|пр|проспект|кв|квартира|дом|д|г|город|мкр|микрорайон|көше|көш|даңғыл|даңғылы|пәтер|пәт|үй|қала|қ|шағын аудан|шағынаудан|мөлтек|st|str|street|ave|avenue|apt|apartment|flat|bldg|kz|kazakhstan|казахстан|қазақстан|республика)(?![\p{L}\p{N}_])/gu,
-        " ",
-      )
-      .split(/\s+/)
-      .filter((token) => token.length > 0);
+  function tokenize(raw: string, kind: "name" | "address"): string[] {
+    const normalized = raw.toLowerCase().replace(/[.,;:/\\()'"-]+/g, " ");
+    const words = kind === "address" ? normalized.replace(ADDRESS_STOP_WORDS, " ") : normalized;
+    return words.split(/\s+/).filter((token) => token.length > 0);
   }
 
   function extractNumbers(raw: string): string[] {
@@ -243,8 +239,8 @@ const messagesJson = JSON.stringify(checker.scriptMessages);
     }
 
     if (pName && dName) {
-      const pNameTokens = new Set(tokenize(pName));
-      const dNameTokens = new Set(tokenize(dName));
+      const pNameTokens = new Set(tokenize(pName, "name"));
+      const dNameTokens = new Set(tokenize(dName, "name"));
       const missingNameParts = [...pNameTokens].filter((t) => !dNameTokens.has(t));
       const extraDocNameParts = [...dNameTokens].filter((t) => !pNameTokens.has(t));
 
@@ -277,8 +273,8 @@ const messagesJson = JSON.stringify(checker.scriptMessages);
         positives.push(messages.numbersMatchPositive);
       }
 
-      const pTokens = new Set(tokenize(pAddr));
-      const dTokens = new Set(tokenize(dAddr));
+      const pTokens = new Set(tokenize(pAddr, "address"));
+      const dTokens = new Set(tokenize(dAddr, "address"));
       const overlap = [...pTokens].filter((t) => dTokens.has(t)).length;
       const unionSize = new Set([...pTokens, ...dTokens]).size;
       const ratio = unionSize === 0 ? 0 : Math.round((overlap / unionSize) * 100);

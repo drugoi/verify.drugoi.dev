@@ -36,7 +36,7 @@ const notFoundPayload = JSON.stringify({
   body: kkPage.body,
   homeHref: kkHomeHref,
   backHome: kkPage.backHome,
-  otherHref: "/",
+  otherHref: localizePath("/", DEFAULT_LOCALE),
   otherLabel: kkPage.otherLocaleLabel,
   otherLang: LOCALE_META[DEFAULT_LOCALE].htmlLang,
   chrome: {
@@ -116,7 +116,7 @@ const notFoundPayload = JSON.stringify({
 </BaseLayout>
 
 <script>
-  import { LOCALES, LOCALE_META, localizePath, stripLocalePrefix } from "../i18n/config";
+  import { LOCALES, LOCALE_META } from "../i18n/config";
 
   interface NotFoundNavItem {
     readonly id: string;
@@ -181,16 +181,14 @@ const notFoundPayload = JSON.stringify({
     if (node) node.href = href;
   }
 
-  function applyLanguageSwitcher(pathname: string): void {
+  function applyLanguageSwitcher(otherHomeHref: string): void {
     const group = document.querySelector<HTMLElement>("[data-i18n-lang]");
     if (!group) return;
 
-    const canonicalPath = stripLocalePrefix(pathname);
     group.replaceChildren();
 
     for (const loc of [LOCALES.RU, LOCALES.KK] as const) {
       const locMeta = LOCALE_META[loc];
-      const switchHref = localizePath(canonicalPath, loc);
 
       if (loc === LOCALES.KK) {
         const active = document.createElement("span");
@@ -204,7 +202,7 @@ const notFoundPayload = JSON.stringify({
       }
 
       const link = document.createElement("a");
-      link.href = switchHref;
+      link.href = otherHomeHref;
       link.hreflang = locMeta.htmlLang;
       link.lang = locMeta.htmlLang;
       link.dataset.lang = loc;
@@ -264,7 +262,7 @@ const notFoundPayload = JSON.stringify({
 
     const langGroup = document.querySelector("[data-i18n-lang]");
     if (langGroup) langGroup.setAttribute("aria-label", copy.chrome.languageSwitcherAriaLabel);
-    applyLanguageSwitcher(path);
+    applyLanguageSwitcher(copy.otherHref);
 
     setText("[data-i18n-footer-description]", copy.chrome.footerDescription);
     const suggest = document.querySelector("[data-i18n-footer-suggest]");
