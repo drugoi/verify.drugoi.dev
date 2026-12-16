@@ -1,70 +1,85 @@
 ---
 import { SCREEN_VISUAL_IDS } from "../config/screenshots";
-import { PREFLIGHT_CHECKLIST } from "../data/verification";
+import { getLocaleBundle, getLocaleFromPathname, type Locale } from "../i18n";
 import ScreenVisual from "./ScreenVisual.astro";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPathname(Astro.url.pathname);
+const t = getLocaleBundle(locale);
+const checker = t.addressChecker;
+const checklist = t.data.preflightChecklist;
+const messagesJson = JSON.stringify(checker.scriptMessages);
 ---
 
-<div class="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start">
+<div
+  class="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-start"
+  data-checker-messages={messagesJson}
+>
   <div class="space-y-6">
     <div class="doc-card p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h3 class="font-display text-lg font-bold text-[var(--ink)]">
-          Сверка профиля и документа
+          {checker.title}
         </h3>
         <span class="rounded-full bg-[var(--surface-subtle)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)]">
-          Локально в браузере
+          {checker.localBadge}
         </span>
       </div>
 
       <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-        Вставьте имя и адрес из <strong class="text-[var(--ink)]">pay.google.com → Настройки</strong> и из выписки.
+        {checker.introPrefix}
+        <strong class="text-[var(--ink)]">{checker.introHighlight}</strong>
+        {checker.introSuffix}
       </p>
 
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
           <label for="profile-name" class="block text-xs font-medium text-[var(--ink)]">
-            Имя в Google Payments Profile
+            {checker.profileNameLabel}
           </label>
           <input
             id="profile-name"
             type="text"
-            placeholder="IVANOV IVAN"
+            placeholder={checker.profileNamePlaceholder}
             class="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none"
           />
         </div>
 
         <div>
           <label for="doc-name" class="block text-xs font-medium text-[var(--ink)]">
-            Имя в справке / счёте
+            {checker.docNameLabel}
           </label>
           <input
             id="doc-name"
             type="text"
-            placeholder="IVANOV IVAN"
+            placeholder={checker.docNamePlaceholder}
             class="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-xs text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none"
           />
         </div>
 
         <div>
           <label for="profile-address" class="block text-xs font-medium text-[var(--ink)]">
-            Адрес в Google Payments Profile
+            {checker.profileAddressLabel}
           </label>
           <textarea
             id="profile-address"
             rows="3"
-            placeholder="Abay ave 15, apt 42, Almaty, 050000, Kazakhstan"
+            placeholder={checker.profileAddressPlaceholder}
             class="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none"
           ></textarea>
         </div>
 
         <div>
           <label for="doc-address" class="block text-xs font-medium text-[var(--ink)]">
-            Адрес в справке (как написано в PDF / бумаге)
+            {checker.docAddressLabel}
           </label>
           <textarea
             id="doc-address"
             rows="3"
-            placeholder="Almaty, Abay ave, 15, apt. 42, 050000"
+            placeholder={checker.docAddressPlaceholder}
             class="mt-1.5 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-xs leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus-visible:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/25 focus-visible:outline-none"
           ></textarea>
         </div>
@@ -76,21 +91,21 @@ import ScreenVisual from "./ScreenVisual.astro";
           id="fill-sample-good"
           class="btn-secondary px-3 py-1.5 text-xs"
         >
-          Пример: совпадение
+          {checker.sampleGoodLabel}
         </button>
         <button
           type="button"
           id="fill-sample-bad"
           class="btn-secondary px-3 py-1.5 text-xs"
         >
-          Пример: расхождение
+          {checker.sampleBadLabel}
         </button>
         <button
           type="button"
           id="clear-checker"
           class="cursor-pointer rounded-lg px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
         >
-          Очистить
+          {checker.clearLabel}
         </button>
       </div>
 
@@ -99,33 +114,33 @@ import ScreenVisual from "./ScreenVisual.astro";
         aria-live="polite"
         class="mt-5 rounded-lg bg-[var(--surface-subtle)] p-4 text-sm text-[var(--ink-secondary)]"
       >
-        Вставьте данные в оба столбца или откройте один из примеров.
+        {checker.scriptMessages.emptyPrompt}
       </div>
     </div>
 
-    <ScreenVisual visualId={SCREEN_VISUAL_IDS.PAYMENTS_PROFILE_PENCIL} />
+    <ScreenVisual locale={locale} visualId={SCREEN_VISUAL_IDS.PAYMENTS_PROFILE_PENCIL} />
   </div>
 
   <div class="doc-card-subtle p-5 sm:p-6">
     <div class="flex items-start justify-between gap-3">
       <h3 class="min-w-0 font-display text-lg font-bold text-[var(--ink)]">
-        Чек-лист перед загрузкой
+        {checker.checklistTitle}
       </h3>
       <span
         id="checklist-progress"
         class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs font-semibold leading-none text-[var(--ink)] tabular"
       >
-        0&nbsp;/&nbsp;{PREFLIGHT_CHECKLIST.length}
+        0&nbsp;/&nbsp;{checklist.length}
       </span>
     </div>
 
     <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-      Отметьте все 6 пунктов до отправки, чтобы не потратить попытку зря.
+      {checker.checklistLead}
     </p>
 
     <ul class="mt-4 divide-y divide-[var(--border)] border-t border-[var(--border)]" id="preflight-list">
       {
-        PREFLIGHT_CHECKLIST.map((item) => (
+        checklist.map((item) => (
           <li>
             <label class="flex cursor-pointer items-start gap-3 py-3.5 transition-colors hover:text-[var(--ink)]">
               <input
@@ -150,6 +165,13 @@ import ScreenVisual from "./ScreenVisual.astro";
 </div>
 
 <script>
+  import type { AddressCheckerScriptMessages } from "../i18n/types";
+
+  const checkerRoot = document.querySelector<HTMLElement>("[data-checker-messages]");
+  const messages = JSON.parse(
+    checkerRoot?.dataset.checkerMessages ?? "{}",
+  ) as AddressCheckerScriptMessages;
+
   const profileNameInput = document.getElementById("profile-name") as HTMLInputElement | null;
   const docNameInput = document.getElementById("doc-name") as HTMLInputElement | null;
   const profileAddressInput = document.getElementById("profile-address") as HTMLTextAreaElement | null;
@@ -161,18 +183,21 @@ import ScreenVisual from "./ScreenVisual.astro";
 
   const CYRILLIC_RE = /[А-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі]/;
   const LATIN_RE = /[A-Za-z]/;
+  const ADDRESS_STOP_WORDS =
+    /(?<![\p{L}\p{N}_])(ул|улица|пр|проспект|кв|квартира|дом|д|г|город|мкр|микрорайон|көше|көш|даңғыл|даңғылы|пәтер|пәт|үй|қала|қ|шағын аудан|шағынаудан|мөлтек|st|str|street|ave|avenue|apt|apartment|flat|bldg|kz|kazakhstan|казахстан|қазақстан|республика)(?![\p{L}\p{N}_])/gu;
 
-  function tokenize(raw: string): string[] {
-    return raw
-      .toLowerCase()
-      .replace(/[.,;:/\\()'"-]+/g, " ")
-      .replace(/\b(ул|улица|пр|проспект|кв|квартира|дом|д|г|город|мкр|микрорайон|st|str|street|ave|avenue|apt|apartment|flat|bldg|kz|kazakhstan|казахстан|республика)\b/g, " ")
-      .split(/\s+/)
-      .filter((token) => token.length > 0);
+  function fillTemplate(template: string, values: Record<string, string | number>): string {
+    return template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
+  }
+
+  function tokenize(raw: string, kind: "name" | "address"): string[] {
+    const normalized = raw.toLowerCase().replace(/[.,;:/\\()'"-]+/g, " ");
+    const words = kind === "address" ? normalized.replace(ADDRESS_STOP_WORDS, " ") : normalized;
+    return words.split(/\s+/).filter((token) => token.length > 0);
   }
 
   function extractNumbers(raw: string): string[] {
-    return (raw.match(/\d+[a-zа-я]?/gi) ?? []).map((item) => item.toLowerCase());
+    return (raw.match(/\d+[a-zа-яәғқңөұүһіё]?/gi) ?? []).map((item) => item.toLowerCase());
   }
 
   function detectScript(raw: string): "latin" | "cyrillic" | "mixed" | "empty" {
@@ -197,7 +222,7 @@ import ScreenVisual from "./ScreenVisual.astro";
     if (!pName && !dName && !pAddr && !dAddr) {
       outputBox.className =
         "mt-5 rounded-lg bg-[var(--surface-subtle)] p-4 text-sm text-[var(--ink-secondary)]";
-      outputBox.textContent = "Вставьте данные в оба столбца или откройте один из примеров.";
+      outputBox.textContent = messages.emptyPrompt;
       return;
     }
 
@@ -208,24 +233,25 @@ import ScreenVisual from "./ScreenVisual.astro";
     const dScript = detectScript(`${dName} ${dAddr}`);
 
     if (pScript !== "empty" && dScript !== "empty" && pScript !== dScript) {
-      warnings.push(
-        "Разные алфавиты (латиница и кириллица). Заполните Payments Profile на том же языке, что и справка."
-      );
+      warnings.push(messages.differentScriptsWarning);
     } else if (pScript === "latin" && dScript === "latin") {
-      positives.push("Оба поля на латинице.");
+      positives.push(messages.bothLatinPositive);
     }
 
     if (pName && dName) {
-      const pNameTokens = new Set(tokenize(pName));
-      const dNameTokens = new Set(tokenize(dName));
+      const pNameTokens = new Set(tokenize(pName, "name"));
+      const dNameTokens = new Set(tokenize(dName, "name"));
       const missingNameParts = [...pNameTokens].filter((t) => !dNameTokens.has(t));
       const extraDocNameParts = [...dNameTokens].filter((t) => !pNameTokens.has(t));
 
       if (missingNameParts.length === 0 && extraDocNameParts.length === 0) {
-        positives.push("Имя и фамилия совпадают.");
+        positives.push(messages.namesMatchPositive);
       } else {
         warnings.push(
-          `Расходятся имя или фамилия (проверьте транслитерацию и отчество): в профиле «${[...pNameTokens].join(" ")}», в документе «${[...dNameTokens].join(" ")}».`
+          fillTemplate(messages.namesMismatchTemplate, {
+            profile: [...pNameTokens].join(" "),
+            doc: [...dNameTokens].join(" "),
+          }),
         );
       }
     }
@@ -238,24 +264,25 @@ import ScreenVisual from "./ScreenVisual.astro";
 
       if (missingNums.length > 0 || extraNums.length > 0) {
         warnings.push(
-          `Не совпадают числа (дом, квартира или индекс): в профиле без пары «${missingNums.join(", ") || "—"}», в документе — «${extraNums.join(", ") || "—"}».`
+          fillTemplate(messages.numbersMismatchTemplate, {
+            missing: missingNums.join(", ") || "—",
+            extra: extraNums.join(", ") || "—",
+          }),
         );
       } else if (pNums.size > 0) {
-        positives.push("Числа адреса (дом, квартира, индекс) совпадают.");
+        positives.push(messages.numbersMatchPositive);
       }
 
-      const pTokens = new Set(tokenize(pAddr));
-      const dTokens = new Set(tokenize(dAddr));
+      const pTokens = new Set(tokenize(pAddr, "address"));
+      const dTokens = new Set(tokenize(dAddr, "address"));
       const overlap = [...pTokens].filter((t) => dTokens.has(t)).length;
       const unionSize = new Set([...pTokens, ...dTokens]).size;
       const ratio = unionSize === 0 ? 0 : Math.round((overlap / unionSize) * 100);
 
       if (ratio >= 80 && missingNums.length === 0 && extraNums.length === 0) {
-        positives.push(`Слова адреса совпадают на ${ratio}%.`);
+        positives.push(fillTemplate(messages.addressMatchRatioPositiveTemplate, { ratio }));
       } else if (ratio < 65) {
-        warnings.push(
-          `Адреса совпадают только на ${ratio}%. Перепишите адрес в Google Payments Profile (pay.google.com) так, как он указан в справке.`
-        );
+        warnings.push(fillTemplate(messages.addressLowRatioWarningTemplate, { ratio }));
       }
     }
 
@@ -271,16 +298,18 @@ import ScreenVisual from "./ScreenVisual.astro";
       outputBox.className =
         "mt-5 rounded-lg bg-[var(--success-soft)] p-4 text-sm text-[var(--ink)]";
       headline.className += " text-[var(--success)]";
-      headline.textContent = "Всё совпадает — можно загружать.";
+      headline.textContent = messages.headlineSuccess;
     } else if (warnings.length > 0) {
       outputBox.className =
         "mt-5 rounded-lg bg-[var(--danger-soft)] p-4 text-sm text-[var(--ink)]";
       headline.className += " text-[var(--danger)]";
-      headline.textContent = `Есть расхождения (${warnings.length}) — поправьте профиль до отправки.`;
+      headline.textContent = fillTemplate(messages.headlineWarningsTemplate, {
+        count: warnings.length,
+      });
     } else {
       outputBox.className =
         "mt-5 rounded-lg bg-[var(--surface-subtle)] p-4 text-sm text-[var(--ink-secondary)]";
-      headline.textContent = "Заполните оба столбца — профиль и документ.";
+      headline.textContent = messages.headlineIncomplete;
     }
 
     wrapper.appendChild(headline);
@@ -325,19 +354,19 @@ import ScreenVisual from "./ScreenVisual.astro";
 
   sampleGoodBtn?.addEventListener("click", () => {
     setFields(
-      "IVANOV IVAN",
-      "IVANOV IVAN",
-      "Abay ave 15, apt 42, Almaty, 050000, Kazakhstan",
-      "Almaty, Abay ave 15, apt 42, 050000, Kazakhstan",
+      messages.sampleGood.profileName,
+      messages.sampleGood.docName,
+      messages.sampleGood.profileAddress,
+      messages.sampleGood.docAddress,
     );
   });
 
   sampleBadBtn?.addEventListener("click", () => {
     setFields(
-      "Ivan Ivanov",
-      "ИВАНОВ ИВАН ИВАНОВИЧ",
-      "Dostyk 105, Almaty",
-      "г. Алматы, проспект Абая, д. 15, кв. 42, 050000",
+      messages.sampleBad.profileName,
+      messages.sampleBad.docName,
+      messages.sampleBad.profileAddress,
+      messages.sampleBad.docAddress,
     );
   });
 

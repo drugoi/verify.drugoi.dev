@@ -1,0 +1,304 @@
+---
+import Icon from "../components/Icon.astro";
+import { SITE_CONFIG } from "../config/site";
+import {
+  DEFAULT_LOCALE,
+  LOCALE_META,
+  SUPPORTED_LOCALES,
+  getLocaleBundle,
+  getLocaleFromPathname,
+  getLocalizedRoutes,
+  localizePath,
+  LOCALES,
+  type Locale,
+} from "../i18n";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPathname(Astro.url.pathname);
+const t = getLocaleBundle(locale);
+const page = t.pages.notFound;
+const homeHref = localizePath("/", locale);
+const otherLocale = SUPPORTED_LOCALES.find((loc) => loc !== locale) ?? DEFAULT_LOCALE;
+const otherHomeHref = localizePath("/", otherLocale);
+const kkBundle = getLocaleBundle(LOCALES.KK);
+const kkPage = kkBundle.pages.notFound;
+const kkHomeHref = localizePath("/", LOCALES.KK);
+const kkRoutes = getLocalizedRoutes(LOCALES.KK);
+const notFoundPayload = JSON.stringify({
+  htmlLang: LOCALE_META[LOCALES.KK].htmlLang,
+  title: kkPage.title,
+  description: kkPage.description,
+  heading: kkPage.heading,
+  body: kkPage.body,
+  homeHref: kkHomeHref,
+  backHome: kkPage.backHome,
+  otherHref: localizePath("/", DEFAULT_LOCALE),
+  otherLabel: kkPage.otherLocaleLabel,
+  otherLang: LOCALE_META[DEFAULT_LOCALE].htmlLang,
+  chrome: {
+    skipToContent: kkBundle.layout.skipToContent,
+    mainNavAriaLabel: kkBundle.layout.mainNavAriaLabel,
+    mobileNavAriaLabel: kkBundle.layout.mobileNavAriaLabel,
+    languageSwitcherAriaLabel: kkBundle.layout.languageSwitcherAriaLabel,
+    nav: [
+      { id: "methods", href: `${kkHomeHref}#methods-list`, label: kkBundle.layout.nav.methods },
+      { id: "checker", href: `${kkHomeHref}#checker`, label: kkBundle.layout.nav.checker },
+      { id: "rejections", href: `${kkHomeHref}#rejections`, label: kkBundle.layout.nav.rejections },
+      { id: "cis", href: `${kkHomeHref}#cis`, label: kkBundle.layout.nav.cis },
+      {
+        id: "organizations",
+        href: `${kkHomeHref}#organizations`,
+        label: kkBundle.layout.nav.organizations,
+      },
+      { id: "faq", href: localizePath("/faq/", LOCALES.KK), label: kkBundle.layout.nav.faq },
+    ],
+    footerDescription: `${kkBundle.layout.footer.descriptionPrefix} (${SITE_CONFIG.author.name}, ${SITE_CONFIG.author.handle}). ${kkBundle.layout.footer.descriptionSuffix}`,
+    suggestEditLabel: kkBundle.layout.footer.suggestEditLabel,
+    faqLabel: kkBundle.layout.footer.faqLabel,
+    faqHref: localizePath("/faq/", LOCALES.KK),
+    changelogLabel: kkBundle.layout.footer.changelogLabel,
+    changelogHref: localizePath("/changelog/", LOCALES.KK),
+    pagesNavAriaLabel: kkBundle.layout.footer.pagesNavAriaLabel,
+    pagesLabel: kkBundle.layout.footer.pagesLabel,
+    routes: kkRoutes.map((route) => ({
+      id: route.id,
+      path: route.path,
+      shortLabel: route.shortLabel,
+    })),
+    updatedPrefix: kkBundle.layout.footer.updatedPrefix,
+    updatedDateLabel: kkBundle.site.updatedDateLabel,
+    note: kkBundle.layout.footer.note,
+    rssHref: localizePath("/rss.xml", LOCALES.KK),
+    rssTitle: kkBundle.site.rssTitle,
+  },
+});
+---
+
+<BaseLayout
+  locale={locale}
+  title={page.title}
+  description={page.description}
+  ogType="website"
+  noindex={true}
+>
+  <section
+    class="mx-auto max-w-xl px-4 py-20 sm:px-6"
+    data-not-found
+    data-not-found-kk={notFoundPayload}
+  >
+    <div class="doc-card p-8">
+      <h1 class="font-display text-3xl font-bold text-[var(--ink)]" data-not-found-heading>
+        {page.heading}
+      </h1>
+      <p class="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]" data-not-found-body>
+        {page.body}
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href={homeHref} class="btn-primary" data-not-found-home>
+          <span data-not-found-home-label>{page.backHome}</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        <a
+          href={otherHomeHref}
+          class="btn-secondary"
+          lang={LOCALE_META[otherLocale].htmlLang}
+          data-not-found-other
+        >
+          <span data-not-found-other-label>{page.otherLocaleLabel}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { LOCALES, LOCALE_META } from "../i18n/config";
+
+  interface NotFoundNavItem {
+    readonly id: string;
+    readonly href: string;
+    readonly label: string;
+  }
+
+  interface NotFoundRouteItem {
+    readonly id: string;
+    readonly path: string;
+    readonly shortLabel: string;
+  }
+
+  interface NotFoundChromeCopy {
+    readonly skipToContent: string;
+    readonly mainNavAriaLabel: string;
+    readonly mobileNavAriaLabel: string;
+    readonly languageSwitcherAriaLabel: string;
+    readonly nav: readonly NotFoundNavItem[];
+    readonly footerDescription: string;
+    readonly suggestEditLabel: string;
+    readonly faqLabel: string;
+    readonly faqHref: string;
+    readonly changelogLabel: string;
+    readonly changelogHref: string;
+    readonly pagesNavAriaLabel: string;
+    readonly pagesLabel: string;
+    readonly routes: readonly NotFoundRouteItem[];
+    readonly updatedPrefix: string;
+    readonly updatedDateLabel: string;
+    readonly note: string;
+    readonly rssHref: string;
+    readonly rssTitle: string;
+  }
+
+  interface NotFoundClientCopy {
+    readonly htmlLang: string;
+    readonly title: string;
+    readonly description: string;
+    readonly heading: string;
+    readonly body: string;
+    readonly homeHref: string;
+    readonly backHome: string;
+    readonly otherHref: string;
+    readonly otherLabel: string;
+    readonly otherLang: string;
+    readonly chrome: NotFoundChromeCopy;
+  }
+
+  const ACTIVE_LANG_CLASS =
+    "rounded-md bg-[var(--surface)] px-2 py-1 font-semibold text-[var(--ink)] shadow-2xs";
+  const IDLE_LANG_CLASS =
+    "rounded-md px-2 py-1 font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]";
+
+  function setText(selector: string, value: string): void {
+    const node = document.querySelector(selector);
+    if (node) node.textContent = value;
+  }
+
+  function setHref(selector: string, href: string): void {
+    const node = document.querySelector<HTMLAnchorElement>(selector);
+    if (node) node.href = href;
+  }
+
+  function applyLanguageSwitcher(otherHomeHref: string): void {
+    const group = document.querySelector<HTMLElement>("[data-i18n-lang]");
+    if (!group) return;
+
+    group.replaceChildren();
+
+    for (const loc of [LOCALES.RU, LOCALES.KK] as const) {
+      const locMeta = LOCALE_META[loc];
+
+      if (loc === LOCALES.KK) {
+        const active = document.createElement("span");
+        active.setAttribute("aria-current", "true");
+        active.lang = locMeta.htmlLang;
+        active.dataset.lang = loc;
+        active.className = ACTIVE_LANG_CLASS;
+        active.textContent = locMeta.shortLabel;
+        group.append(active);
+        continue;
+      }
+
+      const link = document.createElement("a");
+      link.href = otherHomeHref;
+      link.hreflang = locMeta.htmlLang;
+      link.lang = locMeta.htmlLang;
+      link.dataset.lang = loc;
+      link.title = locMeta.nativeName;
+      link.className = IDLE_LANG_CLASS;
+      link.textContent = locMeta.shortLabel;
+      group.append(link);
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>("[data-not-found]");
+  const path = window.location.pathname;
+  const isKazakh = path === "/kk" || path.startsWith("/kk/");
+
+  if (isKazakh && root?.dataset.notFoundKk) {
+    const copy = JSON.parse(root.dataset.notFoundKk) as NotFoundClientCopy;
+    const heading = document.querySelector("[data-not-found-heading]");
+    const body = document.querySelector("[data-not-found-body]");
+    const home = document.querySelector<HTMLAnchorElement>("[data-not-found-home]");
+    const homeLabel = document.querySelector("[data-not-found-home-label]");
+    const other = document.querySelector<HTMLAnchorElement>("[data-not-found-other]");
+    const otherLabel = document.querySelector("[data-not-found-other-label]");
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    const rssLink = document.querySelector<HTMLLinkElement>('link[rel="alternate"][type="application/rss+xml"]');
+
+    document.documentElement.lang = copy.htmlLang;
+    document.title = copy.title;
+    if (descriptionMeta) descriptionMeta.setAttribute("content", copy.description);
+    if (rssLink) {
+      rssLink.href = copy.chrome.rssHref;
+      rssLink.title = copy.chrome.rssTitle;
+    }
+    if (heading) heading.textContent = copy.heading;
+    if (body) body.textContent = copy.body;
+    if (home) home.href = copy.homeHref;
+    if (homeLabel) homeLabel.textContent = copy.backHome;
+    if (other) {
+      other.href = copy.otherHref;
+      other.lang = copy.otherLang;
+    }
+    if (otherLabel) otherLabel.textContent = copy.otherLabel;
+
+    setText("[data-i18n-skip]", copy.chrome.skipToContent);
+    setHref("[data-i18n-home]", copy.homeHref);
+
+    const mainNav = document.querySelector("[data-i18n-main-nav]");
+    if (mainNav) mainNav.setAttribute("aria-label", copy.chrome.mainNavAriaLabel);
+    const mobileNav = document.querySelector("[data-i18n-mobile-nav]");
+    if (mobileNav) mobileNav.setAttribute("aria-label", copy.chrome.mobileNavAriaLabel);
+
+    for (const item of copy.chrome.nav) {
+      for (const link of document.querySelectorAll<HTMLAnchorElement>(`[data-nav="${item.id}"]`)) {
+        link.href = item.href;
+        link.textContent = item.label;
+      }
+    }
+
+    const langGroup = document.querySelector("[data-i18n-lang]");
+    if (langGroup) langGroup.setAttribute("aria-label", copy.chrome.languageSwitcherAriaLabel);
+    applyLanguageSwitcher(copy.otherHref);
+
+    setText("[data-i18n-footer-description]", copy.chrome.footerDescription);
+    const suggest = document.querySelector("[data-i18n-footer-suggest]");
+    if (suggest) suggest.textContent = copy.chrome.suggestEditLabel;
+    const faq = document.querySelector<HTMLAnchorElement>("[data-i18n-footer-faq]");
+    if (faq) {
+      faq.href = copy.chrome.faqHref;
+      faq.textContent = copy.chrome.faqLabel;
+    }
+    const changelog = document.querySelector<HTMLAnchorElement>("[data-i18n-footer-changelog]");
+    if (changelog) {
+      changelog.href = copy.chrome.changelogHref;
+      changelog.textContent = copy.chrome.changelogLabel;
+    }
+
+    const footerPages = document.querySelector("[data-i18n-footer-pages]");
+    if (footerPages) footerPages.setAttribute("aria-label", copy.chrome.pagesNavAriaLabel);
+    setText("[data-i18n-footer-pages-label]", copy.chrome.pagesLabel);
+    for (const route of copy.chrome.routes) {
+      const link = document.querySelector<HTMLAnchorElement>(`[data-footer-route="${route.id}"]`);
+      if (link) {
+        link.href = route.path;
+        link.textContent = route.shortLabel;
+      }
+    }
+
+    const updated = document.querySelector("[data-i18n-footer-updated]");
+    if (updated) {
+      const time = updated.querySelector("time");
+      updated.replaceChildren();
+      updated.append(`${copy.chrome.updatedPrefix} `);
+      if (time) {
+        time.textContent = copy.chrome.updatedDateLabel;
+        updated.append(time);
+      }
+    }
+    setText("[data-i18n-footer-note]", copy.chrome.note);
+  }
+</script>

@@ -1,16 +1,24 @@
 ---
-import { CIS_COUNTRY_GUIDES } from "../data/verification";
+import { getLocaleBundle, getLocaleFromPathname, type Locale } from "../i18n";
+
+interface Props {
+  readonly locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPathname(Astro.url.pathname);
+const t = getLocaleBundle(locale);
+const guides = t.data.cisGuides;
 ---
 
 <div data-cis-tabs class="doc-card overflow-hidden">
   <div class="relative border-b border-[var(--border)] bg-[var(--surface-subtle)]">
     <div
       role="tablist"
-      aria-label="Страны СНГ"
+      aria-label={t.cisTabs.tablistAriaLabel}
       class="flex flex-nowrap gap-1 overflow-x-auto px-3 pt-2 pr-8 sm:px-5"
     >
       {
-        CIS_COUNTRY_GUIDES.map((country, index) => (
+        guides.map((country, index) => (
           <button
             type="button"
             role="tab"
@@ -40,7 +48,7 @@ import { CIS_COUNTRY_GUIDES } from "../data/verification";
 
   <div class="p-5 sm:p-6">
     {
-      CIS_COUNTRY_GUIDES.map((country, index) => (
+      guides.map((country, index) => (
         <div
           id={`cis-panel-${country.id}`}
           role="tabpanel"
@@ -65,7 +73,7 @@ import { CIS_COUNTRY_GUIDES } from "../data/verification";
           <div class="grid gap-6 sm:grid-cols-2">
             <div>
               <h4 class="text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-                Подходящие документы
+                {t.cisTabs.docsHeading}
               </h4>
               <ul class="mt-3 space-y-2 text-sm leading-[1.65] text-[var(--ink)]">
                 {
@@ -93,10 +101,10 @@ import { CIS_COUNTRY_GUIDES } from "../data/verification";
 
             <div class="border-t border-[var(--border)] pt-5 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-6">
               <h4 class="text-xs font-semibold tracking-wider text-[var(--ink-muted)] uppercase">
-                SMS и частые ошибки
+                {t.cisTabs.smsHeading}
               </h4>
               <p class="mt-2.5 text-sm leading-relaxed text-[var(--ink)]">
-                <strong>Телефон / SMS:</strong> {country.phoneNote}
+                <strong>{t.cisTabs.phoneLabel}</strong> {country.phoneNote}
               </p>
               <ul class="mt-3 space-y-2 text-sm leading-[1.6] text-[var(--ink-secondary)]">
                 {

@@ -1,29 +1,24 @@
 ---
 import { SCREEN_VISUAL_IDS, SCREENSHOT_SLOTS, type ScreenVisualId } from "../config/screenshots";
+import { getLocaleBundle, getLocaleFromPathname, type Locale } from "../i18n";
 import Icon from "./Icon.astro";
 
 interface Props {
+  readonly locale?: Locale;
   readonly visualId: ScreenVisualId;
   readonly priority?: boolean;
   readonly embedded?: boolean;
 }
 
-const VISUAL_TITLES: Readonly<Record<ScreenVisualId, string>> = {
-  [SCREEN_VISUAL_IDS.HALYK_BRANCH]: "Halyk Bank — образец выписки по счёту",
-  [SCREEN_VISUAL_IDS.FREEDOM_SUPERAPP]: "Freedom SuperApp — справка с адресом",
-  [SCREEN_VISUAL_IDS.BCC_APP]: "Банк ЦентрКредит (bcc.kz) — справка по депозиту с адресом",
-  [SCREEN_VISUAL_IDS.KASPI_BRANCH_VS_APP]: "Kaspi.kz — экран справок в приложении",
-  [SCREEN_VISUAL_IDS.SWIFT_SCRIPT]: "Реквизиты мультивалютного счёта (IBAN / SWIFT)",
-  [SCREEN_VISUAL_IDS.INSURANCE_POLICY]: "Страховой полис (EN PDF с адресом)",
-  [SCREEN_VISUAL_IDS.UTILITY_BILL]: "Коммунальный счёт ЖКХ (квитанция)",
-  [SCREEN_VISUAL_IDS.EGOV_BACKUP]: "eGov.kz — государственная справка",
-  [SCREEN_VISUAL_IDS.PAYMENTS_PROFILE_PENCIL]: "Google Payments Profile — редактирование адреса",
-  [SCREEN_VISUAL_IDS.ORG_DUNS_FLOW]: "Google Play Console — подтверждение организации (D-U-N-S)",
-};
-
-const { visualId, priority = false, embedded = false } = Astro.props;
+const {
+  locale = getLocaleFromPathname(Astro.url.pathname),
+  visualId,
+  priority = false,
+  embedded = false,
+} = Astro.props;
+const t = getLocaleBundle(locale);
 const slot = SCREENSHOT_SLOTS[visualId];
-const title = VISUAL_TITLES[visualId];
+const localizedCopy = t.screenVisual.items[visualId];
 const fullSrc = slot.realImageSrc;
 const displaySrc = slot.previewImageSrc ?? fullSrc;
 ---
@@ -37,7 +32,7 @@ const displaySrc = slot.previewImageSrc ?? fullSrc;
   ]}
 >
   <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-2.5 text-xs">
-    <span class="font-medium text-[var(--ink)]">{title}</span>
+    <span class="font-medium text-[var(--ink)]">{localizedCopy.title}</span>
     {
       fullSrc ? (
         <a
@@ -46,12 +41,12 @@ const displaySrc = slot.previewImageSrc ?? fullSrc;
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)] hover:underline"
         >
-          <span>Открыть оригинал</span>
+          <span>{t.screenVisual.openOriginalLabel}</span>
           <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
         </a>
       ) : (
         <span class="rounded-full bg-[var(--surface-muted)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]">
-          Схема интерфейса
+          {t.screenVisual.schemaBadgeLabel}
         </span>
       )
     }
@@ -65,11 +60,11 @@ const displaySrc = slot.previewImageSrc ?? fullSrc;
           target="_blank"
           rel="noopener noreferrer"
           class="block overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-xs transition-colors hover:border-[var(--accent)]"
-          title="Открыть полноразмерный скриншот"
+          title={t.screenVisual.openFullTitle}
         >
           <img
             src={displaySrc}
-            alt={slot.alt}
+            alt={localizedCopy.alt}
             width={slot.imageWidth}
             height={slot.imageHeight}
             loading={priority ? "eager" : "lazy"}
@@ -85,24 +80,30 @@ const displaySrc = slot.previewImageSrc ?? fullSrc;
           <div class="mx-auto max-w-md rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 text-xs shadow-xs">
             <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
               <span class="font-semibold text-[var(--ink)]">Insurance Policy (PDF)</span>
-              <span class="font-mono text-[11px] text-[var(--ink-secondary)]">EN · 1 страница</span>
+              <span class="font-mono text-[11px] text-[var(--ink-secondary)]">
+                {t.screenVisual.insuranceMock.pageBadge}
+              </span>
             </div>
             <div class="mt-3 space-y-2.5">
               <div class="flex items-center justify-between rounded-lg bg-[var(--surface-subtle)] px-3 py-2">
                 <span class="text-[var(--ink-secondary)]">Insured person</span>
-                <span class="font-mono font-semibold text-[var(--ink)]">IVANOV IVAN</span>
+                <span class="font-mono font-semibold text-[var(--ink)]">
+                  {t.addressChecker.profileNamePlaceholder}
+                </span>
               </div>
               <div class="rounded-lg bg-[var(--accent-soft)] px-3 py-2.5">
                 <div class="text-[11px] font-semibold text-[var(--accent-hover)]">
-                  Residential address (из вашего ввода при оформлении)
+                  {t.screenVisual.insuranceMock.addressHint}
                 </div>
                 <div class="mt-1 font-mono text-[11px] font-medium text-[var(--ink)]">
                   Abay ave 15, apt 42, Almaty, 050000, Kazakhstan
                 </div>
               </div>
               <div class="flex items-center justify-between text-[11px] text-[var(--ink-secondary)]">
-                <span>Policy date: в пределах 60–90 дней</span>
-                <span class="font-medium text-[var(--success)]">Без правки PDF</span>
+                <span>{t.screenVisual.insuranceMock.dateHint}</span>
+                <span class="font-medium text-[var(--success)]">
+                  {t.screenVisual.insuranceMock.noEditBadge}
+                </span>
               </div>
             </div>
           </div>
@@ -112,11 +113,11 @@ const displaySrc = slot.previewImageSrc ?? fullSrc;
   }
 
   <figcaption class="border-t border-[var(--border)] px-4 py-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
-    <span>{slot.caption}</span>
+    <span>{localizedCopy.caption}</span>
     {
       fullSrc && slot.source && (
         <span class="mt-1 block text-[11px] text-[var(--ink-secondary)]">
-          Источник:{" "}
+          {t.screenVisual.sourcePrefix}{" "}
           <a
             href={slot.source.href}
             target="_blank"

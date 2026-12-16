@@ -1,20 +1,27 @@
 ---
 import { SITE_CONFIG } from "../config/site";
+import { getLocaleBundle, getLocaleFromPathname, type Locale } from "../i18n";
 
+interface Props {
+  readonly locale?: Locale;
+}
+
+const locale = Astro.props.locale ?? getLocaleFromPathname(Astro.url.pathname);
+const t = getLocaleBundle(locale);
 const { kaspi, international } = SITE_CONFIG.monetization;
 ---
 
 <section
-  aria-label="Поддержка проекта"
+  aria-label={t.donation.sectionAriaLabel}
   class="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-6 sm:p-8"
 >
   <div class="flex flex-col gap-5">
     <div class="max-w-2xl">
       <h3 class="font-display text-xl font-bold text-[var(--ink)]">
-        Помогло пройти верификацию?
+        {t.donation.heading}
       </h3>
       <p class="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-        Гайд бесплатный и без рекламы. Если он сэкономил время или спас аккаунт — можно угостить кофе.
+        {t.donation.body}
       </p>
     </div>
 
@@ -59,24 +66,24 @@ const { kaspi, international } = SITE_CONFIG.monetization;
   </div>
 
   <p class="mt-5 border-t border-[var(--border)] pt-4 text-xs leading-relaxed text-[var(--ink-muted)]">
-    Прошли через другой банк или словили новый отказ? Напишите{" "}
+    {t.donation.telegramPrefix}{" "}
     <a
       href={SITE_CONFIG.author.telegramUrl}
       target="_blank"
       rel="noopener noreferrer"
       class="font-medium text-[var(--accent)] underline decoration-[var(--accent-border)] hover:text-[var(--accent-hover)]"
     >
-      в Telegram ({SITE_CONFIG.author.handle})
+      {t.donation.telegramLinkPrefix} ({SITE_CONFIG.author.handle})
     </a>{" "}
-    или откройте задачу на{" "}
+    {t.donation.orText}{" "}
     <a
       href={SITE_CONFIG.author.newIssueUrl}
       target="_blank"
       rel="noopener noreferrer"
       class="font-medium text-[var(--accent)] underline decoration-[var(--accent-border)] hover:text-[var(--accent-hover)]"
     >
-      GitHub
+      {t.donation.githubLinkText}
     </a>{" "}
-    — обновлю гайд.
+    {t.donation.ctaSuffix}
   </p>
 </section>
