@@ -80,7 +80,7 @@ export const SITE_CONFIG: SiteConfig = {
     newIssueUrl: "https://github.com/drugoi/verify.drugoi.dev/issues/new/choose",
   },
   monetization: {
-    enabled: false,
+    enabled: true,
     kaspi: {
       enabled: false,
       payUrl: "https://pay.kaspi.kz/",
